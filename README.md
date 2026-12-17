@@ -76,11 +76,18 @@ The two lines look like one until about *t* = 27. That separation is a hallmark 
 
 [Run the experiment](https://github.com/karthiksamak-git/karthiksamak-git/blob/main/lorenz.py) with `python lorenz.py` in a clone of this repository. It uses only the Python standard library.
 
+<sub>Artwork uses Space Grotesk and Fashion-MNIST sample 1691 by Zalando Research.</sub>
+
 </details>
 
 ---
 
-**Open to internships and collaborations**<br>
-[Email me](mailto:nskarthiksamak@gmail.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/karthik-samak/) &nbsp;·&nbsp; [ORCID](https://orcid.org/0009-0008-1883-1837)
+<p align="center">
+  <strong>Open to internships and collaborations</strong><br>
+  <a href="mailto:nskarthiksamak@gmail.com">Email me</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/karthik-samak/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0008-1883-1837">ORCID</a>
+</p>
 
-<sub>Artwork uses Space Grotesk and Fashion-MNIST sample 1691 by Zalando Research.</sub>
+<picture>
+  <source media="(max-width: 680px)" srcset="./assets/visuals/dusk-mobile.svg">
+  <img width="100%" src="./assets/visuals/dusk.svg" alt="A golden sunset behind a neon skyline, with twin bridges reflected in the water.">
+</picture>

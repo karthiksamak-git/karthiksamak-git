@@ -23,6 +23,13 @@ I’m Karthik. I build machine learning tools, numerical solvers and full-stack 
 
 </details>
 
+## Contribution snake
+
+<picture>
+  <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/karthiksamak-git/karthiksamak-git/contribution-art/snake-mobile.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/karthiksamak-git/karthiksamak-git/contribution-art/snake.svg" alt="An animated snake follows the green days on my public GitHub contribution calendar.">
+</picture>
+
 ## Engineering toolkit
 
 <picture><source media="(max-width: 680px)" srcset="./assets/visuals/stack-mobile.svg"><img width="100%" src="./assets/visuals/stack.svg" alt="Python, PyTorch, Java, C++17, TypeScript, Kotlin, ONNX, Next.js, React, Apex, MongoDB and SQL"></picture>

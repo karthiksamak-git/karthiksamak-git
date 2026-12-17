@@ -110,4 +110,3 @@ if __name__ == '__main__':
         raise ValueError('Incomplete contribution calendar')
     for mobile, filename in [(False, 'snake.svg'), (True, 'snake-mobile.svg')]:
         Path(filename).write_text(draw(weeks, mobile), encoding='utf8')
-

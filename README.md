@@ -1,6 +1,6 @@
 <p><a href="https://karthiksamak-git.github.io/karthiksamak-git/"><picture><source media="(max-width: 680px)" srcset="./assets/arcade/city-mobile.svg"><img width="100%" src="./assets/arcade/city.svg" alt="N S Karthik Samak · Software developer in Bengaluru · Enter the arcade"></picture></a></p>
 
-<p align="center"><a href="mailto:nskarthiksamak@gmail.com"><img width="24%" src="./assets/arcade/email.svg" alt="Email"></a> <a href="https://www.linkedin.com/in/karthik-samak/"><img width="24%" src="./assets/arcade/linkedin.svg" alt="LinkedIn"></a> <a href="https://karthiksamak-git.github.io/karthiksamak-git/"><img width="24%" src="./assets/arcade/arcade.svg" alt="Arcade"></a> <a href="https://github.com/karthiksamak-git?tab=repositories"><img width="24%" src="./assets/arcade/repos.svg" alt="Repos"></a></p>
+<p align="center"><a href="mailto:nskarthiksamak@gmail.com"><picture><source media="(max-width: 680px)" srcset="./assets/arcade/email-touch.svg"><img width="24%" src="./assets/arcade/email-nav.svg" alt="Email"></picture></a> <a href="https://www.linkedin.com/in/karthik-samak/"><picture><source media="(max-width: 680px)" srcset="./assets/arcade/linkedin-touch.svg"><img width="24%" src="./assets/arcade/linkedin-nav.svg" alt="LinkedIn"></picture></a> <a href="https://karthiksamak-git.github.io/karthiksamak-git/"><picture><source media="(max-width: 680px)" srcset="./assets/arcade/arcade-touch.svg"><img width="24%" src="./assets/arcade/arcade-nav.svg" alt="Arcade"></picture></a> <a href="https://github.com/karthiksamak-git?tab=repositories"><picture><source media="(max-width: 680px)" srcset="./assets/arcade/repos-touch.svg"><img width="24%" src="./assets/arcade/repos-nav.svg" alt="Repos"></picture></a></p>
 
 I’m Karthik. I build machine learning tools, numerical solvers and full-stack apps. Try an experiment below or race across a neon skyline in **[Vector Rush](https://karthiksamak-git.github.io/karthiksamak-git/)**.
 
@@ -25,15 +25,14 @@ I’m Karthik. I build machine learning tools, numerical solvers and full-stack 
 
 ## Arcade
 
-**Crystal shuffle** · Follow the cyan crystal through five swaps. When **PICK NOW** appears, open your choice below. A new round starts every nine seconds.
-
-<img width="100%" src="./assets/arcade/shuffle.svg" alt="Crystal shuffle. The crystal starts in A. The swaps are A with B, A with C, A with B, A with B, then A with C.">
+**Crystal shuffle** · Follow the cyan crystal through five swaps. When **PICK NOW** appears, open your choice below. The sequence repeats every nine seconds.
 
 <table>
+<tr><td colspan="3" align="center"><img width="100%" src="./assets/arcade/shuffle.svg" alt="Crystal shuffle. The crystal starts in A. The swaps are A with B, A with C, A with B, A with B, then A with C."></td></tr>
 <tr>
-<td width="33%" align="center"><details><summary><strong>Pod A</strong></summary>Empty. Watch the first swap.</details></td>
-<td width="34%" align="center"><details><summary><strong>Pod B</strong></summary>💎 Found it! +100 points.</details></td>
-<td width="33%" align="center"><details><summary><strong>Pod C</strong></summary>Empty. Try the next round.</details></td>
+<td width="33%" align="center"><details><summary><strong>A</strong></summary>Empty.</details></td>
+<td width="34%" align="center"><details><summary><strong>B</strong></summary>💎 Found it!</details></td>
+<td width="33%" align="center"><details><summary><strong>C</strong></summary>Empty.</details></td>
 </tr>
 </table>
 

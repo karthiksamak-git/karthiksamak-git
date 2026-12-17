@@ -1,300 +1,87 @@
-<div align="center">
+<a href="https://scientific-computing-numerical-simu.vercel.app/ode">
+  <picture>
+    <source media="(max-width: 640px)" srcset="./assets/hero-mobile.svg">
+    <img width="100%" src="./assets/hero.svg" alt="N S Karthik Samak · Software developer in Bengaluru, India · Explore the Lorenz attractor">
+  </picture>
+</a>
 
-<!-- ══════════════════════════════════════════════ HERO BANNER ══════════════════════════════════════════════ -->
+I’m Karthik. I like building tools that let you test an idea yourself. Draw a sneaker to see what a neural network thinks it is, or change a solver’s step size and watch the error grow.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:141e30,40:243b55,100:00ffaa&height=240&section=header&text=N%20S%20Karthik%20Samak&fontSize=55&fontColor=ffffff&animation=twinkling&fontAlignY=40&desc=Computer%20Science%20%7C%20AI%20%7C%20Cloud%20%7C%20Full-Stack%20Engineer&descAlignY=62&descSize=18&descColor=aaffdd"/>
+**[Email me](mailto:nskarthiksamak@gmail.com)** &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/karthik-samak/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0008-1883-1837) &nbsp; · &nbsp; [All repositories](https://github.com/karthiksamak-git?tab=repositories)
 
-<!-- TYPING ANIMATION -->
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=800&size=22&duration=2200&pause=700&color=00FFAA&center=true&vCenter=true&width=800&lines=Building+AI-Powered+Applications+%F0%9F%A4%96;Full-Stack+Web+%26+Android+Developer+%F0%9F%93%B1;Salesforce+%26+Cloud+Platform+Engineer+%E2%98%81%EF%B8%8F;RAG+%7C+LLM+%7C+Vector+DB+Practitioner+%F0%9F%A7%A0;Code.+Build.+Ship.+Repeat.+%F0%9F%9A%80)](https://git.io/typing-svg)
+## Selected work
 
-<br/>
-
-<!-- CONTACT BADGES -->
-[![Email](https://img.shields.io/badge/Gmail-nskarthiksamak-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nskarthiksamak@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-karthik--samak-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/karthik-samak)
-[![GitHub](https://img.shields.io/badge/GitHub-karthiksamak--git-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/karthiksamak-git)
-[![Phone](https://img.shields.io/badge/%2B91--9980877029-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](tel:+919980877029)
-
-<br/>
-
-<!-- METRICS -->
-![Profile Views](https://komarev.com/ghpvc/?username=karthiksamak-git&style=for-the-badge&color=00ffaa&label=PROFILE+VIEWS)
-[![Followers](https://img.shields.io/github/followers/karthiksamak-git?style=for-the-badge&color=00ffaa&labelColor=0d1117&label=FOLLOWERS)](https://github.com/karthiksamak-git)
-
-</div>
-
-<br/>
-
----
-
-<!-- ══════════════════════════════════════════════ ABOUT ══════════════════════════════════════════════ -->
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:141e30,100:00ffaa&height=4"/>
-
-## About Me
-
-```yaml
-Name     : N S Karthik Samak
-Location : Bengaluru, India
-Degree   : B.E. Computer Science & Engineering (VTU)
-           Minor in Artificial Intelligence & Machine Learning
-CGPA     : 8.6 / 10
-Status   : Final Year Undergraduate
-Role     : Full-Stack | Android | Cloud | AI Developer
-Open To  : Internships · Projects · Collaboration
-```
-
-**What I build:**
-
-| Domain | Focus |
-|---|---|
-| **Generative AI** | RAG pipelines, LLM integration, Vector DBs |
-| **Cloud** | AWS, GCP, Salesforce platform engineering |
-| **Full-Stack Web** | MERN stack, Flask, Django, REST APIs |
-| **Android** | Kotlin, Jetpack Compose, GenAI-powered apps |
-
-<br/>
-
----
-
-<!-- ══════════════════════════════════════════════ TECH STACK ══════════════════════════════════════════════ -->
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:141e30,100:00ffaa&height=4"/>
-
-## Tech Stack
-
-<div align="center">
-
-**Languages**
-
-[![Languages](https://skillicons.dev/icons?i=python,java,kotlin,js,c,php,latex,powershell&perline=8)](https://skillicons.dev)
-
-**Frameworks & Libraries**
-
-[![Frameworks](https://skillicons.dev/icons?i=react,nodejs,express,flask,django,flutter,vite,wordpress&perline=8)](https://skillicons.dev)
-
-**Cloud & DevOps**
-
-[![Cloud](https://skillicons.dev/icons?i=aws,gcp,firebase,vercel,netlify,git,github,linux&perline=8)](https://skillicons.dev)
-
-**Databases & Tools**
-
-[![Tools](https://skillicons.dev/icons?i=mongodb,mysql,androidstudio,vscode,figma,blender,postman,idea&perline=8)](https://skillicons.dev)
-
-**AI / Data Science**
-
-[![AI](https://skillicons.dev/icons?i=tensorflow,pytorch&perline=8)](https://skillicons.dev)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
-![Pinecone](https://img.shields.io/badge/Pinecone-000000?style=for-the-badge)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-FF4500?style=for-the-badge)
-
-</div>
-
-<br/>
-
----
-
-<!-- ══════════════════════════════════════════════ EXPERIENCE ══════════════════════════════════════════════ -->
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:141e30,100:00ffaa&height=4"/>
-
-## Experience
-
-### Salesforce Virtual Intern — SURE Trust
-![Duration](https://img.shields.io/badge/Mar%202026%20–%20Present-00ffaa?style=flat-square&labelColor=0d1117)
-![Mode](https://img.shields.io/badge/Remote-00ffaa?style=flat-square&labelColor=0d1117)
-
-- Completed hands-on **Salesforce Administration**, Data Modelling, Security, and Automation via Trailhead.
-- Applied **Flow Automation**, Reports & Dashboards, and Lightning Experience to streamline business process workflows.
-
----
-
-### Android Developer Intern (GenAI) — Mindmatrix
-![Duration](https://img.shields.io/badge/Nov%202025%20–%20Mar%202026-7F52FF?style=flat-square&labelColor=0d1117)
-![Location](https://img.shields.io/badge/Bengaluru%2C%20India-7F52FF?style=flat-square&labelColor=0d1117)
-
-- Built a native **Android app using Kotlin + Generative AI (LLMs)** automating content workflows — boosted productivity by **30%**.
-- Designed responsive **Jetpack Compose** interfaces integrated with backend AI services.
-
----
-
-### Contract Developer — Handshake AI
-![Stack](https://img.shields.io/badge/MERN%20Stack-61DAFB?style=flat-square&labelColor=0d1117)
-
-- Built scalable web apps using **MongoDB, Express.js, React.js, Node.js**.
-- Integrated RESTful APIs with secure auth & CI/CD pipelines to ship AI-powered products.
-
----
-
-### WordPress Developer — Vanillakart
-![Duration](https://img.shields.io/badge/Aug%202024%20–%20Dec%202024-FF9900?style=flat-square&labelColor=0d1117)
-
-- Developed responsive **WordPress websites** with PHP, HTML, CSS, JS, and plugins.
-- Applied SEO, security best practices, and ensured cross-browser compatibility.
-
-<br/>
-
----
-
-<!-- ══════════════════════════════════════════════ PROJECTS ══════════════════════════════════════════════ -->
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:141e30,100:00ffaa&height=4"/>
-
-## Projects
+<table>
+<tr>
+<td width="24%" align="center"><a href="https://dl-train-framework.vercel.app/playground"><img width="100%" src="./assets/sneaker.svg" alt="Try the Fashion-MNIST sneaker sample"></a></td>
+<td>
+<strong>A neural network in your browser</strong><br>
+I trained a clothing classifier in PyTorch and exported it to ONNX. The 1.87 MB model runs on your device, so your drawing stays in the browser.<br>
+<strong><a href="https://dl-train-framework.vercel.app/playground">Draw a sneaker ↗</a></strong> &nbsp; · &nbsp; <a href="https://github.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework">Source</a>
+</td>
+</tr>
+<tr>
+<td width="24%" align="center"><a href="https://llm-finetune-eval.vercel.app/results"><img width="100%" src="./assets/sql.svg" alt="Execution match on 200 questions. Zero-shot 19.5%, three-shot 45.5%, LoRA 77.5%."></a></td>
+<td>
+<strong>Can a small language model write SQL?</strong><br>
+I tested SmolLM2 on 200 held-out questions using synthetic tables. SQL execution match rose from <strong>19.5%</strong> with no examples to <strong>77.5%</strong> after LoRA fine-tuning.<br>
+<strong><a href="https://llm-finetune-eval.vercel.app/results">Compare results ↗</a></strong> &nbsp; · &nbsp; <a href="https://github.com/karthiksamak-git/LLM-Fine-Tuning-Evaluation-Pipeline">Source</a>
+</td>
+</tr>
+<tr>
+<td width="24%" align="center"><a href="https://scientific-computing-numerical-simu.vercel.app/playground"><img width="100%" src="./assets/simulation.svg" alt="Explore the numerical simulation playground"></a></td>
+<td>
+<strong>Numerical methods from scratch</strong><br>
+I wrote solvers in Python and C++17 and checked them against analytical solutions and SciPy. Try different step sizes to see where a method loses accuracy.<br>
+<strong><a href="https://scientific-computing-numerical-simu.vercel.app/playground">Explore the simulator ↗</a></strong> &nbsp; · &nbsp; <a href="https://github.com/karthiksamak-git/Scientific-Computing-Numerical-Simulation-Platform">Source</a>
+</td>
+</tr>
+</table>
 
 <details>
-<summary><b>AI-Powered Clinical Knowledge Retrieval System</b> &nbsp;|&nbsp; Jan – Mar 2026</summary>
-<br/>
+<summary><strong>Behind the banner</strong> &nbsp; What changes when two starting points are 0.000001 apart?</summary>
 
-![Python](https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge)
-![Pinecone](https://img.shields.io/badge/Pinecone-000000?style=for-the-badge)
-![Groq](https://img.shields.io/badge/Groq-FF4500?style=for-the-badge)
+The butterfly at the top is a **Lorenz attractor**. I traced it with a fourth-order Runge–Kutta solver. Here’s what happens when I run the same equations twice, changing only the starting value of *x*.
 
-- Built a **Retrieval-Augmented Generation (RAG)** system querying **4,000+** pages of medical knowledge via semantic search.
-- Used **Pinecone** vector database + **Groq Llama-3** for accurate, low-latency AI responses.
+<img width="100%" src="./assets/divergence.svg" alt="The two x coordinates overlap for most of the first 25 time units, then follow visibly different paths.">
+
+The two lines look like one until about *t* = 27. That separation is a hallmark of chaos. Even with the same rules, a tiny difference in where you start can change where you end up.
+
+[Run the experiment](https://github.com/karthiksamak-git/karthiksamak-git/blob/main/lorenz.py) with `python lorenz.py` in a clone of this repository. It uses only the Python standard library.
 
 </details>
 
-<br/>
+## Beyond the demos
+
+- **[RenewalIQ](https://github.com/karthiksamak-git/renewaliq-salesforce)** turns changes in account health into follow-up tasks in Salesforce using Apex and Lightning Web Components.
+- **[EventHub](https://github.com/karthiksamak-git/EventHub)** takes an event from [ticket sales](https://event-hub-84xa.vercel.app/) through UPI verification to QR check-in.
+- **[ML benchmarking](https://github.com/karthiksamak-git/ML-Model-Benchmarking-Evaluation-Framework)** compares classifiers on the same data splits and records the results in MLflow.
 
 <details>
-<summary><b>Automated Developer Competency Profiling Engine</b> &nbsp;|&nbsp; Apr – Jun 2026</summary>
-<br/>
+<summary><strong>Experience and education</strong></summary>
 
-![Python](https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![GitHub API](https://img.shields.io/badge/GitHub%20API-181717?style=for-the-badge&logo=github&logoColor=white)
+- **SURE Trust** · Salesforce virtual internship focused on data modelling, access controls and Flow automation.
+- **Mindmatrix** · Android development internship building AI-assisted content tools with Kotlin and Jetpack Compose.
+- **Handshake AI** · Contract development with MongoDB, Express, React and Node.js.
+- **Vanillakart** · WordPress development with PHP, JavaScript and CSS.
 
-- Platform that analyzes **GitHub repositories** to extract languages, frameworks, and developer activity.
-- Generates **AI-assisted competency reports** to support developer assessment and hiring pipelines.
+**Visvesvaraya Technological University** · B.E. in Computer Science and Engineering, AI and Machine Learning minor · CGPA 8.6/10
 
 </details>
 
-<br/>
+<details>
+<summary><strong>Tools, earlier projects and credentials</strong></summary>
+
+I work with **Python, Java, C++, TypeScript, Kotlin and Apex**. My projects use PyTorch and ONNX for machine learning, React and Next.js for web interfaces, and MongoDB and SQL for data.
+
+Two earlier projects explored retrieval and developer tools. I built a search system over 4,000 pages of clinical references with LangChain and Pinecone, and a Flask app that uses the GitHub API to summarize the languages and frameworks in a developer’s repositories.
+
+**Selected credentials** · Oracle Cloud Infrastructure 2025 Generative AI Professional, AWS Academy Cloud Developing, Google Cloud Computing Foundations and NPTEL Programming in Java.
+
+**Illustration credits** · The sneaker is [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) test sample 1691 by Zalando Research ([MIT](https://github.com/karthiksamak-git/karthiksamak-git/blob/main/assets/Fashion-MNIST-LICENSE.txt)). Each dot in the [SQL comparison](https://github.com/karthiksamak-git/LLM-Fine-Tuning-Evaluation-Pipeline/blob/main/web/public/data/comparison.json) represents one question per row. The banner uses Space Grotesk by Florian Karsten.
+
+</details>
 
 ---
 
-<!-- ══════════════════════════════════════════════ GITHUB STATS ══════════════════════════════════════════════ -->
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:141e30,100:00ffaa&height=4"/>
-
-## GitHub Stats
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=karthiksamak-git&theme=radical&hide_border=true&include_all_commits=true&count_private=true&show_icons=true&rank_icon=percentile" height="195px"/>
-&nbsp;
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=karthiksamak-git&theme=radical&hide_border=true&layout=compact&langs_count=10" height="195px"/>
-
-<br/><br/>
-
-<img src="https://streak-stats.demolab.com/?user=karthiksamak-git&theme=radical&hide_border=true&border_radius=8&ring=00ffaa&fire=ff6b6b&currStreakLabel=00ffaa&sideLabels=00ffaa" width="65%"/>
-
-</div>
-
-<br/>
-
----
-
-<!-- ══════════════════════════════════════════════ HEATMAP ══════════════════════════════════════════════ -->
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:ff6b6b,33:ffd93d,66:a29bfe,100:00ffaa&height=4"/>
-
-## Heatmap
-
-<div align="center">
-
-<!-- Full-width contribution area chart -->
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=karthiksamak-git&theme=dracula" width="100%"/>
-
-<br/><br/>
-
-<!-- Row of colourful stat/chart cards -->
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=karthiksamak-git&theme=radical" width="32%"/>
-&nbsp;
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=karthiksamak-git&theme=tokyonight" width="32%"/>
-&nbsp;
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=karthiksamak-git&theme=dracula&utcOffset=5.5" width="32%"/>
-
-</div>
-
-<br/>
-
----
-
-
-
-<!-- ══════════════════════════════════════════════ EDUCATION ══════════════════════════════════════════════ -->
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:141e30,100:00ffaa&height=4"/>
-
-## Education
-
-<div align="center">
-
-| Institution | Qualification | Score |
-|:---|:---|:---:|
-| **Visvesvaraya Technological University**, India | B.E. – Computer Science & Engineering · Minor: AI & ML | **GPA: 8.6** |
-| **Govt PU College, Sagara**, India | Pre-University Course (PUC) | **87%** |
-
-</div>
-
-<br/>
-
----
-
-<!-- ══════════════════════════════════════════════ CERTIFICATIONS ══════════════════════════════════════════════ -->
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:141e30,100:00ffaa&height=4"/>
-
-## Achievements & Certifications
-
-<div align="center">
-
-![Hackathon](https://img.shields.io/badge/Karnataka%20State%20Level%20Hackathon-CRCE-00ffaa?style=for-the-badge&labelColor=0d1117)
-![Coursera](https://img.shields.io/badge/Coursera-Data%20Processing%20%26%20Analytics-0056D2?style=for-the-badge&logo=coursera&logoColor=white)
-![Google](https://img.shields.io/badge/Google%20Cloud-Computing%20Foundations-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
-![Salesforce](https://img.shields.io/badge/Salesforce-Trailblazer-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white)
-![Oracle](https://img.shields.io/badge/Oracle-GenAI%20Professional%20%7C%20OCI%202025-F80000?style=for-the-badge&logo=oracle&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS%20Academy-Cloud%20Developing-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![NPTEL](https://img.shields.io/badge/NPTEL-Programming%20in%20Java-blue?style=for-the-badge)
-![AI Minor](https://img.shields.io/badge/Minor%20Degree-AI%20%26%20ML%20(Ongoing)-7F52FF?style=for-the-badge)
-
-</div>
-
-<br/>
-
----
-
-<!-- ══════════════════════════════════════════════ QUOTE ══════════════════════════════════════════════ -->
-
-<div align="center">
-
-<img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical" width="70%"/>
-
-</div>
-
-<br/>
-
----
-
-<!-- ══════════════════════════════════════════════ CONNECT ══════════════════════════════════════════════ -->
-
-<div align="center">
-
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/karthik_samak)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/karthik-samak)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/karthiksamak-git)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nskarthiksamak@gmail.com)
-
-<br/>
-
-<!-- FOOTER WAVE -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00ffaa,50:243b55,100:141e30&height=130&section=footer&animation=twinkling"/>
-
-</div>
+I’m open to internships and collaborations. [Get in touch →](mailto:nskarthiksamak@gmail.com)

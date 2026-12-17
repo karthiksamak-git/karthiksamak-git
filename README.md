@@ -23,7 +23,7 @@ I trained a clothing classifier in PyTorch and exported it to ONNX. The 1.87 MB 
 </td>
 </tr>
 <tr>
-<td width="24%" align="center"><a href="https://llm-finetune-eval.vercel.app/results"><img width="100%" src="./assets/sql.svg" alt="Execution match on 200 questions. Zero-shot 19.5%, three-shot 45.5%, LoRA 77.5%."></a></td>
+<td width="24%" align="center"><a href="https://llm-finetune-eval.vercel.app/results"><picture><source media="(max-width: 1000px)" srcset="./assets/sql-compact.svg"><img width="100%" src="./assets/sql.svg" alt="Execution match on 200 questions. Zero-shot 19.5%, three-shot 45.5%, LoRA 77.5%."></picture></a></td>
 <td>
 <strong>Text-to-SQL with LoRA</strong><br>
 On 200 held-out questions, SmolLM2 matched the expected SQL results on synthetic tables <strong>19.5%</strong> of the time without examples and <strong>77.5%</strong> after fine-tuning.<br>

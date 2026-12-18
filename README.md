@@ -87,6 +87,10 @@ The two lines look like one until about *t* = 27. That separation is a hallmark 
   <a href="mailto:nskarthiksamak@gmail.com">Email me</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/karthik-samak/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0008-1883-1837">ORCID</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/sponsors/karthiksamak-git"><img src="./assets/visuals/sponsor.svg" width="234" alt="Sponsor Karthik Samak on GitHub"></a>
+</p>
+
 <picture>
   <source media="(max-width: 680px)" srcset="./assets/visuals/dusk-mobile.svg">
   <img width="100%" src="./assets/visuals/dusk.svg" alt="A golden sunset behind a neon skyline, with twin bridges reflected in the water.">

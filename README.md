@@ -83,7 +83,6 @@ The two lines look like one until about *t* = 27. That separation is a hallmark 
 ---
 
 <p align="center">
-  <strong>Open to internships and collaborations</strong><br>
   <a href="mailto:nskarthiksamak@gmail.com">Email me</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/karthik-samak/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0008-1883-1837">ORCID</a>
 </p>
 

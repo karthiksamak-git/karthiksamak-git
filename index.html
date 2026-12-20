@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#08090a">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Karthik Samak’s portfolio. Machine learning, scientific computing and software experiments in Bengaluru.">
-<title>Karthik Samak — Gravity</title>
+<title>Karthik Samak · karthiksamak.com</title>
 <link rel="stylesheet" href="./gravity/fonts.css">
 <link rel="modulepreload" href="./gravity/three.module.min.js">
 <script defer src="./gravity/gsap.min.js"></script>
@@ -197,6 +197,9 @@ h1,.intro p,.story,#detail,.tile strong,.job,#mail{overflow-wrap:anywhere}
 nav a{position:relative;z-index:1}
 body[data-active=home] #bar{background:linear-gradient(var(--bg),transparent)}
 
+@media(max-width:800px){.home{padding-bottom:calc(104px + env(safe-area-inset-bottom))}.intro #summary{max-width:28em}}
+@media (prefers-reduced-motion:reduce){.crowd div{animation:none!important}}
+
 </style>
 </head>
 <body data-active="home">
@@ -337,7 +340,7 @@ if(hidden.has('work')){$('discover').href='#lab';$('discover').firstElementChild
 all('.gravity').forEach(split);
 function motion(){
  document.body.classList.toggle('paused',paused);
- if(paused){$('cursor').style.opacity='0';if(gs)gs.set('.glyph',{clearProps:'transform,color'})}
+ if(paused){all('[data-shatter]').forEach(el=>el.style.visibility='');$('cursor').style.opacity='0';if(gs)gs.set('.glyph',{clearProps:'transform,color'})}
  $('motion').setAttribute('aria-label',paused?'Play motion':'Pause motion');$('motion').title=$('motion').getAttribute('aria-label');
  $('motion').innerHTML=paused?'<svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2"/></svg>';
  if(!paused)window.dispatchEvent(new Event('sceneResume'));
@@ -691,6 +694,7 @@ function navigate(){
  if(active===next){scrollTarget();return}
  if(!active||paused||reduce.matches||!gs){
    activate(next);
+   if(!gs&&!paused&&!reduce.matches)$(next).animate([{opacity:.12,transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
    if(!paused&&gs&&next==='home'){
      gs.from('.intro>*',{duration:.76,opacity:0,y:23,stagger:.075,ease:'power3.out',clearProps:'transform,opacity'});
      gs.from('#universe',{duration:1.35,opacity:0,scale:.9,ease:'expo.out',clearProps:'transform,opacity'})
@@ -2299,13 +2303,13 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       raf = 0
       canvas.classList.remove("active")
     }
-    const onRestored = () => location.reload()
+    const onRestored = () => { if (!failed) { draw(); canvas.classList.add('active'); wake() } }
     canvas.addEventListener("webglcontextlost", onLost)
     canvas.addEventListener("webglcontextrestored", onRestored)
 
     // ---- only spend the GPU while it is on screen and the tab is visible -----------
     let onScreen = true
-    const running = () => onScreen && !failed && !document.hidden && !still && !document.body.classList.contains('paused')
+    const running = () => onScreen && canvas.clientWidth>0 && !failed && !document.hidden && !still && !document.body.classList.contains('paused')
     const wake = () => {
       if (running() && !raf) {
         last = performance.now()
@@ -2409,7 +2413,7 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
 }
 document.addEventListener('DOMContentLoaded',()=>gravitySite({
   "site": {
-    "pageTitle": "Karthik Samak — Gravity",
+    "pageTitle": "Karthik Samak · karthiksamak.com",
     "description": "Karthik Samak, software developer in Bengaluru. Explore machine learning experiments, scientific computing and full-stack applications.",
     "brand": "KS",
     "workLink": "Work",

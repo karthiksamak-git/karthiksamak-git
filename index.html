@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karthik Samak — Software Developer</title>
+<meta name="description" content="Karthik Samak, software developer in Bengaluru. Explore machine learning experiments, scientific computing and full-stack applications.">
+<meta name="theme-color" content="#080b12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script async src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:dark;--bg:#080b12;--fg:#f7f4e9;--a:#ffb34a;--m:#a4adbd;--line:#ffffff20}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'Space Grotesk',Arial,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;transition:color .24s,background .24s,border-color .24s,transform .24s}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--a);outline-offset:5px}
+a:hover,button:hover,.active{color:var(--a)}
+.wrap{width:min(88%,1440px);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#080b12ed;backdrop-filter:blur(18px)}
+.bar,.row,.links,.btn,.brand,nav,footer,.tools{display:flex;align-items:center}
+.bar,.row,footer{justify-content:space-between}
+.bar{height:82px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-size:20px;font-weight:700;letter-spacing:-1px}
+.brand svg{width:38px;color:var(--a)}
+nav,.links{gap:clamp(18px,3vw,52px);font-size:14px}
+nav{color:#c4cad4}
+.btn,.circle{display:inline-flex;align-items:center;justify-content:center;gap:14px;border:1px solid #ffffff42;border-radius:50px;padding:13px 23px;font-size:15px;font-weight:600;white-space:nowrap}
+.btn svg,.circle svg,.links svg{width:18px;height:18px;transition:transform .3s}
+.btn:hover{border-color:var(--a);transform:translateY(-2px)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.gold{background:var(--a);color:#100d09;border-color:transparent;position:relative;overflow:hidden}
+.gold:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#fff8,transparent 70%);transform:translateX(-120%);transition:transform .55s}
+.gold:hover:after{transform:translateX(120%)}.gold:hover{background:#ffc372;color:#100d09}
+.bar .btn{font-size:14px;padding:9px 18px}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:45% 55%;align-items:center;min-height:clamp(625px,calc(100svh - 162px),930px)}
+main{overflow:clip}
+.mono,small,.tag{font:500 11px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em}
+.intro{z-index:1;pointer-events:none;padding:65px 0}.intro a{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--a)}
+.eyebrow:before{content:'';height:1px;width:32px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(85px,9.35vw,158px);line-height:.91;font-weight:600;letter-spacing:-.082em;margin:27px 0 28px}
+em{font-style:normal;color:var(--a)}
+.intro p{font-size:clamp(17px,1.4vw,23px);max-width:23em;color:#b4bccb;line-height:1.55;letter-spacing:-.02em}
+.actions{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+.stage{height:100%;position:relative;min-width:0;isolation:isolate}
+.stage:before{content:'';position:absolute;inset:-8% -25%;background:radial-gradient(ellipse,#17213988,transparent 67%);z-index:-2}
+.stage:after{content:'';position:absolute;inset:0 -10%;background-image:radial-gradient(#8999bb50 .85px,transparent 1px);background-size:25px 25px;mask-image:radial-gradient(ellipse,#000,transparent 74%);z-index:-1}
+#field{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-5px}
+#field:active{cursor:grabbing}
+.hint svg{width:16px;height:16px}.hint{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;color:var(--m);display:flex;align-items:center;gap:10px;font-size:10px}
+.tools{gap:10px}.circle{width:39px;height:39px;padding:0}.circle:hover{border-color:var(--a)}
+.status{border-block:1px solid var(--line);min-height:80px;gap:20px;color:var(--m)}
+.status>span,.tools span{display:flex;gap:12px;align-items:center}
+.tools span{margin-right:15px;color:var(--fg)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 12px #ffb34a80}
+section.block{padding:104px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(44px,5.6vw,94px);line-height:1.05;letter-spacing:-.065em;font-weight:500;margin:20px 0 40px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filters button{padding:8px 18px;border:1px solid var(--line);border-radius:28px;font-size:14px}
+.filters [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:45px 26px}
+.card{display:block;text-align:left;width:100%;min-width:0}
+.art{aspect-ratio:1.92;position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 115%,#3d3026 0%,#141a26 54%,#0e121b)}
+.art canvas{width:100%;height:100%;transition:transform .7s}
+.card:hover canvas{transform:scale(1.08)}
+.art small{position:absolute;left:20px;top:17px;color:var(--m)}
+.art .circle{position:absolute;right:16px;top:16px;background:#0b0f17}
+.card:hover .circle{background:var(--a);color:#080b12}
+h3{font-size:clamp(23px,2.1vw,36px);letter-spacing:-.04em;font-weight:500;line-height:1.2;margin:20px 0 8px}
+.card p,.muted,dialog p{color:var(--m)}
+#more{margin:45px auto 0;display:flex}[hidden]{display:none!important}
+.split{display:grid;grid-template-columns:42% 58%;gap:0}
+.bio{font-size:clamp(22px,2.1vw,34px);letter-spacing:-.035em;line-height:1.4}
+.job{border-top:1px solid var(--line);padding:18px 0;gap:15px}
+.job span:last-child{text-align:right;color:var(--m);font-size:14px}
+.jobs{margin-top:35px}
+#contact h2{font-size:clamp(55px,8vw,140px)}
+footer{padding:32px 0;gap:25px;flex-wrap:wrap}
+dialog{background:#101521;color:var(--fg);width:min(590px,92%);max-height:88svh;padding:clamp(22px,4vw,45px);border:1px solid #ffffff36;border-radius:20px}
+dialog::backdrop{background:#030610c9;backdrop-filter:blur(9px)}
+body:has(dialog[open]){overflow:hidden}
+dialog h3{font-size:38px;margin:26px 0 15px}dialog p{font-size:18px}
+#stack{margin-top:23px;font-size:14px;color:var(--a)}
+#menu{display:none}
+@media(max-width:850px){
+.bar{height:68px}.wrap{width:90%}#menu{display:flex}nav{display:none}nav.open{display:grid;position:absolute;inset:67px 0 auto;background:var(--bg);padding:24px 5%;border-bottom:1px solid var(--line);font-size:20px}
+.bar .btn{margin-left:auto;margin-right:14px}
+.hero{display:flex;flex-direction:column;align-items:stretch;min-height:auto}.intro{padding:54px 0 0}.intro p{max-width:29em}
+h1{font-size:clamp(74px,16vw,110px);margin:20px 0 22px}
+.stage{height:min(90vw,485px)}.actions{margin-top:24px}.hint{bottom:1%}
+.status{margin-top:20px}.status>span{display:none}.tools{width:100%}.tools span{margin-right:auto}
+.split{grid-template-columns:1fr}.block.block{padding:70px 0}.grid{gap:32px 18px}
+}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.btn{font-size:14px;padding:12px 16px;gap:9px}.links{flex-wrap:wrap}.tools span{font-size:10px}.filters button{font-size:13px;padding:7px 12px}.brand{font-size:17px}.job{align-items:flex-start;flex-direction:column;gap:2px}.job span:last-child{text-align:left}.intro p{font-size:16px}.art small{font-size:9px}.actions{gap:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top" aria-label="Karthik Samak home"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.8"><ellipse cx="24" cy="18" rx="23" ry="8" transform="rotate(-33 24 18)"/><ellipse cx="24" cy="18" rx="23" ry="8" transform="rotate(33 24 18)"/></svg>KS</a>
+<nav id="nav"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav>
+<a class="btn" href="#contact">Let’s talk <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+<button class="circle" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
+<main><div class="wrap">
+<section class="hero" aria-label="Introduction">
+<div class="intro"><div class="eyebrow mono">Software developer</div>
+<h1>Karthik<br>Samak<em>.</em></h1>
+<p>I build machine learning tools, interactive simulations and full-stack apps in Bengaluru, India.</p>
+<div class="actions"><a class="btn gold" href="#work">Explore work <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></a><a class="btn" href="https://github.com/karthiksamak-git" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg>GitHub ↗</a></div></div>
+<div class="stage"><canvas id="field" tabindex="0" aria-label="3D Lorenz attractor. Drag or use arrow keys to rotate. Space toggles motion. Double-click to reset.">Lorenz attractor simulation</canvas>
+<span class="hint mono"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 3v16h16" /> <path d="m5 19 6-6" /> <path d="m2 6 3-3 3 3" /> <path d="m18 16 3 3-3 3" /> </svg> Drag to rotate</span></div>
+</section>
+<div class="row status mono"><span><b class="dot"></b>Bengaluru, IN <time id="clock"></time></span>
+<div class="tools"><span><em>Fig. 01</em> Lorenz attractor</span><button class="circle" id="motion" aria-label="Pause animation">Ⅱ</button><button class="circle" id="reset" aria-label="Reset rotation" title="Reset rotation"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg></button></div></div>
+<section class="block" id="work"><div class="eyebrow mono">01 / Projects</div><h2>Selected work<em>.</em></h2>
+<div class="filters" id="filters" aria-label="Filter projects"></div><div class="grid" id="projects"></div><button class="btn" id="more">Show all projects</button></section>
+<section class="block split" id="about"><div><div class="eyebrow mono">02 / About</div><h2>About me<em>.</em></h2></div>
+<div><p class="bio">I found my way into software without a grand plan. What kept me here was the chance to make an idea tangible, whether that’s a sketch a browser can recognize or a map that helps someone find a waste collection truck.</p><br>
+<p class="muted">I study Computer Science and Engineering at Jyothy Institute of Technology in Bengaluru, with a minor in AI. I work across Python, TypeScript, C++, Kotlin and Apex.</p>
+<div class="actions"><a class="btn" href="https://karthik-voice-bot.vercel.app/" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /> </svg>Ask my voice bot ↗</a></div></div></section>
+<section class="block split" id="experience"><div><div class="eyebrow mono">03 / Background</div><h2>Experience<em>.</em></h2></div><div>
+<div class="row job"><span>SURE Trust</span><span>Salesforce virtual internship</span></div>
+<div class="row job"><span>MindMatrix</span><span>Android &amp; GenAI internship</span></div>
+<div class="row job"><span>Handshake AI</span><span>Full-stack contract development</span></div>
+<div class="row job"><span>Vanillakart</span><span>Web development internship</span></div>
+<div class="jobs"><div class="mono eyebrow">Credentials</div><br><p class="muted">Oracle Cloud Infrastructure 2025 Generative AI Professional · AWS Academy Cloud Developing · Google Cloud Computing Foundations · NPTEL Programming in Java</p></div>
+</div></section>
+<section id="contact" class="block"><div class="mono eyebrow">04 / Contact</div><h2>Let’s build together<em>.</em></h2><div class="actions"><a class="btn gold" href="mailto:nskarthiksamak@gmail.com">nskarthiksamak@gmail.com ↗</a><button id="copy" class="btn" aria-live="polite">Copy email</button></div></section>
+<footer><span class="mono muted">© Karthik Samak</span><div class="links"><a href="https://github.com/karthiksamak-git">GitHub ↗</a><a href="https://www.linkedin.com/in/karthik-samak/">LinkedIn ↗</a><a href="https://orcid.org/0009-0008-1883-1837">ORCID ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</div></main>
+<dialog id="detail" aria-labelledby="title"><div class="row"><span class="mono eyebrow" id="category"></span><button class="circle" id="close" aria-label="Close project">✕</button></div><h3 id="title"></h3><p id="description"></p><div id="stack"></div><div class="actions"><a id="source" target="_blank" rel="noopener" class="btn gold">View source ↗</a><a class="btn" id="demo" target="_blank" rel="noopener">Open demo ↗</a></div></dialog>
+<!-- Lucide 0.468.0 https://github.com/lucide-icons/lucide
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+-->
+<script>
+const $=id=>document.getElementById(id), tau=Math.PI*2;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function orbit(){
+  let x=1,y=1,z=1;
+  const path=[], f=([x,y,z])=>[10*(y-x),x*(28-z)-y,x*y-8*z/3];
+  for(let i=0;i<21200;i++){
+    const v=[x,y,z],shift=(d,h)=>v.map((a,k)=>a+h*d[k]);
+    const a=f(v),b=f(shift(a,.0025)),c=f(shift(b,.0025)),d=f(shift(c,.005));
+    [x,y,z]=v.map((n,k)=>n+.005*(a[k]+2*b[k]+2*c[k]+d[k])/6);
+    if(i>=1200)path.push([x,y,z-25]);
+  }
+  return path
+}
+const path=orbit(),canvas=$('field'),ctx=canvas.getContext('2d',{alpha:true});
+let w,h,angle=.66,tilt=-.16,t=0,playing=!reduced.matches,visible=true,drag=null,last=0;
+const px=new Float32Array(path.length),py=new Float32Array(path.length),pz=new Float32Array(path.length);
+function resize(){
+ const r=Math.min(devicePixelRatio||1,2);w=canvas.clientWidth;h=canvas.clientHeight;
+ canvas.width=w*r;canvas.height=h*r;ctx.setTransform(r,0,0,r,0,0);paint()
+}
+function paint(){
+ const s=Math.min(w,h),a=angle+.14*Math.sin(t*.32),b=tilt+.07*Math.sin(t*.42),ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w*.50,h*.48);
+ ctx.strokeStyle='#9fb4df26';ctx.lineWidth=.7;
+ ctx.beginPath();ctx.arc(0,0,s*.414,0,tau);ctx.stroke();
+ for(let i=0;i<120;i++){
+  let j=i*tau/120,r=s*.414;
+  ctx.beginPath();ctx.moveTo(Math.cos(j)*r,Math.sin(j)*r);r+=i%10?2:7;ctx.lineTo(Math.cos(j)*r,Math.sin(j)*r);ctx.stroke()
+ }
+ ctx.rotate(-.21);
+ let maxX=0,maxY=0;
+ for(let i=0;i<path.length;i++){
+  const v=path[i],u=v[1]*ca-v[0]*sa,depth=u*cb+v[2]*sb,k=115/(115-depth);
+  px[i]=(v[0]*ca+v[1]*sa)*k;py[i]=(-v[2]*cb+u*sb)*k;pz[i]=depth;
+  maxX=Math.max(maxX,Math.abs(px[i]));maxY=Math.max(maxY,Math.abs(py[i]))
+ }
+ const scale=Math.min(s*.46/maxX,s*.38/maxY);
+ ctx.scale(scale,scale);ctx.globalCompositeOperation='lighter';ctx.lineJoin='round';
+ function stroke(start,end,col,size){
+   ctx.beginPath();ctx.moveTo(px[start],py[start]);for(let j=start+1;j<=end;j++)ctx.lineTo(px[j],py[j]);
+   ctx.strokeStyle=col;ctx.lineWidth=size/scale;ctx.stroke()
+ }
+ stroke(0,path.length-1,'rgba(255,104,9,.024)',s*.011);
+ stroke(0,path.length-1,'rgba(255,127,14,.075)',s*.003);
+ for(let i=0;i<path.length-1;i+=24){
+  const front=pz[i]>0;
+  stroke(i,Math.min(path.length-1,i+24),front?'rgba(255,170,58,.65)':'rgba(252,120,21,.42)',front?1.05:.75)
+ }
+ for(let j=0;j<38;j++){
+  const i=Math.floor((j*517+t*(115+23*(j%4)))%(path.length-90))+80;
+  stroke(i-65,i,'#ff9f3440',1.8);stroke(i-18,i,'#ffd593bf',1.5);
+  ctx.beginPath();ctx.arc(px[i],py[i],1.55/scale,0,tau);ctx.fillStyle='#fff2c9';ctx.fill()
+ }
+ ctx.restore()
+}
+let pending=false;function schedule(){if(!pending){pending=true;window.requestAnimationFrame(frame)}}
+function frame(now){pending=false;
+ if(visible&&playing&&!drag&&now-last>=32){t+=Math.min(.06,(now-last)/1000);last=now;paint()}
+ if(visible&&playing)schedule()
+}
+function play(value){
+ const was=playing;playing=value;
+ $('motion').innerHTML=playing?'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="14" y="4" width="4" height="16" rx="1" /> <rect x="6" y="4" width="4" height="16" rx="1" /> </svg>':'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg>';$('motion').title=playing?'Pause animation':'Play animation';$('motion').setAttribute('aria-label',$('motion').title);
+ if(!was&&playing&&visible)schedule()
+}
+function reset(){angle=.66;tilt=-.16;t=0;paint()}
+$('motion').onclick=()=>play(!playing);$('reset').onclick=reset;canvas.ondblclick=reset;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
+canvas.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.01;tilt=drag[3]+(e.clientY-drag[1])*.008;paint()}};
+canvas.onlostpointercapture=canvas.onpointercancel=()=>drag=null;
+canvas.onkeydown=e=>{
+ if(e.key===' '){e.preventDefault();play(!playing)}
+ if(e.key.startsWith('Arrow')){e.preventDefault();angle+=e.key==='ArrowLeft'?-.13:e.key==='ArrowRight'?.13:0;tilt+=e.key==='ArrowUp'?-.13:e.key==='ArrowDown'?.13:0;paint()}
+};
+reduced.onchange=()=>play(!reduced.matches);
+new ResizeObserver(resize).observe(canvas);
+new IntersectionObserver(([entry])=>{const old=visible;visible=entry.isIntersecting;if(!old&&visible&&playing)schedule()}).observe(canvas);
+play(playing);resize();if(playing)schedule();
+
+const data=[
+ [
+  "Sketch classifier",
+  "AI & ML",
+  "Draw an item of clothing and classify it on your device.",
+  "A residual network trained on Fashion-MNIST runs locally in the browser as a 1.87 MB ONNX model. The recorded run reached 87.85% accuracy on 2,000 held-out images. Hand-drawn sketches are a different test.",
+  "PyTorch · ONNX · WebAssembly",
+  "End-to-End-Deep-Learning-Training-Framework",
+  "https://dl-train-framework.vercel.app/playground"
+ ],
+ [
+  "EventHub",
+  "Web",
+  "From ticket selection to QR admission.",
+  "Organizers publish events, check UPI payments and track attendance. Attendees select tickets and present a QR code at the door.",
+  "React · Express · Node.js · MongoDB",
+  "EventHub",
+  "https://event-hub-84xa.vercel.app/events"
+ ],
+ [
+  "Numerical playground",
+  "Science",
+  "Explore differential equations through interactive plots.",
+  "Compare numerical methods for differential equations, integration and optimization. Python and C++ implementations are checked against analytical solutions and SciPy. The browser runs TypeScript versions.",
+  "Python · C++17 · SciPy · Next.js",
+  "Scientific-Computing-Numerical-Simulation-Platform",
+  "https://scientific-computing-numerical-simu.vercel.app/playground"
+ ],
+ [
+  "Text to SQL",
+  "AI & ML",
+  "How much does fine-tuning improve a small language model?",
+  "On 200 held-out questions, SmolLM2 matched the reference query results on synthetic SQLite tables 19.5% of the time without examples, 45.5% with three examples and 77.5% after LoRA fine-tuning.",
+  "Python · SmolLM2 · LoRA · SQLite",
+  "LLM-Fine-Tuning-Evaluation-Pipeline",
+  "https://llm-finetune-eval.vercel.app/results"
+ ],
+ [
+  "RenewalIQ",
+  "Web",
+  "Understand what changed in a customer’s health score.",
+  "Salesforce account teams can see which signals moved a score on a 0–100 scale. Apex rules create follow-up tasks when renewal risk rises. The demo uses fictional accounts.",
+  "Salesforce · Apex · Lightning Web Components",
+  "renewaliq-salesforce",
+  ""
+ ],
+ [
+  "Grama Waste Tracker",
+  "Mobile",
+  "Track village waste collection and report dumping sites.",
+  "Drivers share their location, residents follow a vehicle on the map and administrators review and resolve reports.",
+  "Kotlin · Jetpack Compose · Firebase · Google Maps",
+  "GramaWasteTracker",
+  ""
+ ],
+ [
+  "CareerVerse",
+  "Web",
+  "Connect skill assessments with interview practice.",
+  "Engineering students can use their assessment results to plan learning milestones, try coding exercises, explore jobs and practice mock interviews.",
+  "Next.js · Prisma · PostgreSQL · Groq",
+  "jit23_team49",
+  ""
+ ],
+ [
+  "Model benchmarking",
+  "AI & ML",
+  "Compare accuracy, speed and model size across classifiers.",
+  "The pipeline keeps training and test splits consistent and records runs in MLflow. An RBF support vector machine achieved 93.78% mean accuracy in the recorded four-dataset comparison.",
+  "Python · Scikit-learn · MLflow",
+  "ML-Model-Benchmarking-Evaluation-Framework",
+  ""
+ ],
+ [
+  "GitSkill Insights",
+  "Web",
+  "Turn repository metadata into readable developer reports.",
+  "A command-line tool and web interface summarize language use, repository activity and collaboration. Reports export to HTML, Markdown and JSON.",
+  "TypeScript · Node.js · Express · GitHub API",
+  "gitskill-insights",
+  ""
+ ],
+ [
+  "Medical reference chatbot",
+  "AI & ML",
+  "Search passages in a medical reference collection.",
+  "A retrieval experiment that uses semantic search to find PDF passages and supplies them to a language model. Generated answers are unverified and the demo is unsuitable for clinical decisions.",
+  "Flask · LangChain · Pinecone · Groq",
+  "END-TO-END-MEDICAL-CHATBOT-GEN-AI",
+  ""
+ ],
+ [
+  "Indian logistics",
+  "Web",
+  "Map routes and compare carrier activity across India.",
+  "A browser dashboard generates 50 sample shipments and calculates distances. Explore status, shipment values and carrier activity using simulated data.",
+  "JavaScript · HTML · CSS",
+  "indian-logistics-dashboard",
+  ""
+ ],
+ [
+  "Neon Pulse",
+  "Games",
+  "An arcade shooter with independent movement and aim.",
+  "A desktop game where players dodge enemies and aim separately as the interval between spawns shrinks.",
+  "Python · Pygame",
+  "neon-pulse",
+  ""
+ ],
+ [
+  "Karthik Voice Bot",
+  "AI & ML",
+  "Ask questions about my work by voice.",
+  "The browser handles speech recognition and playback. A Flask endpoint sends the transcript and profile context to Groq to generate a response.",
+  "Python · Flask · Groq · Web Speech API",
+  "karthik-voice-bot",
+  "https://karthik-voice-bot.vercel.app/"
+ ],
+ [
+  "Lorenz experiment",
+  "Science",
+  "Watch two nearly identical starting points diverge.",
+  "The Python experiment changes the initial x coordinate by one millionth and compares the trajectories. The sculpture at the top of this site uses the same fourth-order Runge–Kutta method.",
+  "Python · Numerical methods · Canvas",
+  "karthiksamak-git/blob/main/lorenz.py",
+  ""
+ ]
+];
+function art(el,n){
+ el.width=940;el.height=490;const c=el.getContext('2d');c.translate(470,245);
+ c.lineWidth=2;c.strokeStyle='#ffb34a';c.fillStyle='#ffba58';c.font='22px monospace';
+ const dot=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,tau);c.fill()};
+ const line=(x,y,u,v)=>{c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()};
+ if(n===0){
+ for(let x=-20;x<=20;x++)for(let y=-15;y<=15;y++){
+ let u=Math.abs(x);if((y<0&&u<19+y*.52&&y>-14&&(u>5||y>-10)&&u<16-y*.32)||(u<=10&&y>=0&&y<=14)){
+ c.fillStyle=(x+y)%5?'#ffae45':'#ffe1a0';c.globalAlpha=.55+.4*Math.sin(x*.18+y*.12);c.fillRect(x*12,y*12,10,10)}
+ }
+ }else if(n===1){
+ c.rotate(-.16);c.fillStyle='#ffb34a';c.beginPath();c.roundRect(-270,-114,540,228,18);c.fill();c.fillStyle='#12151d';
+ dot(110,-114,17);dot(110,114,17);c.font='bold 57px Arial';c.fillText('EventHub',-230,15);c.font='18px monospace';c.fillText('ADMIT ONE    /    01',-228,72);
+ for(let i=0;i<36;i++)c.fillRect(150+3*i,-78,1+Math.sin(i)*1.4,156)
+ }else if(n===3){
+ c.font='bold 33px monospace';['SELECT project, score','FROM experiments','WHERE model = ’LoRA’','ORDER BY score DESC;'].forEach((s,i)=>{c.fillStyle=i%2?'#fff5dd':'#ffb34a';c.fillText(s.replaceAll('’',"'"),-225,i*62-80)})
+ }else if(n===4){
+ for(let i=0;i<81;i++){let a=.8*Math.PI+i*.055;c.strokeStyle=i<65?'#ffb34a':'#495263';line(145*Math.cos(a),145*Math.sin(a),185*Math.cos(a),185*Math.sin(a))}
+ c.font='bold 90px Arial';c.fillText('81',-50,25);c.font='18px monospace';c.fillText('ACCOUNT HEALTH',-74,70)
+ }else if(n===5||n===10){
+ c.rotate(-.21);c.strokeStyle='#faf3e623';for(let i=-700;i<710;i+=58){line(i,-400,i,400);line(-700,i,700,i)}
+ c.strokeStyle='#ffb34a';c.lineWidth=7;c.beginPath();c.moveTo(-232,58);c.lineTo(-116,58);c.lineTo(-116,-58);c.lineTo(116,-58);c.lineTo(116,0);c.lineTo(232,0);c.stroke();dot(-232,58,15);dot(232,0,15);c.strokeStyle='#ffb34a55';c.beginPath();c.arc(232,0,42,0,tau);c.stroke()
+ }else if(n===13){
+ c.scale(8,8);c.lineWidth=.07;c.globalAlpha=.45;c.beginPath();path.slice(0,7000).forEach(([x,y,z])=>c.lineTo(x+y*.43,-z));c.stroke()
+ }else if(n===11){
+ c.beginPath();c.moveTo(0,-120);c.lineTo(86,88);c.lineTo(0,48);c.lineTo(-86,88);c.closePath();c.fill();for(let i=0;i<90;i++)dot(Math.sin(i*34)*400,Math.cos(i*8)*200,i%4)
+ }else{
+ for(let j=0;j<42;j++){c.beginPath();c.globalAlpha=.28+j/80;
+ for(let i=-400;i<=400;i+=3){const x=i/110;let y=Math.exp(-x*x*.21)*Math.sin(x*(n===2?2.1:n*.46)+j*.069)*126+(j-21)*4;c.lineTo(i,y)}c.stroke()}
+ }
+}
+let filter='All',expanded=false;
+function show(i){
+ const [name,group,brief,desc,stack,repo,url]=data[i];
+ $('category').textContent=group;$('title').textContent=name;$('description').textContent=desc;$('stack').textContent=stack;
+ $('source').href='https://github.com/karthiksamak-git/'+repo;
+ $('demo').hidden=!url;$('demo').href=url||'#';$('detail').showModal()
+}
+function draw(){
+ const grid=$('projects');grid.replaceChildren();
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===filter);
+ data.forEach(([name,group,brief],i)=>{
+ if(filter==='All'?(!expanded&&i>=6):group!==filter)return;
+ const btn=document.createElement('button');btn.className='card';btn.setAttribute('aria-haspopup','dialog');
+ btn.innerHTML='<div class="art"><canvas aria-hidden="true"></canvas><small>'+String(i+1).padStart(2,'0')+' / '+group+'</small><span class="circle">↗</span></div><h3>'+name+'</h3><p>'+brief+'</p>';
+ btn.onclick=()=>show(i);grid.append(btn);art(btn.querySelector('canvas'),i)
+ });
+ $('more').hidden=filter!=='All';$('more').textContent=expanded?'Show fewer ↑':'View all '+data.length+' projects ↓'
+}
+for(const group of ['All',...new Set(data.map(p=>p[1]))]){
+ const b=document.createElement('button');b.textContent=group;b.onclick=()=>{filter=group;expanded=false;draw()};$('filters').append(b)
+}
+draw();
+$('more').onclick=()=>{expanded=!expanded;draw();if(!expanded)$('work').scrollIntoView();else $('projects').children[6].focus()};
+$('close').onclick=()=>$('detail').close();
+$('detail').onclick=e=>{if(e.target===$('detail')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
+function menu(open){$('nav').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);$('menu').textContent=open?'×':'☰'}
+$('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText('nskarthiksamak@gmail.com');$('copy').textContent='Copied ✓'}
+ catch{let r=document.createRange();r.selectNodeContents(document.querySelector('[href^="mailto:"]'));let s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Email selected'}
+ setTimeout(()=>$('copy').textContent='Copy email',2400)
+};
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function clock(){$('clock').textContent=fmt.format(new Date())+' IST'}
+clock();setInterval(clock,1000);
+window.addEventListener('load',()=>{
+
+ if(window.gsap&&!reduced.matches&&scrollY<30){
+ gsap.from('.intro>*',{y:18,opacity:.25,stagger:.075,duration:.7,ease:'power3.out',clearProps:'transform,opacity'});
+ gsap.from('.stage',{scale:.93,duration:1.1,ease:'power3.out',clearProps:'transform'})
+ }
+});
+</script></body></html>

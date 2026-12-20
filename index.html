@@ -353,8 +353,9 @@ footer{gap:16px;flex-wrap:wrap}
 .cover img{object-position:center;opacity:0;transition:opacity .36s,transform .7s cubic-bezier(.17,.86,.24,1)}
 .cover.illustrated img{opacity:1}
 .cover.illustrated canvas{visibility:hidden}
-#capture{border:1px solid var(--edge);border-radius:14px;overflow:hidden;margin:0 0 20px;max-height:32vh;overflow-y:auto}
-#capture img{display:block;width:100%;height:auto}
+#capture{border:1px solid var(--edge);border-radius:14px;overflow:hidden;margin:0 0 20px;aspect-ratio:2.02;height:auto;max-height:31svh;background:#090d20}
+#capture a,#capture img,#capture canvas{display:block;width:100%;height:100%;object-fit:contain}
+#capture a{cursor:zoom-in}#capture a:focus-visible{outline-offset:-4px}
 #detail{color:#c6d3e7}
 .cover .round{background:#060c21ad;backdrop-filter:blur(10px)}
 html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
@@ -514,8 +515,325 @@ const arrival=(()=>{
 </dialog>
 <canvas id="warp" aria-hidden="true"></canvas><div id="cursor" aria-hidden="true"></div><div id="toast" role="status"></div>
 <noscript>Please enable JavaScript for the interactive portfolio. <a href="https://github.com/karthiksamak-git">Karthik on GitHub</a></noscript>
+<script type="application/json" id="portfolio-content">
+{
+  "content": {
+    "site": {
+      "pageTitle": "Karthik Samak · karthiksamak.com",
+      "description": "Karthik Samak, software developer in Bengaluru. Explore machine learning experiments, scientific computing and full-stack applications.",
+      "brand": "",
+      "workLink": "Work",
+      "aboutLink": "About",
+      "experienceLink": "Experience",
+      "contactLink": "Let’s talk",
+      "footer": "© Karthik Samak",
+      "back": "Back to top"
+    },
+    "hero": {
+      "first": "Karthik",
+      "last": "Samak",
+      "role": "Software developer",
+      "summary": "I build machine learning tools, scientific simulations and full-stack apps.",
+      "city": "Bengaluru, IN",
+      "timeZone": "Asia/Kolkata",
+      "timeLabel": "IST",
+      "primary": "Explore work",
+      "secondary": "GitHub",
+      "profileUrl": "https://github.com/karthiksamak-git",
+      "showClock": true
+    },
+    "design": {
+      "background": "#040617",
+      "text": "#f7f9ff",
+      "accent": "#89dfff",
+      "muted": "#b9c5df",
+      "surface": "#0a1026",
+      "font": "Space Grotesk",
+      "nameSize": 100,
+      "buttonRadius": 50,
+      "cardRadius": 18,
+      "spacing": 104,
+      "columns": 2
+    },
+    "motion": {
+      "caption": "Asteroid belt",
+      "number": "Fig. 01",
+      "hint": "",
+      "play": true,
+      "speed": 100,
+      "angle": 24,
+      "tilt": 19,
+      "glow": 100,
+      "points": 20000,
+      "showOrbit": true,
+      "showGrid": true,
+      "showRibbon": true,
+      "reverse": false
+    },
+    "sections": [
+      {
+        "anchor": "work",
+        "title": "Selected work",
+        "label": "01 / Projects",
+        "visible": true
+      },
+      {
+        "anchor": "about",
+        "title": "About me",
+        "label": "02 / About",
+        "visible": true
+      },
+      {
+        "anchor": "experience",
+        "title": "Experience",
+        "label": "03 / Background",
+        "visible": true
+      },
+      {
+        "anchor": "contact",
+        "title": "Let’s build together",
+        "label": "04 / Contact",
+        "visible": true
+      }
+    ],
+    "gallery": {
+      "initialCount": 14,
+      "filters": true,
+      "all": "All",
+      "show": "View all",
+      "noun": "projects",
+      "less": "Show fewer",
+      "source": "View source",
+      "demo": "Open demo"
+    },
+    "projects": [
+      {
+        "title": "Sketch classifier",
+        "category": "AI & ML",
+        "summary": "Draw an item of clothing and classify it on your device.",
+        "detail": "A residual network trained on Fashion-MNIST runs locally in the browser as a 1.87 MB ONNX model. The recorded run reached 87.85% accuracy on 2,000 held-out images. Hand-drawn sketches are a different test.",
+        "stack": "PyTorch · ONNX · WebAssembly",
+        "sourceUrl": "https://github.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework",
+        "demoUrl": "https://dl-train-framework.vercel.app/playground",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework/6fae05e191dc1000fd92d2de8478eb9c80c146d8/docs/screenshots/playground.png",
+        "artwork": 0,
+        "visible": true
+      },
+      {
+        "title": "EventHub",
+        "category": "Web",
+        "summary": "From ticket selection to QR admission.",
+        "detail": "Organizers publish events, check UPI payments and track attendance. Attendees select tickets and present a QR code at the door.",
+        "stack": "React · Express · Node.js · MongoDB",
+        "sourceUrl": "https://github.com/karthiksamak-git/EventHub",
+        "demoUrl": "https://event-hub-84xa.vercel.app/events",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/EventHub/958aea4e938b0a36e31be9b439071c880d04ef29/docs/screenshots/02-events.jpg",
+        "artwork": 1,
+        "visible": true
+      },
+      {
+        "title": "Numerical playground",
+        "category": "Science",
+        "summary": "Explore differential equations through interactive plots.",
+        "detail": "Compare numerical methods for differential equations, integration and optimization. Python and C++ implementations are checked against analytical solutions and SciPy. The browser runs TypeScript versions.",
+        "stack": "Python · C++17 · SciPy · Next.js",
+        "sourceUrl": "https://github.com/karthiksamak-git/Scientific-Computing-Numerical-Simulation-Platform",
+        "demoUrl": "https://scientific-computing-numerical-simu.vercel.app/playground",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/Scientific-Computing-Numerical-Simulation-Platform/ec3987242211099811b10ef0a9e110c5ab7a4a26/figures/ode_lorenz_attractor.png",
+        "artwork": 2,
+        "visible": true
+      },
+      {
+        "title": "Text to SQL",
+        "category": "AI & ML",
+        "summary": "How much does fine-tuning improve a small language model?",
+        "detail": "On 200 held-out questions, SmolLM2 matched the reference query results on synthetic SQLite tables 19.5% of the time without examples, 45.5% with three examples and 77.5% after LoRA fine-tuning.",
+        "stack": "Python · SmolLM2 · LoRA · SQLite",
+        "sourceUrl": "https://github.com/karthiksamak-git/LLM-Fine-Tuning-Evaluation-Pipeline",
+        "demoUrl": "https://llm-finetune-eval.vercel.app/results",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/LLM-Fine-Tuning-Evaluation-Pipeline/035be91a56106aa0cee350e50738a04baa1fba6e/figures/metrics_comparison.png",
+        "artwork": 3,
+        "visible": true
+      },
+      {
+        "title": "RenewalIQ",
+        "category": "Web",
+        "summary": "Understand what changed in a customer’s health score.",
+        "detail": "Salesforce account teams can see which signals moved a score on a 0–100 scale. Apex rules create follow-up tasks when renewal risk rises. The demo uses fictional accounts.",
+        "stack": "Salesforce · Apex · Lightning Web Components",
+        "sourceUrl": "https://github.com/karthiksamak-git/renewaliq-salesforce",
+        "demoUrl": "",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/renewaliq-salesforce/211d972099744ba89fb3ef685015aadcad6238f2/docs/screenshots/command-center.png",
+        "artwork": 4,
+        "visible": true
+      },
+      {
+        "title": "Grama Waste Tracker",
+        "category": "Mobile",
+        "summary": "Track village waste collection and report dumping sites.",
+        "detail": "Drivers share their location, residents follow a vehicle on the map and administrators review and resolve reports.",
+        "stack": "Kotlin · Jetpack Compose · Firebase · Google Maps",
+        "sourceUrl": "https://github.com/karthiksamak-git/GramaWasteTracker",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 5,
+        "visible": true
+      },
+      {
+        "title": "CareerVerse",
+        "category": "Web",
+        "summary": "Connect skill assessments with interview practice.",
+        "detail": "Engineering students can use their assessment results to plan learning milestones, try coding exercises, explore jobs and practice mock interviews.",
+        "stack": "Next.js · Prisma · PostgreSQL · Groq",
+        "sourceUrl": "https://github.com/karthiksamak-git/jit23_team49",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 6,
+        "visible": true
+      },
+      {
+        "title": "Model benchmarking",
+        "category": "AI & ML",
+        "summary": "Compare accuracy, speed and model size across classifiers.",
+        "detail": "The pipeline keeps training and test splits consistent and records runs in MLflow. An RBF support vector machine achieved 93.78% mean accuracy in the recorded four-dataset comparison.",
+        "stack": "Python · Scikit-learn · MLflow",
+        "sourceUrl": "https://github.com/karthiksamak-git/ML-Model-Benchmarking-Evaluation-Framework",
+        "demoUrl": "",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/ML-Model-Benchmarking-Evaluation-Framework/1da3fbd1a4583e23867801adfdf52209bc9d9377/figures/leaderboard_ci.png",
+        "artwork": 7,
+        "visible": true
+      },
+      {
+        "title": "GitSkill Insights",
+        "category": "Web",
+        "summary": "Turn repository metadata into readable developer reports.",
+        "detail": "A command-line tool and web interface summarize language use, repository activity and collaboration. Reports export to HTML, Markdown and JSON.",
+        "stack": "TypeScript · Node.js · Express · GitHub API",
+        "sourceUrl": "https://github.com/karthiksamak-git/gitskill-insights",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 8,
+        "visible": true
+      },
+      {
+        "title": "Medical reference chatbot",
+        "category": "AI & ML",
+        "summary": "Search passages in a medical reference collection.",
+        "detail": "A retrieval experiment that uses semantic search to find PDF passages and supplies them to a language model. Generated answers are unverified and the demo is unsuitable for clinical decisions.",
+        "stack": "Flask · LangChain · Pinecone · Groq",
+        "sourceUrl": "https://github.com/karthiksamak-git/END-TO-END-MEDICAL-CHATBOT-GEN-AI",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 9,
+        "visible": true
+      },
+      {
+        "title": "Indian logistics",
+        "category": "Web",
+        "summary": "Map routes and compare carrier activity across India.",
+        "detail": "A browser dashboard generates 50 sample shipments and calculates distances. Explore status, shipment values and carrier activity using simulated data.",
+        "stack": "JavaScript · HTML · CSS",
+        "sourceUrl": "https://github.com/karthiksamak-git/indian-logistics-dashboard",
+        "demoUrl": "",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/indian-logistics-dashboard/2d8fc419d40079e4670720f0c2b88893b7b2ee0b/screenshots/dashboard.png",
+        "artwork": 10,
+        "visible": true
+      },
+      {
+        "title": "Neon Pulse",
+        "category": "Games",
+        "summary": "An arcade shooter with independent movement and aim.",
+        "detail": "A desktop game where players dodge enemies and aim separately as the interval between spawns shrinks.",
+        "stack": "Python · Pygame",
+        "sourceUrl": "https://github.com/karthiksamak-git/neon-pulse",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 11,
+        "visible": true
+      },
+      {
+        "title": "Karthik Voice Bot",
+        "category": "AI & ML",
+        "summary": "Ask questions about my work by voice.",
+        "detail": "The browser handles speech recognition and playback. A Flask endpoint sends the transcript and profile context to Groq to generate a response.",
+        "stack": "Python · Flask · Groq · Web Speech API",
+        "sourceUrl": "https://github.com/karthiksamak-git/karthik-voice-bot",
+        "demoUrl": "https://karthik-voice-bot.vercel.app/",
+        "imageUrl": "",
+        "artwork": 12,
+        "visible": true
+      },
+      {
+        "title": "Lorenz experiment",
+        "category": "Science",
+        "summary": "Watch two nearly identical starting points diverge.",
+        "detail": "The Python experiment changes the initial x coordinate by one millionth and compares the trajectories. The solver integrates the trajectories with the fourth-order Runge–Kutta method.",
+        "stack": "Python · Numerical methods · Canvas",
+        "sourceUrl": "https://github.com/karthiksamak-git/karthiksamak-git/blob/main/lorenz.py",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 13,
+        "visible": true
+      }
+    ],
+    "about": {
+      "story": "I found my way into software without a grand plan. What kept me here was the chance to make an idea tangible, whether that’s a sketch a browser can recognize or a map that helps someone find a waste collection truck.",
+      "education": "I study Computer Science and Engineering at Jyothy Institute of Technology in Bengaluru, with a minor in AI. I work across Python, TypeScript, C++, Kotlin and Apex.",
+      "action": "Ask my voice bot",
+      "voiceUrl": "https://karthik-voice-bot.vercel.app/",
+      "portraitUrl": "",
+      "credentialsTitle": "Credentials",
+      "credentials": "Oracle Cloud Infrastructure 2025 Generative AI Professional · AWS Academy Cloud Developing · Google Cloud Computing Foundations · NPTEL Programming in Java"
+    },
+    "jobs": [
+      {
+        "organization": "SURE Trust",
+        "role": "Salesforce virtual internship",
+        "visible": true
+      },
+      {
+        "organization": "MindMatrix",
+        "role": "Android & GenAI internship",
+        "visible": true
+      },
+      {
+        "organization": "Handshake AI",
+        "role": "Full-stack contract development",
+        "visible": true
+      },
+      {
+        "organization": "Vanillakart",
+        "role": "Web development internship",
+        "visible": true
+      }
+    ],
+    "contact": {
+      "email": "nskarthiksamak@gmail.com",
+      "copy": "Copy email",
+      "copied": "Copied ✓"
+    },
+    "links": [
+      {
+        "label": "GitHub",
+        "linkUrl": "https://github.com/karthiksamak-git",
+        "visible": true
+      },
+      {
+        "label": "LinkedIn",
+        "linkUrl": "https://www.linkedin.com/in/karthik-samak/",
+        "visible": true
+      },
+      {
+        "label": "ORCID",
+        "linkUrl": "https://orcid.org/0009-0008-1883-1837",
+        "visible": true
+      }
+    ]
+  }
+}
+</script>
 <script>
-// Public content is separate from the renderer. The GitHub build has no editor routes or credentials.
+// Read only the public edition bundled with this page.
 function gravitySite(cfg) {
 'use strict';
 const $=id=>document.getElementById(id),all=(s,parent=document)=>[...parent.querySelectorAll(s)];
@@ -580,7 +898,9 @@ for(const s of sections){
  const a=document.querySelector('#tabs a[href="#'+s.anchor+'"]');if(a){a.hidden=!s.visible;a.textContent=s.anchor==='contact'?'Contact':site[s.anchor+'Link']}
  title(s.anchor+'Title',s.title)
 }
-if(hidden.has('contact'))document.querySelector('.orbit-links').hidden=true;
+if(hidden.has('contact')){
+ const links=document.querySelector('.orbit-links');links.querySelector('a[href="#guestbook"]').hidden=true;links.querySelector('span').hidden=true
+ }
 if(hidden.has('work')){$('discover').href='#lab';$('discover').firstElementChild.textContent='Explore lab'}
 all('.gravity').forEach(split);
 function motion(){
@@ -932,17 +1252,27 @@ globe.onkeydown=e=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeLab()});
 // Four small asset groups, loaded as covers approach the viewport.
 // The artwork illustrates the project. Original screenshots stay in the detail view.
+// Artwork numbers are stable across reordering and title edits.
 const coverCache=new Map(),indexByCover=new WeakMap();
+async function artworkFor(project){
+ const n=project.artwork;
+ if(!Number.isInteger(n)||n<0||n>13)return null;
+ const k=Math.floor(n/4);
+ if(!coverCache.has(k)){
+  const batch=fetch('./gravity/covers-'+k+'.json',{credentials:'omit'})
+   .then(r=>{if(!r.ok)throw Error('No art');return r.json()})
+   .catch(()=>{coverCache.delete(k);return []});
+  coverCache.set(k,batch)
+ }
+ const group=await coverCache.get(k),asset=group?.[n%4];
+ return typeof asset?.url==='string'&&asset.url.startsWith('data:image/jpeg;base64,')?asset:null
+}
 async function fillCover(el){
- const p=indexByCover.get(el),k=Math.floor(p.artwork/4);
- try{
-  if(!coverCache.has(k))coverCache.set(k,fetch('./gravity/covers-'+k+'.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('No art');return r.json()}));
-  const asset=(await coverCache.get(k))[p.artwork%4];
-  if(asset.title!==p.title||!asset.url.startsWith('data:image/jpeg;base64,'))return;
-  const img=node('img');img.alt='';img.decoding='async';img.width=asset.width;img.height=asset.height;
-  img.onload=()=>{el.classList.add('illustrated')};img.onerror=()=>img.remove();img.src=asset.url;
-  if(el.isConnected)el.append(img)
- }catch{coverCache.delete(k)}
+ const asset=await artworkFor(indexByCover.get(el));
+ if(!asset||!el.isConnected)return;
+ const img=node('img');img.alt='';img.decoding='async';img.width=asset.width;img.height=asset.height;
+ img.onload=()=>el.classList.add('illustrated');img.onerror=()=>img.remove();
+ el.append(img);img.src=asset.url
 }
 const covers=new IntersectionObserver(items=>{
  for(const {isIntersecting,target} of items)if(isIntersecting){covers.unobserve(target);fillCover(target)}
@@ -955,12 +1285,31 @@ function artMotion(btn,cover){
  };
  btn.onpointerleave=()=>{for(const p of ['--rx','--ry','--sx','--sy'])cover.style.removeProperty(p)}
 }
+// Keep a local illustration visible until the project screenshot is decoded.
+// Ignore late arrivals after navigating quickly between project details.
+let previewRequest=0;
 function screenshot(p){
- const box=$('capture');box.replaceChildren();box.hidden=true;
- if(!safe(p.imageUrl))return;
- const img=node('img');img.alt=p.title+' project screenshot';img.referrerPolicy='no-referrer';
- img.onload=()=>{if(img.parentNode===box)box.hidden=false};img.onerror=()=>img.remove();
- box.append(img);img.src=p.imageUrl
+ const request=++previewRequest,box=$('capture'),url=safe(p.imageUrl);
+ let real=false;
+ const thumb=node('canvas');thumb.setAttribute('aria-hidden','true');art(thumb,p.artwork);
+ box.replaceChildren(thumb);box.hidden=false;
+ const show=(src,original)=>{
+  if(request!==previewRequest||real)return;
+  const img=node('img');img.alt=original?p.title+' project screenshot':'';
+  img.decoding='async';img.referrerPolicy='no-referrer';
+  img.onload=()=>{
+   if(request!==previewRequest||real)return;
+   if(original){
+    const link=node('a');
+    link.href=url;link.rel='noopener noreferrer';link.target='_blank';
+    link.setAttribute('aria-label','Open '+p.title+' screenshot in a new tab');
+    link.title='View full-size screenshot';link.append(img);real=true;box.replaceChildren(link)
+   }else box.replaceChildren(img)
+  };
+  img.src=src
+ };
+ artworkFor(p).then(asset=>{if(asset)show(asset.url,false)});
+ if(url)show(url,true)
 }
 // Project artwork stays available when a remote screenshot is unavailable.
 function art(el,n){
@@ -1006,6 +1355,7 @@ function project(i){
  $('prev').hidden=$('next').hidden=visible.length<2;
  const modal=$('project');
  if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
  if(!paused)modal.animate([{transform:'translateY(22px) scale(.97)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'})
 }
 $('close').onclick=()=>$('project').close();
@@ -1202,319 +1552,10 @@ Promise.allSettled([cosmos?.ready,firstPlanet,document.fonts?.ready]).then(()=>{
 });
 
 }
-document.addEventListener('DOMContentLoaded',()=>gravitySite({
-  "site": {
-    "pageTitle": "Karthik Samak · karthiksamak.com",
-    "description": "Karthik Samak, software developer in Bengaluru. Explore machine learning experiments, scientific computing and full-stack applications.",
-    "brand": "",
-    "workLink": "Work",
-    "aboutLink": "About",
-    "experienceLink": "Experience",
-    "contactLink": "Let’s talk",
-    "footer": "© Karthik Samak",
-    "back": "Back to top"
-  },
-  "hero": {
-    "first": "Karthik",
-    "last": "Samak",
-    "role": "Software developer",
-    "summary": "I build machine learning tools, scientific simulations and full-stack apps.",
-    "city": "Bengaluru, IN",
-    "timeZone": "Asia/Kolkata",
-    "timeLabel": "IST",
-    "primary": "Explore work",
-    "secondary": "GitHub",
-    "profileUrl": "https://github.com/karthiksamak-git",
-    "showClock": true
-  },
-  "design": {
-    "background": "#040617",
-    "text": "#f7f9ff",
-    "accent": "#89dfff",
-    "muted": "#b9c5df",
-    "surface": "#0a1026",
-    "font": "Space Grotesk",
-    "nameSize": 100,
-    "buttonRadius": 50,
-    "cardRadius": 18,
-    "spacing": 104,
-    "columns": 2
-  },
-  "motion": {
-    "caption": "Asteroid belt",
-    "number": "Fig. 01",
-    "hint": "",
-    "play": true,
-    "speed": 100,
-    "angle": 24,
-    "tilt": 19,
-    "glow": 100,
-    "points": 20000,
-    "showOrbit": true,
-    "showGrid": true,
-    "showRibbon": true,
-    "reverse": false
-  },
-  "sections": [
-    {
-      "anchor": "work",
-      "title": "Selected work",
-      "label": "01 / Projects",
-      "visible": true
-    },
-    {
-      "anchor": "about",
-      "title": "About me",
-      "label": "02 / About",
-      "visible": true
-    },
-    {
-      "anchor": "experience",
-      "title": "Experience",
-      "label": "03 / Background",
-      "visible": true
-    },
-    {
-      "anchor": "contact",
-      "title": "Let’s build together",
-      "label": "04 / Contact",
-      "visible": true
-    }
-  ],
-  "gallery": {
-    "initialCount": 14,
-    "filters": true,
-    "all": "All",
-    "show": "View all",
-    "noun": "projects",
-    "less": "Show fewer",
-    "source": "View source",
-    "demo": "Open demo"
-  },
-  "projects": [
-    {
-      "title": "Sketch classifier",
-      "category": "AI & ML",
-      "summary": "Draw an item of clothing and classify it on your device.",
-      "detail": "A residual network trained on Fashion-MNIST runs locally in the browser as a 1.87 MB ONNX model. The recorded run reached 87.85% accuracy on 2,000 held-out images. Hand-drawn sketches are a different test.",
-      "stack": "PyTorch · ONNX · WebAssembly",
-      "sourceUrl": "https://github.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework",
-      "demoUrl": "https://dl-train-framework.vercel.app/playground",
-      "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework/main/docs/screenshots/playground.png",
-      "artwork": 0,
-      "visible": true
-    },
-    {
-      "title": "EventHub",
-      "category": "Web",
-      "summary": "From ticket selection to QR admission.",
-      "detail": "Organizers publish events, check UPI payments and track attendance. Attendees select tickets and present a QR code at the door.",
-      "stack": "React · Express · Node.js · MongoDB",
-      "sourceUrl": "https://github.com/karthiksamak-git/EventHub",
-      "demoUrl": "https://event-hub-84xa.vercel.app/events",
-      "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/EventHub/main/docs/screenshots/02-events.jpg",
-      "artwork": 1,
-      "visible": true
-    },
-    {
-      "title": "Numerical playground",
-      "category": "Science",
-      "summary": "Explore differential equations through interactive plots.",
-      "detail": "Compare numerical methods for differential equations, integration and optimization. Python and C++ implementations are checked against analytical solutions and SciPy. The browser runs TypeScript versions.",
-      "stack": "Python · C++17 · SciPy · Next.js",
-      "sourceUrl": "https://github.com/karthiksamak-git/Scientific-Computing-Numerical-Simulation-Platform",
-      "demoUrl": "https://scientific-computing-numerical-simu.vercel.app/playground",
-      "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/Scientific-Computing-Numerical-Simulation-Platform/main/figures/ode_lorenz_attractor.png",
-      "artwork": 2,
-      "visible": true
-    },
-    {
-      "title": "Text to SQL",
-      "category": "AI & ML",
-      "summary": "How much does fine-tuning improve a small language model?",
-      "detail": "On 200 held-out questions, SmolLM2 matched the reference query results on synthetic SQLite tables 19.5% of the time without examples, 45.5% with three examples and 77.5% after LoRA fine-tuning.",
-      "stack": "Python · SmolLM2 · LoRA · SQLite",
-      "sourceUrl": "https://github.com/karthiksamak-git/LLM-Fine-Tuning-Evaluation-Pipeline",
-      "demoUrl": "https://llm-finetune-eval.vercel.app/results",
-      "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/LLM-Fine-Tuning-Evaluation-Pipeline/main/figures/metrics_comparison.png",
-      "artwork": 3,
-      "visible": true
-    },
-    {
-      "title": "RenewalIQ",
-      "category": "Web",
-      "summary": "Understand what changed in a customer’s health score.",
-      "detail": "Salesforce account teams can see which signals moved a score on a 0–100 scale. Apex rules create follow-up tasks when renewal risk rises. The demo uses fictional accounts.",
-      "stack": "Salesforce · Apex · Lightning Web Components",
-      "sourceUrl": "https://github.com/karthiksamak-git/renewaliq-salesforce",
-      "demoUrl": "",
-      "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/renewaliq-salesforce/main/docs/screenshots/command-center.png",
-      "artwork": 4,
-      "visible": true
-    },
-    {
-      "title": "Grama Waste Tracker",
-      "category": "Mobile",
-      "summary": "Track village waste collection and report dumping sites.",
-      "detail": "Drivers share their location, residents follow a vehicle on the map and administrators review and resolve reports.",
-      "stack": "Kotlin · Jetpack Compose · Firebase · Google Maps",
-      "sourceUrl": "https://github.com/karthiksamak-git/GramaWasteTracker",
-      "demoUrl": "",
-      "imageUrl": "",
-      "artwork": 5,
-      "visible": true
-    },
-    {
-      "title": "CareerVerse",
-      "category": "Web",
-      "summary": "Connect skill assessments with interview practice.",
-      "detail": "Engineering students can use their assessment results to plan learning milestones, try coding exercises, explore jobs and practice mock interviews.",
-      "stack": "Next.js · Prisma · PostgreSQL · Groq",
-      "sourceUrl": "https://github.com/karthiksamak-git/jit23_team49",
-      "demoUrl": "",
-      "imageUrl": "",
-      "artwork": 6,
-      "visible": true
-    },
-    {
-      "title": "Model benchmarking",
-      "category": "AI & ML",
-      "summary": "Compare accuracy, speed and model size across classifiers.",
-      "detail": "The pipeline keeps training and test splits consistent and records runs in MLflow. An RBF support vector machine achieved 93.78% mean accuracy in the recorded four-dataset comparison.",
-      "stack": "Python · Scikit-learn · MLflow",
-      "sourceUrl": "https://github.com/karthiksamak-git/ML-Model-Benchmarking-Evaluation-Framework",
-      "demoUrl": "",
-      "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/ML-Model-Benchmarking-Evaluation-Framework/main/figures/leaderboard_ci.png",
-      "artwork": 7,
-      "visible": true
-    },
-    {
-      "title": "GitSkill Insights",
-      "category": "Web",
-      "summary": "Turn repository metadata into readable developer reports.",
-      "detail": "A command-line tool and web interface summarize language use, repository activity and collaboration. Reports export to HTML, Markdown and JSON.",
-      "stack": "TypeScript · Node.js · Express · GitHub API",
-      "sourceUrl": "https://github.com/karthiksamak-git/gitskill-insights",
-      "demoUrl": "",
-      "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/gitskill-insights/main/screenshots/dashboard.png",
-      "artwork": 8,
-      "visible": true
-    },
-    {
-      "title": "Medical reference chatbot",
-      "category": "AI & ML",
-      "summary": "Search passages in a medical reference collection.",
-      "detail": "A retrieval experiment that uses semantic search to find PDF passages and supplies them to a language model. Generated answers are unverified and the demo is unsuitable for clinical decisions.",
-      "stack": "Flask · LangChain · Pinecone · Groq",
-      "sourceUrl": "https://github.com/karthiksamak-git/END-TO-END-MEDICAL-CHATBOT-GEN-AI",
-      "demoUrl": "",
-      "imageUrl": "",
-      "artwork": 9,
-      "visible": true
-    },
-    {
-      "title": "Indian logistics",
-      "category": "Web",
-      "summary": "Map routes and compare carrier activity across India.",
-      "detail": "A browser dashboard generates 50 sample shipments and calculates distances. Explore status, shipment values and carrier activity using simulated data.",
-      "stack": "JavaScript · HTML · CSS",
-      "sourceUrl": "https://github.com/karthiksamak-git/indian-logistics-dashboard",
-      "demoUrl": "",
-      "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/indian-logistics-dashboard/main/screenshots/dashboard.png",
-      "artwork": 10,
-      "visible": true
-    },
-    {
-      "title": "Neon Pulse",
-      "category": "Games",
-      "summary": "An arcade shooter with independent movement and aim.",
-      "detail": "A desktop game where players dodge enemies and aim separately as the interval between spawns shrinks.",
-      "stack": "Python · Pygame",
-      "sourceUrl": "https://github.com/karthiksamak-git/neon-pulse",
-      "demoUrl": "",
-      "imageUrl": "",
-      "artwork": 11,
-      "visible": true
-    },
-    {
-      "title": "Karthik Voice Bot",
-      "category": "AI & ML",
-      "summary": "Ask questions about my work by voice.",
-      "detail": "The browser handles speech recognition and playback. A Flask endpoint sends the transcript and profile context to Groq to generate a response.",
-      "stack": "Python · Flask · Groq · Web Speech API",
-      "sourceUrl": "https://github.com/karthiksamak-git/karthik-voice-bot",
-      "demoUrl": "https://karthik-voice-bot.vercel.app/",
-      "imageUrl": "",
-      "artwork": 12,
-      "visible": true
-    },
-    {
-      "title": "Lorenz experiment",
-      "category": "Science",
-      "summary": "Watch two nearly identical starting points diverge.",
-      "detail": "The Python experiment changes the initial x coordinate by one millionth and compares the trajectories. The solver integrates the trajectories with the fourth-order Runge–Kutta method.",
-      "stack": "Python · Numerical methods · Canvas",
-      "sourceUrl": "https://github.com/karthiksamak-git/karthiksamak-git/blob/main/lorenz.py",
-      "demoUrl": "",
-      "imageUrl": "",
-      "artwork": 13,
-      "visible": true
-    }
-  ],
-  "about": {
-    "story": "I found my way into software without a grand plan. What kept me here was the chance to make an idea tangible, whether that’s a sketch a browser can recognize or a map that helps someone find a waste collection truck.",
-    "education": "I study Computer Science and Engineering at Jyothy Institute of Technology in Bengaluru, with a minor in AI. I work across Python, TypeScript, C++, Kotlin and Apex.",
-    "action": "Ask my voice bot",
-    "voiceUrl": "https://karthik-voice-bot.vercel.app/",
-    "portraitUrl": "",
-    "credentialsTitle": "Credentials",
-    "credentials": "Oracle Cloud Infrastructure 2025 Generative AI Professional · AWS Academy Cloud Developing · Google Cloud Computing Foundations · NPTEL Programming in Java"
-  },
-  "jobs": [
-    {
-      "organization": "SURE Trust",
-      "role": "Salesforce virtual internship",
-      "visible": true
-    },
-    {
-      "organization": "MindMatrix",
-      "role": "Android & GenAI internship",
-      "visible": true
-    },
-    {
-      "organization": "Handshake AI",
-      "role": "Full-stack contract development",
-      "visible": true
-    },
-    {
-      "organization": "Vanillakart",
-      "role": "Web development internship",
-      "visible": true
-    }
-  ],
-  "contact": {
-    "email": "nskarthiksamak@gmail.com",
-    "copy": "Copy email",
-    "copied": "Copied ✓"
-  },
-  "links": [
-    {
-      "label": "GitHub",
-      "linkUrl": "https://github.com/karthiksamak-git",
-      "visible": true
-    },
-    {
-      "label": "LinkedIn",
-      "linkUrl": "https://www.linkedin.com/in/karthik-samak/",
-      "visible": true
-    },
-    {
-      "label": "ORCID",
-      "linkUrl": "https://orcid.org/0009-0008-1883-1837",
-      "visible": true
-    }
-  ]
-}));
+document.addEventListener('DOMContentLoaded',()=>{
+ const release=JSON.parse(document.getElementById('portfolio-content').textContent);
+ gravitySite(release.content)
+});
 </script>
 </body>
 </html>

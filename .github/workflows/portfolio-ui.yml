@@ -1,0 +1,31 @@
+name: Portfolio browser checks
+on:
+  push:
+    branches: [portfolio-lorenz]
+    paths:
+      - 'index.html'
+      - 'gravity/**'
+      - 'tests/portfolio.cjs'
+      - '.github/workflows/portfolio-ui.yml'
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test Chrome on desktop and touch layouts
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/portfolio.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dock-preview
+          path: ui-preview/*.png
+          retention-days: 1
+          if-no-files-found: ignore

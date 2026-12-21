@@ -7,17 +7,6 @@ const box=async page=>page.locator('#tabs .dock-app').evaluateAll(items=>items.m
  const b=item.getBoundingClientRect();
  return {w:Math.round(b.width),x:Math.round(b.x+b.width/2),y:Math.round(b.top),bottom:Math.round(b.bottom)}
 }));
-// Small contact sheet for today's visual check on a headless runner.
-async function preview(page,id,width,clip){
- const b=await page.screenshot({type:'jpeg',quality:85,clip});
- const jpg=await page.evaluate(async({src,width})=>{
-  const im=new Image();im.src=src;await im.decode();
-  const cn=document.createElement('canvas');cn.width=width;cn.height=width*im.height/im.width;
-  cn.getContext('2d').drawImage(im,0,0,cn.width,cn.height);
-  return cn.toDataURL('image/jpeg',.73).split(',')[1]
- },{src:'data:image/jpeg;base64,'+b.toString('base64'),width});
- for(const line of jpg.match(/.{1,3072}/g))console.log('UI-'+id+' '+line)
-}
 async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true});
  const errors=[];
@@ -44,6 +33,7 @@ async function run(){
    assert.equal(await buttons.count(),5);
    assert.equal(await page.locator('#planets .skill').count(),71);
    assert.equal(await page.locator('#focusCity').count(),0);
+   // See reference/dock-hover.jpg for the five-icon magnification profile.
    const before=await box(page);
    console.log(width,'resting dock',JSON.stringify(before));
    const withinViewport=async()=>assert.ok(await page.locator('#tabs').evaluate(x=>{const b=x.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1}));
@@ -81,17 +71,7 @@ async function run(){
     await buttons.nth(2).tap();
     await page.waitForSelector('#meet:not([hidden])');
     await page.waitForTimeout(950);
-    const planet=page.locator('#world');
-    await page.evaluate(()=>{
-     for(const type of ['pointerdown','pointermove','pointerup','click','pointercancel'])document.addEventListener(type,e=>{
-      if(e.type!=='pointermove'||e.buttons)console.log('Planet input',e.type,e.target.id||e.target.className,e.clientX,e.clientY,document.getElementById('meet').className)
-     },true);
-    });
-    page.on('console',m=>{if(m.text().startsWith('Planet input'))console.log(width,m.text())});
-    console.log(width,'Planet',await planet.boundingBox());
-    await planet.tap();
-    await page.waitForTimeout(230);
-    if(!await page.locator('#meet.atlasMode').count())await preview(page,'phone',width);
+    await page.locator('#world').tap();
     await verifyGlobe();
     const g=await page.locator('#globeFrame').boundingBox(),cx=g.x+g.width*.5,cy=g.y+g.height*.5;
     await finger('Start',[[cx-85,cy],[cx+85,cy]]);

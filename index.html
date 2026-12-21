@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="./gravity/fonts.css">
 <link rel="modulepreload" href="./gravity/three.module.min.js">
 <script defer src="./gravity/gsap.min.js"></script>
-<script defer src="./gravity/universe.js?v=gravity5"></script>
+<script defer src="./gravity/universe.js?v=orbit-dock-1"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -25,7 +25,7 @@ h1:focus,h2:focus,#guestbook:focus{outline:none}
 p,h1,h2,h3{margin:0}
 .symbols{display:none}
 svg{width:20px;height:20px;vertical-align:middle;flex:none}
-#bar,.identity,nav,.tools,.sound,.actions,.horizon,.orbit-links,.location,.pagehead,.filters,.row,.dialogtop,.guestTitle,.socials,footer,.job,.kicker{display:flex;align-items:center}
+#bar,.identity,.tools,.sound,.actions,.horizon,.orbit-links,.location,.pagehead,.filters,.row,.dialogtop,.guestTitle,.socials,footer,.job,.kicker{display:flex;align-items:center}
 #bar,.horizon,.row,.dialogtop,.pagehead,.guestTitle,footer,.job{justify-content:space-between}
 #bar{position:fixed;inset:0 0 auto;height:var(--bar);padding:0 var(--side);z-index:8;pointer-events:none}
 #bar>*{pointer-events:auto}
@@ -33,10 +33,6 @@ body:not([data-active=home]) #bar{background:linear-gradient(var(--bg) 3%,color-
 .identity{gap:9px;font-size:24px;line-height:1;font-weight:700;letter-spacing:-.07em}
 .identity svg{width:40px;height:40px;color:var(--acid);transition:transform .6s}
 .identity:hover svg{transform:rotate(165deg)}
-nav{position:absolute;left:50%;transform:translateX(-50%);background:rgba(18,19,21,.77);backdrop-filter:blur(20px);border:1px solid var(--edge);border-radius:99px;isolation:isolate;padding:5px;gap:3px}
-nav a{white-space:nowrap;color:#c9cacc;border-radius:60px}
-nav a:hover{color:var(--acid)}
-nav a[aria-current=page]{color:#101113}
 .tools{gap:22px}
 .sound{gap:11px;font-size:14px}
 .wave{display:flex;align-items:center;gap:3px;height:26px}
@@ -143,7 +139,6 @@ footer{border-top:1px solid var(--edge);padding-top:25px}
 @media(max-width:800px){
  :root{--bar:70px;--side:6vw}
  #bar{background:var(--bg)!important;backdrop-filter:none!important}
- nav{position:fixed;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));z-index:12;gap:0;box-shadow:0 4px 30px #020307b0;max-width:96vw;justify-content:center}
  .identity{font-size:21px}.identity svg{width:31px;height:31px}.tools{gap:15px}.round{width:37px;height:37px}
  .home{height:auto;min-height:100svh;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 0 calc(106px + env(safe-area-inset-bottom))}
  .home{padding-top:max(314px,min(74vw,52svh))}
@@ -186,7 +181,6 @@ footer{border-top:1px solid var(--edge);padding-top:25px}
 h1,.intro p,.story,#detail,.tile strong,.job,#mail{overflow-wrap:anywhere}
 #mail{max-width:100%}#mail span{min-width:0}
 #universe{cursor:grab} 
-nav a{position:relative;z-index:1}
 body[data-active=home] #bar{background:linear-gradient(var(--bg),transparent)}
 
 @media(max-width:800px){.home{padding-bottom:calc(104px + env(safe-area-inset-bottom))}.intro #summary{max-width:28em}}
@@ -242,7 +236,6 @@ footer{gap:16px;flex-wrap:wrap}
 @media (min-width:801px) and (max-width:1150px){#crystal{left:34%;opacity:.43}.filters{max-width:45vw}.side #bot{height:310px}}
 @media (max-height:760px) and (min-width:801px){.side{position:static}}
 @media(max-width:800px){
- nav{background:#121315f2}
  #crystal{inset:-62px -5vw auto auto;width:39vw;height:39vw;opacity:.65}
  #botCard{margin:18px auto 0}#bot{height:clamp(272px,82vw,386px)}
  .side{top:auto}
@@ -280,7 +273,7 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 #world{display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline:0}
 #world:active{cursor:grabbing}
 #globeFrame .space-layer{display:block}
-#globeFrame:has(#city.loaded) #world{cursor:zoom-out}
+#globeFrame:has(#city.loaded) #world{cursor:pointer}
 #city{position:absolute;inset:0;overflow:hidden;z-index:2;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s;background:#161718}
 #city.loaded{opacity:1}
 #city>div{position:absolute;inset:0;filter:grayscale(1) invert(1) contrast(.91) sepia(.1);overflow:hidden}
@@ -322,8 +315,8 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 #openEarth:hover,#backGalaxy:hover{color:var(--acid)}
 #backGalaxy svg{transform:rotate(180deg)}
 #globeFrame,#skillsScene{transition:transform .78s cubic-bezier(.16,.76,.19,1),opacity .45s,visibility .55s}
-#meet:not(.atlasMode) #globeFrame{transform:scale(.246);cursor:zoom-in;box-shadow:0 0 110px #689cf528}
-#meet:not(.atlasMode) #world{cursor:zoom-in}
+#meet:not(.atlasMode) #globeFrame{transform:scale(.246);cursor:pointer;box-shadow:0 0 110px #689cf528}
+#meet:not(.atlasMode) #world{cursor:pointer}
 #meet:not(.atlasMode) #globeFrame:has(:focus-visible){outline-width:7px;outline-offset:6px}
 #meet:not(.atlasMode) #beacon{pointer-events:none;visibility:hidden}
 #meet:not(.atlasMode) #beacon span{display:none}
@@ -359,30 +352,88 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 #skillsScene{cursor:grab}#skillsScene:active{cursor:grabbing}.skill{cursor:pointer}
 @media(max-width:400px){.skill:after{content:"";position:absolute;inset:-2.5px}}
 
-/* The dock measures its resting links. Magnification never changes layout. */
-#tabs{padding:4px;gap:2px;overflow:visible;background:rgba(17,18,19,.88);border-color:#f3f0e726;box-shadow:inset 0 1px 0 #ffffff08,0 5px 18px #0003}
-#tabs:before{content:"";position:absolute;inset:-21px -9px -4px;z-index:-1;border-radius:30px}
-#tabs a{font:500 12.5px/1.25 Space,Arial,sans-serif;letter-spacing:-.015em;padding:8px clamp(11px,1.04vw,17px);text-align:center;isolation:isolate;transform-origin:50% 50%;touch-action:manipulation;transition:color .16s}
-#tabs a:before,#tabs a:after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1}
-#tabs a:before{background:transparent;box-shadow:inset 0 0 0 1px transparent;transition:background .21s,box-shadow .21s,opacity .18s}
-#tabs a:after{inset:-3px -1px -11px}
-#tabs a:is(:hover,:focus-visible,:active){color:var(--acid)}
-#tabs a:is(:hover,:focus-visible,:active):before{background:#222426;box-shadow:inset 0 0 0 1px #f3f0e728,0 4px 13px #0005}
-#tabs a[aria-current=page]{color:var(--bg)}
-#tabs a[aria-current=page]:before{background:var(--ink);box-shadow:0 1px 6px #0002}
-#tabs a[aria-current=page]:is(:hover,:focus-visible):before{background:var(--acid);box-shadow:0 4px 18px #10120766}
-#cursor.overDock{visibility:hidden}
-.roleLine{font-family:Plex,monospace;font-size:clamp(20px,1.68vw,33px);line-height:1.3;font-weight:600;letter-spacing:.052em;gap:.74em}
-.roleLine i{width:.5em;height:.5em;flex:none;box-shadow:0 0 15px #d9ff7352}
-@media(max-width:800px){
- #tabs{gap:0;padding:3px;background:#111214f5;box-shadow:0 4px 24px #0007}
- #tabs a{font-size:clamp(11.5px,3.08vw,13px);padding:11px clamp(7px,2.25vw,16px)}
- #tabs a:after{inset:-4px -1px -5px}
- .roleLine{font-size:clamp(15px,4.5vw,23px);letter-spacing:.045em;gap:.65em}
+/* Icons stay anchored to the bottom edge of the shelf as they grow.
+   Native hover and keyboard focus also work before scene setup finishes. */
+#tabs{
+ --tile:46px;--gap:13px;--pad:9px;--floor:13px;
+ --peak:clamp(0px,calc((100vw - 5 * (var(--tile) + var(--gap)) - 2 * var(--pad) - 22px) / 3),51px);
+ --spring:cubic-bezier(.20,.83,.22,1.21);
+ position:fixed;z-index:15;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
+ display:flex;align-items:flex-end;isolation:isolate;width:max-content;height:calc(var(--tile) + var(--floor) + 10px);
+ padding:0 var(--pad);background:linear-gradient(164deg,#323433c4,#141616e8 50%,#222423cf);
+ border:1px solid #f6f6ed33;border-radius:23px;
+ box-shadow:inset 0 1px 0 #fff2,inset 0 -1px 2px #0006,0 10px 34px #0006;
+ -webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3)
 }
-@media(max-width:355px){#tabs a{font-size:11px;padding:11px 1.88vw}}
-@media(max-width:310px){#tabs a{font-size:10.5px;padding:11px 1.52vw}.roleLine{font-size:13px}}
-@media(hover:none){#tabs a:not([aria-current]):hover{color:var(--ink)}#tabs a:not([aria-current]):hover:before{background:none;box-shadow:none}}
+#tabs a{
+ --power:0;--extra:calc(var(--peak) * var(--power));--app-size:calc(var(--tile) + var(--extra));
+ --rise:calc(var(--extra) * .32);
+ position:relative;display:block;flex:none;width:calc(var(--app-size) + var(--gap));height:100%;
+ color:var(--ink);outline:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+ transition:width .28s var(--spring)
+}
+#tabs a:before{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor) + var(--app-size) + var(--rise) + 6px);transition:height .28s var(--spring)}
+.dock-app{
+ position:absolute;left:calc(var(--gap) * .5);bottom:calc(var(--floor) + var(--rise));width:var(--app-size);height:var(--app-size);
+ display:grid;place-items:center;border-radius:26%;pointer-events:none;
+ background:radial-gradient(ellipse at 45% 0,#ffffff21,transparent 66%),linear-gradient(158deg,#454744,#222422 71%,#191b19);
+ box-shadow:0 2px 4px #0009,inset 0 0 0 1px #ffffff21,inset 0 1px 1px #fff5,inset 0 -3px 4px #0006;
+ transition:width .28s var(--spring),height .28s var(--spring),bottom .28s var(--spring),box-shadow .22s;
+ transform-origin:center bottom
+}
+.dock-app svg{width:94%;height:94%;display:block;filter:drop-shadow(0 1px 1px #0006)}
+#tabs a[href="#meet"] .dock-app{background:radial-gradient(circle at 36% 8%,#474c49,#212524 60%,#121414)}
+#tabs a[aria-current] .dock-app{box-shadow:0 3px 9px #0007,inset 0 0 0 1px #d9ff7385,inset 0 1px 2px #fffe,inset 0 -4px 14px #b0d54428}
+#tabs a:after{content:'';position:absolute;left:50%;bottom:4px;width:4.5px;height:4.5px;border-radius:50%;background:var(--acid);box-shadow:0 0 7px #d9ff7377;opacity:0;transform:translateX(-50%) scale(.4);transition:opacity .2s,transform .28s var(--spring)}
+#tabs a[aria-current]:after{opacity:1;transform:translateX(-50%) scale(1)}
+.dock-name{
+ position:absolute;left:50%;bottom:calc(var(--floor) + var(--app-size) + var(--rise) + 12px);pointer-events:none;
+ white-space:nowrap;letter-spacing:-.015em;border-radius:9px;font:500 13px/1.25 Space,Arial,sans-serif;color:var(--ink);
+ padding:7px 12px;background:#202120f7;border:1px solid #ffffff30;
+ transform:translate(-50%,5px) scale(.9);opacity:0;box-shadow:0 6px 18px #0006;
+ transition:bottom .28s var(--spring),opacity .12s,transform .19s ease-out
+}
+.dock-name:before{content:'';position:absolute;left:calc(50% - 4px);bottom:-5px;width:8px;height:8px;transform:rotate(45deg);background:#202120;border:solid #ffffff30;border-width:0 1px 1px 0}
+#tabs:not(.usingTouch) a:is(:hover,:focus-visible),#tabs a.is-hot{--power:1;z-index:4}
+#tabs:not(.usingTouch) a:is(:hover,:focus-visible) .dock-name,#tabs a.is-hot .dock-name{opacity:1;transform:translate(-50%,0) scale(1)}
+#tabs a:focus-visible .dock-app{outline:2px solid var(--acid);outline-offset:4px}
+#tabs:not(.usingTouch) a:is(:hover,:focus-visible)+a,#tabs:not(.usingTouch) a:has(+ a:is(:hover,:focus-visible)){--power:.59}
+#tabs:not(.usingTouch) a:is(:hover,:focus-visible)+a+a,#tabs:not(.usingTouch) a:has(+ a + a:is(:hover,:focus-visible)){--power:.16}
+#tabs:not(.usingTouch) a:is(:hover,:focus-visible) .dock-app,#tabs a.is-hot .dock-app{box-shadow:0 13px 18px #0008,0 2px 0 #0007,inset 0 0 0 1px #ffffff45,inset 0 2px 2px #fff7,inset 0 -6px 10px #0005}
+#tabs a.launching .dock-app{animation:dockLaunch .49s cubic-bezier(.23,.64,.32,1)}
+@keyframes dockLaunch{0%,100%{transform:none}16%{transform:scale(1.065,.91)}47%{transform:translateY(-16px) scale(.99,1.04)}80%{transform:translateY(1px) scale(1.02,.98)}}
+#toast{bottom:calc(109px + env(safe-area-inset-bottom))}
+.page{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+#meet{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+#globeBox{max-width:min(74svh,960px)}
+@media(min-width:801px) and (max-width:1200px){
+ .horizon{bottom:110px}.home{padding-bottom:80px;min-height:730px}
+}
+@media(min-width:1201px) and (max-height:750px){.home{min-height:690px;padding-bottom:30px}}
+@media(max-width:800px){
+ #tabs{bottom:calc(12px + env(safe-area-inset-bottom));--tile:40px;--gap:12px;--pad:6px;--floor:13px}
+ .home{padding-bottom:calc(119px + env(safe-area-inset-bottom))}
+ #meet{padding-bottom:calc(139px + env(safe-area-inset-bottom))}
+ #globeBox{max-width:none}
+}
+@media(max-width:380px){#tabs{--tile:36px;--gap:10px}}
+@media(max-width:305px){#tabs{--tile:31px;--gap:8px}}
+@media(hover:none),(pointer:coarse){
+ #tabs{--floor:22px}
+ #tabs a:after{content:attr(data-short);font:500 10px/1.25 Space,Arial,sans-serif;bottom:5px;height:auto;width:auto;color:#c5c6c1;background:none;opacity:1;box-shadow:none;transform:translateX(-50%);border-radius:0}
+ #tabs a[aria-current]:after{color:var(--acid)}
+}
+#tabs.usingTouch a{transition-duration:.16s}
+#tabs.usingTouch .dock-app,#tabs.usingTouch .dock-name{transition-duration:.16s}
+body.paused #tabs *,body.paused #tabs :before,body.paused #tabs :after{transition:none!important;animation:none!important}
+body.paused #tabs{--peak:12px}
+@media(prefers-reduced-motion:reduce){#tabs{--peak:12px}}
+@media(max-width:305px){body.paused #tabs{--peak:6px}}
+#cursor.overDock{visibility:hidden}
+.roleLine{font-family:Plex,monospace;font-size:clamp(22px,2.36vw,44px);line-height:1.3;font-weight:600;letter-spacing:.036em;gap:.61em}
+@media(max-width:800px){.roleLine{font-size:clamp(13px,5.28vw,28px);letter-spacing:.026em;gap:.55em}}
+.roleLine i{width:.5em;height:.5em;flex:none;box-shadow:0 0 15px #d9ff7352}
+
 </style>
 </head>
 <body data-active="home">
@@ -406,7 +457,7 @@ const arrival=(()=>{
  box.hidden=false;
  const t0=performance.now(),ctx=$('mini').getContext('2d');
  let done=false,value=0,shown=0,frame=0,bands,wait,kill,focus;
- const init=['bar','main'];
+ const init=['bar','tabs','main'];
  function cover(v){for(const id of init){const x=$(id);if(x)x.inert=v}}
  function exit(skip=false){
   if(done)return;done=true;
@@ -461,12 +512,134 @@ const arrival=(()=>{
 </svg>
 <header id="bar">
 <a href="#home" class="identity magnet" aria-label="Karthik Samak home"><svg><use href="#orbit"/></svg></a>
-<nav id="tabs" aria-label="Portfolio">
-<a href="#home">Home</a><a href="#work">Work</a><a href="#meet">Meet Me Here</a><a href="#about">About</a><a href="#contact">Contact</a>
-</nav>
+
 <div class="tools">
 <button class="sound" id="sound" aria-pressed="false" aria-label="Play ambient music"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundlabel">Sound off</span></button>
 <button class="round" id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<nav id="tabs" aria-label="Portfolio">
+ <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0">
+  <defs>
+   <linearGradient id="milk" x1=".25" y1="0" x2=".5" y2="1"><stop stop-color="#fffffa"/><stop offset=".55" stop-color="#e5e5df"/><stop offset="1" stop-color="#a8aaa6"/></linearGradient>
+   <linearGradient id="stone" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#dbdcd5"/><stop offset="1" stop-color="#636861"/></linearGradient>
+   <radialGradient id="planet-light" cx=".29" cy=".17" r=".81"><stop stop-color="#fffef2"/><stop offset=".47" stop-color="#dbddd6"/><stop offset=".86" stop-color="#8a9188"/><stop offset="1" stop-color="#515852"/></radialGradient>
+  </defs>
+ </svg>
+ <a href="#home" data-short="Home" aria-label="Home">
+  <span class="dock-app" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M11 29 32 11l21 18v19a5 5 0 0 1-5 5H16a5 5 0 0 1-5-5Z" fill="url(#milk)"/>
+ <path d="M15 30 32 16l17 14v3L32 20 15 33Z" fill="#63645d" opacity=".45"/>
+ <path d="M8 30 30 11q2-1.8 4 0l22 19" fill="none" stroke="#faf9ec" stroke-width="5.3" stroke-linecap="round"/>
+ <path d="M25 53V41a7 7 0 1 1 14 0v12" fill="#1b1e19"/>
+ <circle cx="32" cy="42" r="3.1" fill="#d9ff73"/></svg></span>
+  <span class="dock-name">Home</span>
+ </a>
+ <a href="#work" data-short="Work" aria-label="Work">
+  <span class="dock-app" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M7 21a6 6 0 0 1 6-6h12l6 5h20a6 6 0 0 1 6 6v19a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6Z" fill="url(#stone)"/>
+ <path d="M12 33v-7q0-3 3-3h32q4 0 4 3v6" fill="#e2ff8d"/>
+ <path d="M16 34v-5q0-3 3-3h31v8" fill="#fff"/>
+ <path d="M6 32q0-3 4-3h44q4 0 4 3l-2 15q-.7 6-7 6H15q-6 0-7-6Z" fill="url(#milk)" stroke="#fff" stroke-width=".6"/>
+ <path d="M26 36h12" stroke="#696b67" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+  <span class="dock-name">Work</span>
+ </a>
+ <a href="#meet" data-short="Meet" aria-label="Meet Me Here">
+  <span class="dock-app" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><g transform="rotate(-28 32 32)"><ellipse cx="32" cy="32" rx="29" ry="10.6" fill="none" stroke="#b8cbb0" stroke-width="1.8"/>
+ <circle cx="32" cy="32" r="17.7" fill="url(#planet-light)" stroke="#fbffe1" stroke-width=".7"/>
+ <path d="M15.4 28c7 3 15 4 21.8 3 6-.6 8-1.4 12-3.2M16.8 23.4c6 2 13 5 30.7.5" fill="none" stroke="#646f59" stroke-width="1.4" opacity=".54"/>
+ <path d="M3 32a29 10.6 0 0 0 58 0" fill="none" stroke="#d9ff73" stroke-width="3.3" stroke-linecap="round"/></g>
+ <path d="m13 9 1.5 4.5L19 15l-4.5 1.5L13 21l-1.5-4.5L7 15l4.5-1.5Z" fill="#f9ffde"/><circle cx="50" cy="48" r="2" fill="#fff"/></svg></span>
+  <span class="dock-name">Meet Me Here</span>
+ </a>
+ <a href="#about" data-short="About" aria-label="About">
+  <span class="dock-app" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M10 51q.4-15.6 22-15.6T54 51q0 3-4.5 3h-35Q10 54 10 51Z" fill="url(#milk)"/>
+ <circle cx="32" cy="22" r="12.4" fill="url(#planet-light)"/>
+ <path d="M23 22a9 9 0 0 1 9-9" stroke="white" stroke-width="1.7" stroke-linecap="round" opacity=".85" fill="none"/>
+ <circle cx="49" cy="46" r="7.2" fill="#1b1e19"/><circle cx="49" cy="46" r="4.65" fill="#d9ff73"/></svg></span>
+  <span class="dock-name">About</span>
+ </a>
+ <a href="#contact" data-short="Contact" aria-label="Contact">
+  <span class="dock-app" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect x="7" y="15" width="50" height="36" rx="7" fill="url(#stone)"/>
+ <path d="m8 45 16-14h16l16 14q-1 6-6.6 6H14.6Q9 51 8 45Z" fill="url(#milk)"/>
+ <path d="M7 21 28.5 39q3.5 3 7 0L57 21" stroke="#53544e" fill="none" stroke-width="2.2"/>
+ <path d="M7 20q1-5.5 7-5.5h36q6 0 7 5.5L36 36q-4 3-8 0Z" fill="url(#milk)"/>
+ <circle cx="51" cy="15" r="7.6" fill="#191b17"/><circle cx="51" cy="15" r="5.5" fill="#d9ff73"/></svg></span>
+  <span class="dock-name">Contact</span>
+ </a>
+</nav>
+<script>
+// Track the dock independently of the 3D engine. Native hover also
+// handles a stationary pointer and keyboard focus before the scenes load.
+(()=>{
+ const dock=document.getElementById('tabs'),items=[...dock.querySelectorAll('a')];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let touch=null,lastX=null,draw=0,release=0,ignoreTapUntil=0;
+ const resting=()=>document.body.classList.contains('paused')||reduced.matches;
+ const visible=()=>items.filter(a=>!a.hidden);
+ function clear(){
+  cancelAnimationFrame(draw);draw=0;lastX=null;clearTimeout(release);
+  for(const a of items){a.style.removeProperty('--power');a.classList.remove('is-hot')}
+ }
+ function render(x,locked){
+  const links=visible();if(!links.length)return;
+  const boxes=links.map(a=>a.getBoundingClientRect());
+  const index=locked?links.indexOf(locked):boxes.findIndex(b=>x>=b.left&&x<b.right);
+  if(index<0){clear();return}
+  const b=boxes[index],position=index+(locked?0:Math.max(-.5,Math.min(.5,(x-b.left)/b.width-.5)));
+  for(const [i,a] of links.entries()){
+   const d=Math.min(1,Math.abs(i-position)/2.8);
+   const p=i===index?1:Math.pow(.5+.5*Math.cos(Math.PI*d),1.13);
+   a.style.setProperty('--power',String(+p.toFixed(4)));
+   a.classList.toggle('is-hot',i===index)
+  }
+ }
+ function track(x){
+  lastX=x;
+  if(!draw)draw=requestAnimationFrame(()=>{draw=0;if(lastX!==null)render(lastX)})
+ }
+ function mouse(e){
+  if(touch||e.pointerType==='touch')return;
+  dock.classList.remove('usingTouch');track(e.clientX)
+ }
+ dock.addEventListener('pointerenter',mouse);
+ dock.addEventListener('pointermove',e=>{
+  if(!touch){mouse(e);return}
+  if(e.pointerId!==touch.id)return;
+  if(Math.abs(e.clientX-touch.start)>6)touch.moved=true;
+  if(touch.moved)track(e.clientX)
+ });
+ dock.addEventListener('pointerleave',()=>{if(!touch)clear()});
+ dock.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch')return;
+  const link=e.target.closest('a');if(!link)return;
+  clear();dock.classList.add('usingTouch');touch={id:e.pointerId,start:e.clientX,moved:false};
+  link.setPointerCapture(e.pointerId);render(e.clientX,link)
+ });
+ dock.addEventListener('pointerup',e=>{
+  if(!touch||e.pointerId!==touch.id)return;
+  const moved=touch.moved;touch=null;
+  if(moved){
+   ignoreTapUntil=performance.now()+380;
+   const link=visible().find(a=>{const r=a.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right&&e.clientY>r.top-110&&e.clientY<r.bottom+25});
+   if(link)link.click()
+  }
+  release=setTimeout(clear,250)
+ });
+ dock.addEventListener('pointercancel',()=>{touch=null;clear()});
+ dock.addEventListener('focusin',e=>{
+  if(touch||!items.includes(e.target)||!e.target.matches(':focus-visible'))return;
+  clear();dock.classList.remove('usingTouch');render(0,e.target)
+ });
+ dock.addEventListener('focusout',e=>{if(!touch&&!dock.contains(e.relatedTarget))clear()});
+ dock.addEventListener('click',e=>{
+  if(e.detail>0&&performance.now()<ignoreTapUntil){e.preventDefault();e.stopPropagation();return}
+  const link=e.target.closest('a');if(!link||resting())return;
+  link.classList.remove('launching');void link.offsetWidth;link.classList.add('launching');
+  link.addEventListener('animationend',()=>link.classList.remove('launching'),{once:true})
+ });
+ window.addEventListener('blur',()=>{touch=null;clear()});
+ window.addEventListener('resize',clear);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){touch=null;clear()}});
+ document.getElementById('motion').addEventListener('click',clear)
+})();
+</script>
 <main id="main">
 <section id="home" class="pane home" aria-label="Home">
 <div id="universe"><canvas id="still"></canvas><canvas id="planet" aria-hidden="true"></canvas></div>
@@ -508,7 +681,7 @@ const arrival=(()=>{
    <div id="planets"></div>
   </div>
   <div id="globeFrame">
-   <canvas id="world" tabindex="0" aria-label="Open the Bengaluru globe"></canvas>
+   <canvas id="world" role="button" tabindex="0" aria-label="Open the Bengaluru globe"></canvas>
    <div id="city" aria-hidden="true" hidden></div>
    <button type="button" id="beacon" aria-label="Zoom to Bengaluru city center"><span>Bengaluru</span></button>
   </div>
@@ -1001,7 +1174,7 @@ document.addEventListener('visibilitychange',()=>{if(changing&&document.hidden)s
 const hidden=new Set(sections.filter(s=>!s.visible).map(s=>s.anchor));
 for(const s of sections){
  if(s.anchor==='experience'){$('experience').hidden=!s.visible;$('expTitle').textContent=s.title;continue}
- const a=document.querySelector('#tabs a[href="#'+s.anchor+'"]');if(a){a.hidden=!s.visible;a.textContent=s.anchor==='contact'?'Contact':site[s.anchor+'Link']}
+ const a=document.querySelector('#tabs a[href="#'+s.anchor+'"]');if(a){a.hidden=!s.visible;const name=s.anchor==='contact'?'Contact':site[s.anchor+'Link'];if(name){a.querySelector('.dock-name').textContent=name;a.setAttribute('aria-label',name)}}
  title(s.anchor+'Title',s.title)
 }
 if(hidden.has('contact')){
@@ -1456,7 +1629,7 @@ function wakeEarth(){
  drawWorld(true);resumeGlobe()
 }
 function zoomTo(value){
- if(value<=.035&&value<=target){
+ if(value<=.12&&value<=target){
   if(insideEarth)exploreEarth(false);
   return
  }
@@ -1470,23 +1643,31 @@ function toggleCity(){
  if(!insideEarth)exploreEarth(true);
  else zoomTo(target>0?0:3.45)
 }
-let suppressPin=false;
-beacon.onclick=e=>{if(!suppressPin||!e?.detail)toggleCity()};
-frame.addEventListener('wheel',e=>{
+let suppressTap=false;
+// Use a single completed click for either the globe or its pin. Changing
+// the layout on pointerup could send the following touch click to the back link.
+frame.addEventListener('click',e=>{
+ if(!e.detail||(!suppressTap&&!touches.size))toggleCity()
+});
+// Zooming back out over the margin of a full-size Earth should return to
+// the orbits too. Leave ordinary page scrolling and browser zoom untouched elsewhere.
+$('meet').addEventListener('wheel',e=>{
+ const onGlobe=frame.contains(e.target);
+ if(!onGlobe&&(!insideEarth||e.deltaY<=0||e.ctrlKey||mobile.matches))return;
  if(!e.deltaY||e.ctrlKey&&e.deltaMode!==0)return;
  const step=-e.deltaY*(e.deltaMode===1?.24:e.deltaMode===2?1:e.ctrlKey?.036:.008);
  if(!insideEarth&&step<0)return;
  if(target>=5.5&&step>0){e.preventDefault();return}
- e.preventDefault();zoomTo(target+clamp(step,-1,1))
+ e.preventDefault();zoomTo(target+clamp(step,-1.2,1.2))
 },{passive:false});
 const separation=()=>{const [a,b]=touches.values();return Math.max(6,Math.hypot(b.x-a.x,b.y-a.y))};
 frame.onpointerdown=e=>{
  if(e.button>0)return;
- if(!touches.size)suppressPin=false;
+ if(!touches.size)suppressTap=false;
  const pinTap=!!e.target?.closest?.('#beacon');
- if(!pinTap)frame.setPointerCapture(e.pointerId);
+ if(!pinTap)globe.setPointerCapture(e.pointerId);
  touches.set(e.pointerId,{x:e.clientX,y:e.clientY,tap:!touches.size&&!pinTap,pinTap});
- if(touches.size>1){suppressPin=true;for(const p of touches.values())p.tap=false}
+ if(touches.size>1){suppressTap=true;for(const p of touches.values())p.tap=false}
 };
 frame.onpointermove=e=>{
  const p=touches.get(e.pointerId);if(!p)return;
@@ -1497,18 +1678,15 @@ frame.onpointermove=e=>{
   return
  }
  if(touches.size>2||p.tap&&Math.hypot(dx,dy)<5)return;
- if(p.pinTap){if(Math.hypot(dx,dy)>6)suppressPin=true;return}
- p.tap=false;p.x=e.clientX;p.y=e.clientY;
+ if(p.pinTap){if(Math.hypot(dx,dy)>6)suppressTap=true;return}
+ p.tap=false;suppressTap=true;p.x=e.clientX;p.y=e.clientY;
  if(target||level>.01)return;
  const scale=2.5/Math.max(1,frame.getBoundingClientRect().width);
  spin-=dx*scale;tilt=clamp(tilt+dy*scale,-1.5,1.5);
  globeUntil=earthTime+4;drawWorld(true)
 };
-frame.onpointerup=e=>{
- const tap=touches.get(e.pointerId)?.tap;touches.delete(e.pointerId);
- if(tap&&!touches.size)toggleCity()
-};
-frame.onlostpointercapture=frame.onpointercancel=e=>{touches.delete(e.pointerId)};
+frame.onpointerup=frame.onlostpointercapture=e=>{touches.delete(e.pointerId)};
+frame.onpointercancel=e=>{suppressTap=true;touches.delete(e.pointerId)};
 globe.onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','Escape','Enter',' ','+','=','-','_'].includes(e.key))return;
  e.preventDefault();
@@ -1709,65 +1887,7 @@ $('refresh').onclick=notes;
 
 // Hash routes are independent views. Browser history, reload and direct links land in the same place.
 const nav=all('#tabs a'),cursor=$('cursor');
-// distance is measured in the resting coordinate system of the dock.
-// Integrate one spring per tab and redistribute its extra width to neighbors.
-const tabs=$('tabs'),springs=nav.map(a=>({a,q:0,v:0,goal:0,w:0,mid:0}));
-let dockFrame=0,dockLast=0,dockTimer=0,dockGain=.34;
-function resetDock(){
- cancelAnimationFrame(dockFrame);dockFrame=0;clearTimeout(dockTimer);
- for(const s of springs){s.q=s.v=s.goal=0;s.a.style.transform='';s.a.style.zIndex=''}
-}
-function animateDock(now){
- dockFrame=0;
- if(paused||reduce.matches||document.hidden){resetDock();return}
- const dt=clamp((now-dockLast)/1000,.002,.032);dockLast=now;
- const steps=Math.ceil(dt/.008),h=dt/steps;
- let total=0,moving=false;
- for(const s of springs){
-  for(let k=0;k<steps;k++){
-   s.v+=(490*(s.goal-s.q)-33*s.v)*h;
-   s.q+=s.v*h
-  }
-  if(Math.abs(s.q-s.goal)<.0008&&Math.abs(s.v)<.012){s.q=s.goal;s.v=0}else moving=true;
-  s.extra=s.w*dockGain*Math.max(0,s.q);total+=s.extra
- }
- let offset=-total/2;
- for(const s of springs){
-  const amount=Math.max(0,s.q),lift=(mobile.matches?8:12.5)*amount,scale=1+dockGain*amount;
-  const x=offset+s.extra/2;offset+=s.extra;
-  s.a.style.transform=amount||Math.abs(x)>.01?'translate3d('+x.toFixed(2)+'px,'+(-lift).toFixed(2)+'px,0) scale('+scale.toFixed(4)+')':'';
-  s.a.style.zIndex=amount?String(2+Math.round(amount*50)):''
- }
- if(moving)dockFrame=requestAnimationFrame(animateDock)
-}
-function pointDock(clientX,chosen=null){
- if(paused||reduce.matches){resetDock();return}
- const rect=tabs.getBoundingClientRect();
- let weights=0;
- for(const s of springs){
-  s.w=s.a.hidden?0:s.a.offsetWidth;
-  s.mid=s.a.offsetLeft+s.w*.5;
-  const dx=chosen?chosen.offsetLeft+chosen.offsetWidth*.5-s.mid:clientX===null?Infinity:clientX-rect.left-tabs.clientLeft-s.mid;
-  const outside=Math.max(0,Math.abs(dx)-s.w*.21);
-  s.goal=s.w?Math.exp(-Math.pow(outside/(mobile.matches?38:49),2)):0;
-  weights+=s.w*s.goal
- }
- if(weights>0)dockGain=Math.min(mobile.matches ? .23 : .36,Math.max(0,innerWidth-rect.width-10)/weights);
- if(!dockFrame){dockLast=performance.now();dockFrame=requestAnimationFrame(animateDock)}
-}
-tabs.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')pointDock(e.clientX)},{passive:true});
-tabs.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')pointDock(null)});
-tabs.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='touch')return;
- clearTimeout(dockTimer);pointDock(e.clientX);
- dockTimer=setTimeout(()=>pointDock(null),185)
-},{passive:true});
-tabs.addEventListener('pointercancel',()=>pointDock(null));
-tabs.addEventListener('focusin',e=>{if(nav.includes(e.target)&&e.target.matches(':focus-visible'))pointDock(null,e.target)});
-tabs.addEventListener('focusout',e=>{if(!tabs.contains(e.relatedTarget))pointDock(null)});
-window.addEventListener('blur',resetDock);
-window.addEventListener('resize',resetDock);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)resetDock()});
+
 function mark(){
  const a=nav.find(x=>x.hash==='#'+active);if(!a)return;
  for(const link of nav)link===a?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current')
@@ -1819,7 +1939,32 @@ function prepareFlight(){
   })
  }
 }
-function tunnel(t,dir,to){
+// The same curved path carries light from the selected dock tile into the flight.
+function liftoff(t,origin,x,y,dir){
+ if(!origin||t>.64)return;
+ const [ox,oy]=origin;
+ const path=u=>{
+  const k=1-u;
+  const cx=(x+ox)*.5+dir*Math.min(innerWidth*.12,136);
+  return [k*k*ox+2*k*u*cx+u*u*x,k*k*oy+2*k*u*(y+20)+u*u*y]
+ };
+ const u=1-Math.pow(1-Math.min(t/.49,1),1.68),[px,py]=path(u);
+ const intensity=smooth(t/.08)*(1-smooth((t-.29)/.32));
+ if(intensity<.001)return;
+ pen.save();pen.globalCompositeOperation='lighter';pen.lineCap='round';
+ let last=[px,py];
+ for(let i=1;i<=23;i++){
+  const z=i/23,b=path(Math.max(0,u-z*.5));
+  pen.globalAlpha=intensity*(1-z)**1.6;pen.strokeStyle='#c6f883';pen.lineWidth=3.1-z*2.8;
+  pen.beginPath();pen.moveTo(...last);pen.lineTo(...b);pen.stroke();last=b
+ }
+ const r=18+45*u**4,flare=pen.createRadialGradient(px,py,0,px,py,r);
+ flare.addColorStop(0,'#fcffec');flare.addColorStop(.08,'#eaffac');
+ flare.addColorStop(.26,'#d9ff7366');flare.addColorStop(1,'#a7ff5700');
+ pen.globalAlpha=intensity;pen.fillStyle=flare;pen.fillRect(px-r,py-r,2*r,2*r);
+ pen.restore()
+}
+function tunnel(t,dir,to,origin){
  const w=innerWidth,h=innerHeight,f=Math.hypot(w,h)*.6;
  const energy=smooth(t/.30)*(1-smooth((t-.32)/.53));
  const speed=smooth(t/.29)*(1-smooth((t-.31)/.46));
@@ -1858,7 +2003,7 @@ function tunnel(t,dir,to){
   pen.lineWidth=Math.min(2.1,.84/z);pen.strokeStyle=i===1?'#d9ff73':'#fffbef';
   pen.beginPath();pen.ellipse(0,0,R,R*(.51+i*.15),angle,.25+i,4.75+i);pen.stroke()
  }
- pen.restore()
+ pen.restore();liftoff(t,origin,X,Y,dir)
 }
 function restorePane(pane){
  pane.style.transform='';pane.style.transformOrigin='';pane.style.opacity='';pane.style.willChange='';
@@ -1909,14 +2054,14 @@ function fly(now){
   f.fresh.style.opacity=String(smooth(p*1.98));
   f.fresh.style.transform='perspective(1350px) translate3d('+(f.dir*k*6)+'%,0,'+(155*k)+'px) rotateY('+(-f.dir*7*k)+'deg) rotateZ('+(f.dir*1.4*k)+'deg)'
  }
- tunnel(t,f.dir,f.to);flightFrame=requestAnimationFrame(fly)
+ tunnel(t,f.dir,f.to,f.origin);flightFrame=requestAnimationFrame(fly)
 }
 function finishTrip(){
  if(!trip)return;
  const wanted=route();endTrip();
  if(active!==wanted)activate(wanted)
 }
-handleMotion=()=>{if(paused){resetDock();finishTrip()}};
+handleMotion=()=>{if(paused)finishTrip()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)finishTrip()});
 window.addEventListener('resize',finishTrip);
 function navigate(){
@@ -1935,13 +2080,15 @@ function navigate(){
  const old=$(active),fresh=$(next),dir=indexOfPane(next)>indexOfPane(active)?1:-1;
  prepareFlight();animating=true;
  old.style.transformOrigin='50% '+(scrollY+innerHeight*.48)+'px';old.style.willChange='transform,opacity';old.inert=true;
- trip={old,fresh,to:next,dir,start:performance.now(),duration:interrupted?610:mobile.matches?740:870,swapped:false,layers:[]};
+ const dockTile=nav[indexOfPane(next)].querySelector('.dock-app').getBoundingClientRect();
+ const origin=[dockTile.left+dockTile.width*.5,dockTile.top+dockTile.height*.3];
+ trip={old,fresh,to:next,dir,origin,start:performance.now(),duration:interrupted?610:mobile.matches?740:870,swapped:false,layers:[]};
  flightFrame=requestAnimationFrame(fly)
 }
 window.addEventListener('hashchange',navigate);
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#"]');
- if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
  if(location.hash===link.hash)navigate();
  else{history.pushState(null,'',link.hash);navigate()}

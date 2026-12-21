@@ -32,46 +32,80 @@ function makeAtlas(T,land,refresh){
  const atlas=new T.Group(),surface=new T.Group();
 
  atlas.add(surface);
- const uniforms={photo:{value:null},mapped:{value:0},clock:{value:0}};
- const sphere=new T.Mesh(new T.SphereGeometry(.998,112,70),new T.ShaderMaterial({
+ // A repeatable noise texture supplies several scales of detail for the
+ // high cloud layer. The Blue Marble pixels remain the surface albedo.
+ const field=new Uint8Array(256*256);let seed=1171;
+ for(let i=0;i<field.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;field[i]=seed>>>24}
+ const wind=new T.DataTexture(field,256,256,T.RedFormat);
+ wind.wrapS=wind.wrapT=T.RepeatWrapping;
+ wind.magFilter=T.LinearFilter;wind.minFilter=T.LinearMipmapLinearFilter;wind.generateMipmaps=true;wind.needsUpdate=true;
+ const uniforms={photo:{value:null},weather:{value:wind},mapped:{value:0},clock:{value:0}};
+ const sphere=new T.Mesh(new T.SphereGeometry(1,144,88),new T.ShaderMaterial({
    uniforms,
    vertexShader:`varying vec3 N;varying vec3 objectN;
-    void main(){N=normalMatrix*normal;objectN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   void main(){
+    N=normalMatrix*normal;objectN=normal;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+   }`,
    fragmentShader:`varying vec3 N;varying vec3 objectN;
-    uniform sampler2D photo;uniform float mapped;uniform float clock;
-    float hash(vec2 p){vec3 f=fract(vec3(p.xyx)*.1031);f+=dot(f,f.yzx+33.33);return fract((f.x+f.y)*f.z);}
-    float valueNoise(vec2 p){
-      vec2 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);
-      return mix(mix(hash(a),hash(a+vec2(1,0)),b.x),mix(hash(a+vec2(0,1)),hash(a+1.),b.x),b.y);
-    }
-    void main(){
-      vec3 n=normalize(N),d=normalize(objectN);
-      float edge=pow(1.-abs(n.z),2.6);
-      vec2 uv=vec2(.5+atan(d.x,d.z)/6.2831853,.5+asin(clamp(d.y,-1.,1.))/3.14159265);
-      vec3 base=texture2D(photo,uv).rgb;
-      float ocean=smoothstep(.018,.135,base.b-base.r);
-      vec3 sun=normalize(vec3(-.79,.56,.58));
-      float incidence=dot(n,sun);
-      float day=smoothstep(-.15,.68,incidence);
-      vec3 water=vec3(.025,.20,.52)+vec3(.13,.59,.82)*base.b;
-      vec3 world=mix(base*1.21+vec3(.02,.045,.1),water,ocean);
-      vec2 p=uv*vec2(33.,27.)+vec2(clock*.024,0.);
-      p+=1.75*vec2(valueNoise(p*.82),valueNoise(p*.65+50.));
-      float cloud=.50*valueNoise(p)+.27*valueNoise(p*2.44)+.14*valueNoise(p*6.6)+.09*valueNoise(p*15.5);
-      world=mix(world,vec3(.9,.96,1.),.68*smoothstep(.57,.79,cloud));
-      vec3 night=vec3(.012,.025,.094)+.096*world;
-      vec3 c=mix(night,world,.04+.96*day);
-      c+=vec3(1.,.78,.6)*.55*ocean*pow(max(0.,dot(n,normalize(sun+vec3(.0,.0,1.)))),27.);
-      c=mix(vec3(.012,.044,.16)+vec3(.03,.21,.42)*day,c,mapped);
-      c+=mix(vec3(.18,.15,.74),vec3(.18,.85,1.),.18+.82*day)*edge;
-      c+=vec3(.32,.64,.96)*pow(1.-abs(n.z),12.);
-      gl_FragColor=vec4(c,1.);
-    }`
+   uniform sampler2D photo,weather;
+   uniform float mapped,clock;
+   float noiseAt(vec2 p){return texture2D(weather,p/256.).r;}
+   float cover(vec2 p){
+    return .40*noiseAt(p)+.255*noiseAt(p*2.06+51.)+
+           .18*noiseAt(p*4.17-27.)+.11*noiseAt(p*8.2+13.)+.055*noiseAt(p*16.7);
+   }
+   void main(){
+    vec3 n=normalize(N),d=normalize(objectN);
+    const float PI=3.14159265;
+    vec2 uv=vec2(.5+atan(d.x,d.z)/(2.*PI),.5+asin(clamp(d.y,-1.,1.))/PI);
+    vec3 ground=texture2D(photo,uv).rgb;
+    // Distinguish ocean glints from bright snow and the high deserts.
+    float water=smoothstep(.045,.16,ground.b-max(ground.r,.75*ground.g));
+    vec3 terrain=ground*vec3(1.035,1.09,1.045);
+    vec3 sea=vec3(.012,.048,.122)+ground*vec3(.54,.73,.76);
+    vec3 base=mix(terrain,sea,water);
+    vec3 sun=normalize(vec3(-.84,.5,.71));
+    float mu=dot(n,sun),day=smoothstep(-.12,.20,mu);
+    float light=sqrt(max(0.,mu));
+    float limb=1.-clamp(n.z,0.,1.);
+    // Bands of wind advect a thin, independently moving layer above the surface.
+    vec2 p=uv*vec2(52.,39.);
+    p.x+=clock*.009*(.55+.45*cos(d.y*11.))+.8*sin(d.y*15.);
+    vec2 swirl=vec2(noiseAt(p*.42+12.),noiseAt(p*.55-25.))-.5;
+    p+=swirl*1.83+vec2(.65*sin(p.y*1.67),.36*cos(p.x*1.3));
+    vec2 detail=p*vec2(1.5,2.1);
+    float cloud=cover(detail);
+    float shade=cover(detail+vec2(-.073,.10));
+    float belt=.035*cos(12.*d.y)+.042*abs(d.y);
+    float vapor=smoothstep(.49,.805,cloud+belt);
+    float shadow=smoothstep(.5,.8,shade+belt);
+    float sheen=pow(max(0.,dot(n,normalize(sun+vec3(0.,0.,1.)))),102.);
+    base*=1.-shadow*.31;
+    base+=water*vec3(.78,.86,.93)*sheen*.53;
+    vec3 cloudColor=vec3(.90,.941,.995)*(.91+.4*(cloud-shade));
+    base=mix(base,cloudColor,.95*vapor);
+    base=mix(vec3(.015,.08,.19),base,mapped);
+    vec3 lit=base*(.31+.805*light)+vec3(.013,.042,.077);
+    vec3 dark=base*vec3(.042,.065,.105)+vec3(.003,.008,.019);
+    vec3 color=mix(dark,lit,day);
+    float haze=pow(limb,2.7);
+    color=mix(color,vec3(.225,.54,.94),(.07+.68*day)*haze);
+    color+=vec3(.32,.55,.70)*pow(limb,10.)*(.12+.88*day);
+    gl_FragColor=vec4(color,1.);
+   }`
  }));
- const air=new T.Mesh(new T.SphereGeometry(1.13,96,48),new T.ShaderMaterial({
+ const air=new T.Mesh(new T.SphereGeometry(1.14,128,80),new T.ShaderMaterial({
    side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
    vertexShader:`varying vec3 N;void main(){N=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-   fragmentShader:`varying vec3 N;void main(){float r=1.13*length(normalize(N).xy);float alpha=exp(-max(0.,r-1.)*34.);gl_FragColor=vec4(.16,.55,1.,.72*alpha);}`
+   fragmentShader:`varying vec3 N;
+    void main(){
+     vec2 edge=1.14*normalize(N).xy;
+     float h=max(0.,length(edge)-1.);
+     float sun=.2+.8*smoothstep(-.74,.56,dot(edge,vec2(-.82,.52)));
+     float glow=.75*exp(-h*132.)+.22*exp(-h*31.);
+     gl_FragColor=vec4(mix(vec3(.42,.75,1.),vec3(.04,.30,.84),smoothstep(.0,.027,h)),glow*sun);
+    }`
  }));
  atlas.add(air);
  surface.add(sphere);
@@ -87,6 +121,7 @@ function makeAtlas(T,land,refresh){
  surface.add(dots);
  fetch('./gravity/earth.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error();return r.json()})
   .then(({jpeg})=>new T.TextureLoader().load(jpeg,texture=>{
+    texture.wrapS=T.RepeatWrapping;texture.anisotropy=2;texture.needsUpdate=true;
     uniforms.photo.value=texture;uniforms.mapped.value=1;
     dots.visible=false;refresh()
   })).catch(()=>{}); // The local vector map always renders first.
@@ -218,7 +253,8 @@ function createUniverse({land,read,three}){
  function resize(){
    if(!canvas||!stage||failure||lost||!renderer)return;
    const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-   const ratio=Math.min(1.65,window.devicePixelRatio||1,Math.sqrt(2100000/(w*h)));
+   const cap=page==='meet'&&!read().expanded ? .72 : 1.65;
+   const ratio=Math.min(cap,window.devicePixelRatio||1,Math.sqrt(1600000/(w*h)));
    camera.left=-w/2;camera.right=w/2;camera.top=h/2;camera.bottom=-h/2;camera.updateProjectionMatrix();
    renderer.setDrawingBufferSize(w,h,ratio)
  }
@@ -284,7 +320,7 @@ function createUniverse({land,read,three}){
  window.addEventListener('resize',()=>{resize();wake(true)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else wake(true)});
  const ready=three.then(setup).catch(fallback);
- return {ready,change,state,fallbackActive:()=>lost||failure,refresh:()=>wake(true),native:()=>page==='meet'&&!!atlas&&!lost&&!failure&&!!canvas?.isConnected}
+ return {ready,change,state,resize,fallbackActive:()=>lost||failure,refresh:()=>wake(true),native:()=>page==='meet'&&!!atlas&&!lost&&!failure&&!!canvas?.isConnected}
 }
 // Asteroid Belt Planet, by Kedhareswer Naidu (21st.dev). Adapted from the supplied TSX for a buildless site.
 // The original GLSL pipeline bakes the surface once; only the orbital uniforms move each frame.

@@ -23,7 +23,7 @@ async function run(){
  const errors=[];
  fs.mkdirSync('ui-preview',{recursive:true});
  try{
-  for(const width of [1366,390,320]){
+  for(const width of [320,390,1366]){
    const touch=width<800;
    const page=await browser.newPage({viewport:{width,height:820},hasTouch:touch,isMobile:touch,reducedMotion:'no-preference'});
    page.on('pageerror',e=>{console.log('Page error',e.message);errors.push(e.message)});
@@ -36,6 +36,7 @@ async function run(){
     if(u.hostname==='api.github.com')return r.fulfill({json:[]});
     return r.abort()
    });
+   page.setDefaultTimeout(9500);
    await page.goto(base);
    await page.waitForSelector('#arrival',{state:'hidden'});
    await page.waitForSelector('#meet:not([hidden])');
@@ -48,7 +49,6 @@ async function run(){
    const withinViewport=async()=>assert.ok(await page.locator('#tabs').evaluate(x=>{const b=x.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1}));
    await withinViewport();
    await page.screenshot({path:'ui-preview/meet-'+width+'.png'});
-   if(width===390)await preview(page,'mobile',390);
    const returnScene='#meet:not(.atlasMode) #skillsScene:not([inert])';
    const verifyGlobe=async()=>{
     await page.waitForSelector('#meet.atlasMode');
@@ -81,7 +81,17 @@ async function run(){
     await buttons.nth(2).tap();
     await page.waitForSelector('#meet:not([hidden])');
     await page.waitForTimeout(950);
-    await page.locator('#world').tap();
+    const planet=page.locator('#world');
+    await page.evaluate(()=>{
+     for(const type of ['pointerdown','pointermove','pointerup','click','pointercancel'])document.addEventListener(type,e=>{
+      if(e.type!=='pointermove'||e.buttons)console.log('Planet input',e.type,e.target.id||e.target.className,e.clientX,e.clientY,document.getElementById('meet').className)
+     },true);
+    });
+    page.on('console',m=>{if(m.text().startsWith('Planet input'))console.log(width,m.text())});
+    console.log(width,'Planet',await planet.boundingBox());
+    await planet.tap();
+    await page.waitForTimeout(230);
+    if(!await page.locator('#meet.atlasMode').count())await preview(page,'phone',width);
     await verifyGlobe();
     const g=await page.locator('#globeFrame').boundingBox(),cx=g.x+g.width*.5,cy=g.y+g.height*.5;
     await finger('Start',[[cx-85,cy],[cx+85,cy]]);
@@ -105,19 +115,14 @@ async function run(){
      const neighbor=i===0?1:i-1;
      assert.ok(after[neighbor].w>before[neighbor].w+8&&after[neighbor].w<after[i].w,'neighbor magnification');
      for(let j=1;j<5;j++)assert.ok(after[j].x-after[j-1].x>(after[j].w+after[j-1].w)/2,'icons must not overlap');
-     if(i===2){
-      await page.screenshot({path:'ui-preview/hover.png'});
-      await preview(page,'hover',915);
-      await preview(page,'dock',505,{x:430,y:607,width:505,height:213});
-     }
+     if(i===2)await page.screenshot({path:'ui-preview/hover.png'});
     }
     await page.mouse.move(10,180);await page.waitForTimeout(460);
     assert.deepEqual(await box(page),before,'dock should return to rest');
-    await page.locator('#openEarth').click();
+    await page.locator('#world').click();
     await page.waitForSelector('#meet.atlasMode');
     await page.waitForTimeout(900);
     await page.screenshot({path:'ui-preview/earth.png'});
-    await preview(page,'earth',780);
     const globe=await page.locator('#globeFrame').boundingBox();
     await page.mouse.move(globe.x+globe.width/2,globe.y+globe.height/2);
     await page.mouse.wheel(0,110);
@@ -149,7 +154,6 @@ async function run(){
    console.log('Role',width,metrics);
    assert.ok(metrics.right<=width,'role must fit the phone');
    await page.screenshot({path:'ui-preview/home-'+width+'.png'});
-   if(!touch)await preview(page,'home',910);
    if(touch)await role.tap();else await role.click();
    await page.waitForFunction(was=>document.getElementById('role').textContent!==was,first,{timeout:4500});
    if(!touch){

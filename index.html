@@ -681,7 +681,7 @@ const arrival=(()=>{
    <div id="planets"></div>
   </div>
   <div id="globeFrame">
-   <canvas id="world" tabindex="0" aria-label="Open the Bengaluru globe"></canvas>
+   <canvas id="world" role="button" tabindex="0" aria-label="Open the Bengaluru globe"></canvas>
    <div id="city" aria-hidden="true" hidden></div>
    <button type="button" id="beacon" aria-label="Zoom to Bengaluru city center"><span>Bengaluru</span></button>
   </div>
@@ -1643,8 +1643,12 @@ function toggleCity(){
  if(!insideEarth)exploreEarth(true);
  else zoomTo(target>0?0:3.45)
 }
-let suppressPin=false;
-beacon.onclick=e=>{if(!suppressPin||!e?.detail)toggleCity()};
+let suppressTap=false;
+// Use a single completed click for either the globe or its pin. Changing
+// the layout on pointerup could send the following touch click to the back link.
+frame.addEventListener('click',e=>{
+ if(!e.detail||(!suppressTap&&!touches.size))toggleCity()
+});
 // Zooming back out over the margin of a full-size Earth should return to
 // the orbits too. Leave ordinary page scrolling and browser zoom untouched elsewhere.
 $('meet').addEventListener('wheel',e=>{
@@ -1659,11 +1663,11 @@ $('meet').addEventListener('wheel',e=>{
 const separation=()=>{const [a,b]=touches.values();return Math.max(6,Math.hypot(b.x-a.x,b.y-a.y))};
 frame.onpointerdown=e=>{
  if(e.button>0)return;
- if(!touches.size)suppressPin=false;
+ if(!touches.size)suppressTap=false;
  const pinTap=!!e.target?.closest?.('#beacon');
- if(!pinTap)frame.setPointerCapture(e.pointerId);
+ if(!pinTap)globe.setPointerCapture(e.pointerId);
  touches.set(e.pointerId,{x:e.clientX,y:e.clientY,tap:!touches.size&&!pinTap,pinTap});
- if(touches.size>1){suppressPin=true;for(const p of touches.values())p.tap=false}
+ if(touches.size>1){suppressTap=true;for(const p of touches.values())p.tap=false}
 };
 frame.onpointermove=e=>{
  const p=touches.get(e.pointerId);if(!p)return;
@@ -1674,18 +1678,15 @@ frame.onpointermove=e=>{
   return
  }
  if(touches.size>2||p.tap&&Math.hypot(dx,dy)<5)return;
- if(p.pinTap){if(Math.hypot(dx,dy)>6)suppressPin=true;return}
- p.tap=false;p.x=e.clientX;p.y=e.clientY;
+ if(p.pinTap){if(Math.hypot(dx,dy)>6)suppressTap=true;return}
+ p.tap=false;suppressTap=true;p.x=e.clientX;p.y=e.clientY;
  if(target||level>.01)return;
  const scale=2.5/Math.max(1,frame.getBoundingClientRect().width);
  spin-=dx*scale;tilt=clamp(tilt+dy*scale,-1.5,1.5);
  globeUntil=earthTime+4;drawWorld(true)
 };
-frame.onpointerup=e=>{
- const tap=touches.get(e.pointerId)?.tap;touches.delete(e.pointerId);
- if(tap&&!touches.size)toggleCity()
-};
-frame.onlostpointercapture=frame.onpointercancel=e=>{touches.delete(e.pointerId)};
+frame.onpointerup=frame.onlostpointercapture=e=>{touches.delete(e.pointerId)};
+frame.onpointercancel=e=>{suppressTap=true;touches.delete(e.pointerId)};
 globe.onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','Escape','Enter',' ','+','=','-','_'].includes(e.key))return;
  e.preventDefault();

@@ -1629,7 +1629,7 @@ function wakeEarth(){
  drawWorld(true);resumeGlobe()
 }
 function zoomTo(value){
- if(value<=.035&&value<=target){
+ if(value<=.12&&value<=target){
   if(insideEarth)exploreEarth(false);
   return
  }
@@ -1645,12 +1645,16 @@ function toggleCity(){
 }
 let suppressPin=false;
 beacon.onclick=e=>{if(!suppressPin||!e?.detail)toggleCity()};
-frame.addEventListener('wheel',e=>{
+// Zooming back out over the margin of a full-size Earth should return to
+// the orbits too. Leave ordinary page scrolling and browser zoom untouched elsewhere.
+$('meet').addEventListener('wheel',e=>{
+ const onGlobe=frame.contains(e.target);
+ if(!onGlobe&&(!insideEarth||e.deltaY<=0||e.ctrlKey||mobile.matches))return;
  if(!e.deltaY||e.ctrlKey&&e.deltaMode!==0)return;
  const step=-e.deltaY*(e.deltaMode===1?.24:e.deltaMode===2?1:e.ctrlKey?.036:.008);
  if(!insideEarth&&step<0)return;
  if(target>=5.5&&step>0){e.preventDefault();return}
- e.preventDefault();zoomTo(target+clamp(step,-1,1))
+ e.preventDefault();zoomTo(target+clamp(step,-1.2,1.2))
 },{passive:false});
 const separation=()=>{const [a,b]=touches.values();return Math.max(6,Math.hypot(b.x-a.x,b.y-a.y))};
 frame.onpointerdown=e=>{
@@ -1934,7 +1938,32 @@ function prepareFlight(){
   })
  }
 }
-function tunnel(t,dir,to){
+// The same curved path carries light from the selected dock tile into the flight.
+function liftoff(t,origin,x,y,dir){
+ if(!origin||t>.64)return;
+ const [ox,oy]=origin;
+ const path=u=>{
+  const k=1-u;
+  const cx=(x+ox)*.5+dir*Math.min(innerWidth*.12,136);
+  return [k*k*ox+2*k*u*cx+u*u*x,k*k*oy+2*k*u*(y+20)+u*u*y]
+ };
+ const u=1-Math.pow(1-Math.min(t/.49,1),1.68),[px,py]=path(u);
+ const intensity=smooth(t/.08)*(1-smooth((t-.29)/.32));
+ if(intensity<.001)return;
+ pen.save();pen.globalCompositeOperation='lighter';pen.lineCap='round';
+ let last=[px,py];
+ for(let i=1;i<=23;i++){
+  const z=i/23,b=path(Math.max(0,u-z*.5));
+  pen.globalAlpha=intensity*(1-z)**1.6;pen.strokeStyle='#c6f883';pen.lineWidth=3.1-z*2.8;
+  pen.beginPath();pen.moveTo(...last);pen.lineTo(...b);pen.stroke();last=b
+ }
+ const r=18+45*u**4,flare=pen.createRadialGradient(px,py,0,px,py,r);
+ flare.addColorStop(0,'#fcffec');flare.addColorStop(.08,'#eaffac');
+ flare.addColorStop(.26,'#d9ff7366');flare.addColorStop(1,'#a7ff5700');
+ pen.globalAlpha=intensity;pen.fillStyle=flare;pen.fillRect(px-r,py-r,2*r,2*r);
+ pen.restore()
+}
+function tunnel(t,dir,to,origin){
  const w=innerWidth,h=innerHeight,f=Math.hypot(w,h)*.6;
  const energy=smooth(t/.30)*(1-smooth((t-.32)/.53));
  const speed=smooth(t/.29)*(1-smooth((t-.31)/.46));
@@ -1973,7 +2002,7 @@ function tunnel(t,dir,to){
   pen.lineWidth=Math.min(2.1,.84/z);pen.strokeStyle=i===1?'#d9ff73':'#fffbef';
   pen.beginPath();pen.ellipse(0,0,R,R*(.51+i*.15),angle,.25+i,4.75+i);pen.stroke()
  }
- pen.restore()
+ pen.restore();liftoff(t,origin,X,Y,dir)
 }
 function restorePane(pane){
  pane.style.transform='';pane.style.transformOrigin='';pane.style.opacity='';pane.style.willChange='';
@@ -2024,7 +2053,7 @@ function fly(now){
   f.fresh.style.opacity=String(smooth(p*1.98));
   f.fresh.style.transform='perspective(1350px) translate3d('+(f.dir*k*6)+'%,0,'+(155*k)+'px) rotateY('+(-f.dir*7*k)+'deg) rotateZ('+(f.dir*1.4*k)+'deg)'
  }
- tunnel(t,f.dir,f.to);flightFrame=requestAnimationFrame(fly)
+ tunnel(t,f.dir,f.to,f.origin);flightFrame=requestAnimationFrame(fly)
 }
 function finishTrip(){
  if(!trip)return;
@@ -2050,7 +2079,9 @@ function navigate(){
  const old=$(active),fresh=$(next),dir=indexOfPane(next)>indexOfPane(active)?1:-1;
  prepareFlight();animating=true;
  old.style.transformOrigin='50% '+(scrollY+innerHeight*.48)+'px';old.style.willChange='transform,opacity';old.inert=true;
- trip={old,fresh,to:next,dir,start:performance.now(),duration:interrupted?610:mobile.matches?740:870,swapped:false,layers:[]};
+ const dockTile=nav[indexOfPane(next)].querySelector('.dock-app').getBoundingClientRect();
+ const origin=[dockTile.left+dockTile.width*.5,dockTile.top+dockTile.height*.3];
+ trip={old,fresh,to:next,dir,origin,start:performance.now(),duration:interrupted?610:mobile.matches?740:870,swapped:false,layers:[]};
  flightFrame=requestAnimationFrame(fly)
 }
 window.addEventListener('hashchange',navigate);

@@ -7,7 +7,6 @@ MIT License
 
 Copyright (c) 2009 - 2020 [Codrops](https://tympanus.net/codrops)
 Copyright (c) 2026 Kedhareswer Naidu (Asteroid Belt Planet)
-Copyright (c) 2025 Serafim / @serafimcloud (Spline Scene example)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -29,168 +28,9 @@ SOFTWARE.
 
 */
 
-// Articulated EVA figures. Shared ellipsoids, boxes and collars are instanced by shape.
-// All dimensions are in local suit units. Hands and feet inherit elbow and knee angles.
-function makeCrew(T,scene,count){
- const pools=[],rigs=[],matrix=new T.Matrix4(),tmpColor=new T.Color();
- const mat=new T.ShaderMaterial({
-  vertexShader:`
-    varying vec3 hue;
-    varying vec3 norm;
-    varying vec3 local;
-    void main(){
-     mat3 m=mat3(instanceMatrix);
-     norm=normalize(normalMatrix*(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2])))));
-     local=position;
-     hue=instanceColor;
-     gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
-    }
-  `,
-  fragmentShader:`
-    varying vec3 hue;
-    varying vec3 norm;
-    varying vec3 local;
-    void main(){
-      vec3 n=normalize(norm);
-      float edge=pow(1.-abs(n.z),2.4);
-      float key=dot(n,normalize(vec3(-.62,.8,.44)));
-      vec3 c=hue*(vec3(.14,.17,.34)+vec3(.92,.86,.91)*smoothstep(-.45,.95,key));
-      c+=hue*vec3(.14,.29,.44)*max(0.,-n.y);
-      c+=mix(vec3(.12,.74,1.),vec3(.77,.25,1.),smoothstep(-.5,.4,n.x))*edge;
-      float glint=max(dot(n,normalize(vec3(-.4,.58,1.))),0.);
-      c+=.24*pow(glint,27.);
-      if(hue.r<0.){
-        float band=n.y+.08+.17*n.x+.12*n.x*n.x;
-        vec3 tint=mix(vec3(.032,.022,.088),vec3(.16,.15,.54),max(0.,n.y));
-        c=tint+vec3(.095,.45,.81)*exp(-abs(band+.17)*12.);
-        c+=vec3(1.,.36,.14)*exp(-abs(band)*5.)*smoothstep(-.06,.06,band);
-        c+=vec3(1.,.81,.48)*exp(-abs(band)*45.);
-        c+=vec3(.32,.6,1.)*edge+vec3(1.,1.,1.)*pow(glint,62.);
-        c+=vec3(.45,.69,.89)*smoothstep(.96,.982,glint)*step(.32,n.y);
-      }
-      gl_FragColor=vec4(c,1.);
-    }
-  `
- });
- const addPool=(geo,n)=>{
-   const mesh=new T.InstancedMesh(geo,mat,n*count);
-   mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
-   mesh.setColorAt(0,tmpColor);mesh.count=0;scene.add(mesh);
-   pools.push(mesh);return mesh
- };
- const orb=addPool(new T.SphereGeometry(1,20,14),48);
- const box=addPool(new T.BoxGeometry(2,2,2),24);
- const cuff=addPool(new T.CylinderGeometry(1,1,2,18),33);
- const group=(p,x=0,y=0,z=0)=>{const a=new T.Object3D();a.position.set(x,y,z);if(p)p.add(a);return a};
- const dark=0x1b223d,white=0xf0f8ff,cool=0xb5c7e1,blue=0x57dbff,hot=0xff793f;
- function suit(i){
-  const root=group(),parts=[],body=group(root,0,.05),trim=[hot,blue,0xc490ff,0xffbd64,0x6bfccb][i%5];
-  function part(mesh,parent,color,x,y,z,sx,sy,sz){
-    const o=group(parent,x,y,z);
-    o.scale.set(sx,sy,sz);
-    const col=new T.Color(color??0);
-    if(color===null)col.r=-1;
-    else col.convertLinearToSRGB();
-    parts.push([mesh,o,col]);return o
-  }
-  // Life support pack, antenna, pressure seals and chest control panel.
-  part(box,body,cool,0,.135,-.23,.26,.34,.105);
-  part(box,body,dark,0,.14,-.315,.21,.29,.032);
-  part(cuff,body,white,.214,.53,-.26,.012,.18,.012);
-  part(orb,body,trim,.214,.708,-.26,.022,.022,.022);
-  part(orb,body,cool,0,-.175,0,.234,.19,.167);
-  part(cuff,body,dark,0,-.131,0,.245,.052,.18);
-  part(orb,body,white,0,.123,0,.285,.353,.218);
-  part(cuff,body,cool,0,.339,0,.244,.053,.23);
-  part(cuff,body,dark,0,.385,0,.224,.03,.228);
-  part(box,body,dark,0,.143,.20,.136,.106,.029);
-  part(box,body,cool,0,.148,.233,.12,.088,.011);
-  part(box,body,0x28395a,-.025,.16,.246,.076,.04,.005);
-  part(box,body,blue,-.04,.17,.252,.05,.007,.003);
-  part(orb,body,trim,.082,.16,.25,.021,.021,.01);
-  part(box,body,dark,0,-.114,.179,.08,.059,.017);
-  part(box,body,trim,0,-.114,.198,.055,.034,.003);
-  const head=group(body,0,.595,.025);
-  part(orb,head,white,0,0,0,.285,.279,.263);
-  part(orb,head,dark,0,.002,.116,.272,.235,.201);
-  part(orb,head,null,0,.006,.144,.252,.214,.191);
-  const limbs=[];
-  for(const s of [-1,1]){
-    part(orb,head,cool,s*.264,-.014,0,.05,.112,.1);
-    part(orb,head,trim,s*.298,-.014,.013,.022,.063,.06);
-    part(orb,body,white,s*.27,.29,0,.114,.13,.123);
-    const arm=group(body,s*.282,.29),fore=group(arm,0,-.35);
-    part(orb,arm,white,0,-.155,0,.105,.211,.109);
-    part(cuff,arm,trim,0,-.14,0,.107,.024,.112);
-    part(cuff,arm,dark,0,-.297,0,.085,.042,.087);
-    part(orb,fore,cool,0,0,0,.084,.09,.09);
-    part(orb,fore,white,0,-.146,0,.093,.18,.097);
-    part(cuff,fore,dark,0,-.26,0,.081,.039,.082);
-    part(cuff,fore,trim,0,-.236,0,.087,.016,.089);
-    part(orb,fore,white,0,-.356,.016,.073,.109,.068);
-    part(orb,fore,cool,-s*.054,-.328,.055,.04,.058,.04);
-    const leg=group(body,s*.128,-.212,0),shin=group(leg,0,-.426);
-    part(orb,leg,white,0,-.189,0,.126,.255,.127);
-    part(box,leg,cool,s*.078,-.183,.074,.063,.09,.04);
-    part(cuff,leg,dark,0,-.365,0,.098,.048,.101);
-    part(orb,shin,cool,0,0,.03,.104,.105,.111);
-    part(orb,shin,white,0,-.208,0,.108,.225,.12);
-    part(cuff,shin,trim,0,-.235,0,.109,.026,.119);
-    part(cuff,shin,dark,0,-.35,0,.092,.029,.1);
-    part(orb,shin,white,0,-.427,.051,.114,.107,.18);
-    part(box,shin,dark,0,-.491,.058,.108,.029,.163);
-    limbs.push({s,arm,fore,leg,shin})
-  }
-  return {root,head,body,parts,limbs}
- }
- for(let i=0;i<count;i++)rigs.push(suit(i));
- function pose(i,t,x,y,z,size,angle,turn,look,weight){
-    const {root,head,body,parts,limbs}=rigs[i],a=t*.81+i*3.6;
-    root.position.set(x,y,z);root.scale.setScalar(size/2.03);
-    root.rotation.set(.11*Math.sin(a*.79),turn,angle,'ZXY');
-    body.rotation.x=-.14+.12*Math.sin(.57*a);
-    head.rotation.set(-.055+.21*Math.sin(.7*a),.36*Math.sin(a*.54)+look,-.12+.16*Math.sin(.7*a));
-    for(const {s,arm,fore,leg,shin} of limbs){
-     const swing=Math.sin(a+s*1.4);
-     arm.rotation.set(-.33+.46*swing,0,s*(.75+.31*Math.sin(.83*a+s*2)+weight*.26));
-     fore.rotation.set(-.94+.36*Math.sin(a*1.26+s),.3*s,s*(.64+.48*swing));
-     leg.rotation.set(-.45+.46*swing-.24*weight,0,s*(.17+.15*Math.sin(a*.56+s)));
-     shin.rotation.set(.75-.44*swing+.17*Math.sin(a*.74),0,-s*.11)
-    }
-    root.updateMatrixWorld(true);
-    for(const [batch,o,col] of parts){
-      const ix=batch.count++;batch.setMatrixAt(ix,o.matrixWorld);batch.setColorAt(ix,col)
-    }
- }
- function draw(page,t,w,h,mouse){
-  for(const p of pools)p.count=0;
-  const small=innerWidth<=800;
-  if(page==='home'){
-    const unit=Math.min(w,h),r=small?Math.min(w*.245,innerHeight*.15):Math.min(h*.265,w*.157);
-    const cx=w*(small?.5:.72),cy=h*(small?.326:.48);
-    pose(0,t,cx+r*(.77+.14*Math.sin(t*.29))+mouse.x*.055*r-w/2,h/2-cy-r*(.78+.105*Math.cos(t*.4))+mouse.y*r*.035,4,r*(small?1.08:1.25),.63+.25*Math.sin(t*.35),-.49+.2*Math.cos(t*.57),-.1+mouse.x*.24,1);
-    pose(1,t*.81,cx-r*(1.36+.15*Math.cos(t*.32))-w/2,h/2-cy+r*(.39+.18*Math.sin(.41*t)),-30,r*.39,-.52-.37*Math.sin(t*.19),.41,0,.4);
-  }else if(page==='contact'){
-    const N=small?4:7;
-    for(let i=0;i<N;i++){
-      const k=i*2.399,a=t*(.18+.012*i)+k;
-      const depth=.51+.46*Math.sin(a*.67+k);
-      const x=w*((i+.5+.40*Math.sin(a*.77+k))/N-.5);
-      const y=h*(.04+.18*Math.cos(a)-.055*Math.sin(2.*k));
-      const size=Math.min(w/N*.88,h*.58)*(.61+depth*.46);
-      const px=x-mouse.x*w*.5,py=y-mouse.y*h*.5,dist=Math.hypot(px,py)||1;
-      const push=mouse.on?Math.max(0,size*1.02-dist)*.4:0;
-      pose(i,t+k,x+px/dist*push,y+py/dist*push,depth*60,size,Math.sin(.74*a)*.89+(i===2?a*.67:0),Math.sin(.58*a)*1.38,-.45*px/w,depth)
-    }
-  }
-  for(const p of pools){p.instanceMatrix.needsUpdate=true;p.instanceColor.needsUpdate=true}
- }
- return {draw,rigs,pools}
-}
-
 function makeAtlas(T,land,refresh){
- const atlas=new T.Group(),surface=new T.Group(),pulse=new T.Group();
- const zAxis=new T.Vector3(0,0,1);
+ const atlas=new T.Group(),surface=new T.Group();
+
  atlas.add(surface);
  const uniforms={photo:{value:null},mapped:{value:0},clock:{value:0}};
  const sphere=new T.Mesh(new T.SphereGeometry(.998,112,70),new T.ShaderMaterial({
@@ -245,41 +85,24 @@ function makeAtlas(T,land,refresh){
  geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
  const dots=new T.Points(geo,new T.PointsMaterial({size:2,vertexColors:true,transparent:true,depthWrite:false,sizeAttenuation:false}));
  surface.add(dots);
- const lon=77.59*Math.PI/180,lat=12.97*Math.PI/180;
- pulse.position.set(Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)).multiplyScalar(1.008);
- pulse.quaternion.setFromUnitVectors(zAxis,pulse.position.clone().normalize());
- const signal=new T.Mesh(new T.RingGeometry(.053,.061,42),new T.MeshBasicMaterial({color:0xffdc89,transparent:true,depthWrite:false}));
- pulse.add(new T.Mesh(new T.SphereGeometry(.027,18,12),new T.MeshBasicMaterial({color:0xffce65})),signal);
- surface.add(pulse);
- const sats=[];
- for(let i=0;i<3;i++){
-   const ring=new T.Group(),r=1.145+i*.041;
-   ring.rotation.set(.68+i*.53,.51+i*.78,-.61+i*.62);
-   ring.add(new T.Mesh(new T.RingGeometry(r,r+.0028,192),new T.MeshBasicMaterial({color:i===0?0xc5b7ff:0x94dcff,transparent:true,opacity:.46,side:T.DoubleSide,depthWrite:false})));
-   const sat=new T.Mesh(new T.SphereGeometry(.013,14,12),new T.MeshBasicMaterial({color:i===2?0xffbdaa:0xe3fffd}));
-   ring.add(sat);atlas.add(ring);sats.push([sat,r])
- }
-
  fetch('./gravity/earth.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error();return r.json()})
   .then(({jpeg})=>new T.TextureLoader().load(jpeg,texture=>{
     uniforms.photo.value=texture;uniforms.mapped.value=1;
     dots.visible=false;refresh()
   })).catch(()=>{}); // The local vector map always renders first.
  const group=new T.Group();group.add(atlas);
- function place(w,h,{angle,tilt,elapsed}){
-   const r=.392*Math.min(w,h);
+ function place(w,h,{angle,tilt,elapsed,zoom}){
+   const r=.425*Math.min(w,h)*zoom;
    group.scale.setScalar(r);
    surface.rotation.set(tilt,-angle,0);
    dots.material.size=Math.max(1.7,r*.009);
    uniforms.clock.value=elapsed;
-   const f=(elapsed*.59)%1;
-   signal.scale.setScalar(.52+1.48*f);signal.material.opacity=1-f;
-   sats.forEach(([o,r],i)=>{const a=elapsed*(.27+i*.12)+i*2;o.position.set(r*Math.cos(a),r*Math.sin(a),0)});
+
  }
  return {group,place}
 }
-// Adapted from Mario Carrillo's WebGLBlobs for Codrops. MIT, see credits.md.
-// Use continuous normal-space waves to displace a seamless, iridescent mesh.
+// Adapted from Mario Carrillo's WebGLBlobs for Codrops. MIT, see credits.html.
+// Use continuous normal-space waves to displace a seamless, polished mesh.
 function makeBloom(T){
  const time={value:0};
  const shader=new T.ShaderMaterial({
@@ -304,9 +127,10 @@ function makeBloom(T){
     varying vec3 P;
     void main(){
      vec3 n=normalize(cross(dFdx(P),dFdy(P)));
-     vec3 film=.52+.47*cos(6.28318*(v*2.+.25*n.y+vec3(.62,.33,.12)));
+     float a=.52+.47*cos(6.28318*(v*2.+.25*n.y+.42));
+     vec3 film=mix(vec3(.18,.19,.18),vec3(1.,.98,.92),a);
      float col=pow(1.-abs(n.z),1.4);
-     vec3 metal=mix(vec3(.02,.018,.11),film,.18+.67*col);
+     vec3 metal=mix(vec3(.018,.019,.018),film,.18+.67*col);
      metal+=film*pow(.5+.5*cos(18.*n.y+3.*sin(n.x*3.)),10.)*.4;
      gl_FragColor=vec4(metal+.7*pow(max(0.,dot(n,normalize(vec3(-.5,.65,.72)))),38.),1.);
     }`
@@ -315,271 +139,153 @@ function makeBloom(T){
  return {mesh,step:(t,w,h,m)=>{time.value=t;mesh.scale.setScalar(Math.min(h,w)*.38);mesh.rotation.set(.3+m.y*.34,t*.13+m.x*.67,-.47)}}
 }
 
-// Public Serafim demo URL for NEXBOT by aximoris. Keep Spline's own branding.
-// Only the About view can request this third-party scene.
-function robotDock(host,button,fallback){
- let viewer,loading,timeout,near=false,stopped=false,shown=false,token=0;
- let wants=false,manual=false,failed=false;
- function hide(){
-   token++;clearTimeout(timeout);viewer?.remove();viewer=null;
-   host.classList.remove('ready');fallback.hidden=false;
-   host.removeAttribute('aria-busy')
- }
- function fail(){
-   hide();failed=true;button.textContent='Retry robot';button.hidden=false;
- }
- async function open(){
-   if(!near||!wants||stopped||failed||viewer||host.getAttribute('aria-busy')==='true')return;
-   if(navigator.connection?.saveData&&!manual){button.hidden=false;return}
-   const serial=++token;
-   host.setAttribute('aria-busy','true');button.hidden=true;
-   timeout=setTimeout(()=>{if(serial===token)fail()},14500);
-   try{
-     if(!customElements.get('spline-viewer')){
-      loading??=import('https://unpkg.com/@splinetool/viewer@1.12.81/build/spline-viewer.js');
-      await loading
-     }
-     await customElements.whenDefined('spline-viewer');
-     if(!near||!wants||stopped||serial!==token)return;
-     const el=viewer=document.createElement('spline-viewer');
-     el.setAttribute('aria-label','NEXBOT, interactive robot by aximoris');
-     el.setAttribute('events-target','local');
-     el.setAttribute('loading','eager');
-     el.setAttribute('url','https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode');
-     el.addEventListener('load-complete',()=>{
-       if(serial!==token)return;clearTimeout(timeout);shown=true;
-       host.removeAttribute('aria-busy');host.classList.add('ready');fallback.hidden=true
-     });
-     for(const key of ['error','context-loss'])el.addEventListener(key,()=>{if(serial===token)fail()});
-     host.append(el)
-   }catch{loading=null;if(serial===token)fail()}
- }
- const observer=new IntersectionObserver(([e])=>{
-   near=e.isIntersecting;
-   if(near)open();else if(!shown)hide()
- },{rootMargin:'75px'});
- observer.observe(host);
- button.onclick=()=>{manual=true;failed=false;open()};
- return (active,pause)=>{
-   wants=active;stopped=pause;
-   if(!wants||stopped){hide();shown=false;button.hidden=true}
-   else if(failed)button.hidden=false;
-   else open()
- }
-}
-
-// Perspective star layers. Route changes move the eye through the star field.
-function makeSky(bg,canvas){
- const ctx=canvas.getContext('2d'),stars=[],TAU=Math.PI*2;
- let seed=2046;
- const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
- for(let i=0;i<1180;i++){
-   stars.push({x:rand()-.5,y:rand()-.5,z:.27+.73*rand(),r:.46+1.04*rand()**5,phase:rand()*TAU,c:['#e6f5ff','#9ccaff','#ccb2ff','#ffe1d6'][i%4]})
- }
- const sparkle=(x,y,r,color)=>{
-   const g=ctx.createRadialGradient(x,y,0,x,y,r*2.2);
-   g.addColorStop(0,'#edfbff');g.addColorStop(.05,color);g.addColorStop(.16,color+'6b');g.addColorStop(1,'#6777ff00');
-   ctx.fillStyle=g;ctx.fillRect(x-r*2.2,y-r*2.2,4.4*r,4.4*r);
-   ctx.fillStyle=color;
-   ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r*.07,y-r*.07);ctx.lineTo(x+r*.78,y);
-   ctx.lineTo(x+r*.06,y+r*.06);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.07,y+r*.07);
-   ctx.lineTo(x-r*.74,y);ctx.lineTo(x-r*.07,y-r*.07);ctx.fill()
+// Original articulated companion. All geometry and lighting are local.
+function makeCompanion(T,scene){
+ const join=(base,x=0,y=0,z=0)=>{
+  const obj=new T.Group();obj.position.set(x,y,z);base.add(obj);return obj
  };
- let w,h,last=-1,off=0;
- return function draw(t,page,mouse,force){
-   if(!force&&t-last<.032)return;
-   last=t;
-   if(w!==innerWidth||h!==innerHeight){
-    w=innerWidth;h=innerHeight;
-    const d=Math.min(1.5,devicePixelRatio);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)
-   }
-   const travel=window.orbitTravel||0;
-   const tx=mouse.x*12+8*Math.sin(t*.05),ty=-mouse.y*10+Math.cos(.064*t)*7;
-   const screen=Math.min(w,h);
-   bg.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+(1.072+.21*travel)+')';
-   ctx.clearRect(0,0,w,h);
-   const num=w<810?520:stars.length;
-   for(let i=0;i<num;i++){
-     const s=stars[i],k=1/s.z;
-     let x=w*.5+s.x*w*k*(1+travel*.62)+tx*k+Math.cos(t*.053+s.phase)*k*6;
-     let y=h*.5+s.y*h*k*(1+travel*.62)+ty*k+Math.sin(t*.05+s.phase)*k*4;
-     if(x<0||x>w||y<0||y>h)continue;
-     if(mouse.on){
-       const dx=x-w*.5*(1+mouse.x),dy=y-h*.5*(1-mouse.y),rr=Math.hypot(dx,dy);
-       if(rr<130){
-         x+=dx*(1-rr/130)**2*.57;y+=dy*(1-rr/130)**2*.57
-       }
-     }
-     ctx.globalAlpha=(.59+.31*Math.sin(s.phase+t*(.36+s.z)))*(page==='home'&&x>w*.44?1:.69);
-     let r=s.r*(.79+k*.26);
-     if(i%42===0)sparkle(x,y,r*5,s.c);
-     else{ctx.fillStyle=s.c;ctx.fillRect(x,y,r,r)}
-   }
-   // A tilted spiral galaxy rotates in its own plane, with dark space behind copy.
-   const gy=page==='work'?.12:page==='contact'?.41:.82;
-   const gx=page==='work'?.8:page==='contact'?.5:.68;
-   ctx.save();
-   ctx.translate(w*gx+tx,h*gy+ty);
-   ctx.rotate(-.32+.12*Math.sin(t*.027));ctx.scale(1,.23);
-   const disk=screen*(page==='contact'?.95:.42)*(1+travel*.2);
-   const g=ctx.createRadialGradient(0,0,0,0,0,disk);
-   g.addColorStop(0,'#9a92ff88');g.addColorStop(.29,'#5d70ef35');g.addColorStop(1,'#9d6aff00');
-   ctx.fillStyle=g;ctx.globalAlpha=page==='home'?.31:.62;ctx.fillRect(-disk,-disk,disk*2,disk*2);
-   for(let i=0;i<num;i++){
-     const s=stars[i],f=s.x+.5,r=disk*f;
-     const a=t*.048+f*7.3+Math.PI*(i%2)+s.y*1.44;
-     ctx.globalAlpha=(1-f)*(.25+.53*s.z)*(page==='home'?.42:.75);
-     ctx.fillStyle=s.c;ctx.fillRect(Math.cos(a)*r,Math.sin(a)*r,1.3,3.3)
-   }
-   ctx.restore();
-   // An occasional comet, with long quiet intervals.
-   const age=t%12;
-   if(age<1.7){
-     const x=w*(.55+.36*Math.sin(Math.floor(t/12)*3.87)+.19)-age*screen*.45,y=h*(.046+age*.22),len=.21*screen;
-     const g=ctx.createLinearGradient(x,y,x+len,y-len*.48);
-     g.addColorStop(0,'#d1f6ff');g.addColorStop(.14,'#83bfff99');g.addColorStop(1,'#5c55ff00');
-     ctx.globalAlpha=Math.sin(age/1.7*Math.PI)*.8;ctx.strokeStyle=g;ctx.lineWidth=1.1;
-     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+len,y-len*.48);ctx.stroke();sparkle(x,y,5,'#8edbff')
-   }
-   ctx.globalAlpha=1;
+ const root=join(scene),head=join(root,0,.34),face=join(head,0,-.015,.17);
+ const coat=new T.MeshStandardMaterial({color:0xf4f2e8,metalness:.17,roughness:.33});
+ const graphite=new T.MeshStandardMaterial({color:0x222524,roughness:.4,metalness:.36});
+ const ceramic=new T.MeshStandardMaterial({color:0x090b0b,roughness:.19,metalness:.1});
+ const glow=new T.MeshBasicMaterial({color:0xd9ff73});
+ const soft=new T.MeshBasicMaterial({color:0xfffdf4,transparent:true,opacity:.18});
+ const sphere=new T.SphereGeometry(1,48,32);
+ function ball(base,mat,x,y,z,a,b,c){
+  const obj=new T.Mesh(sphere,mat);base.add(obj);obj.position.set(x,y,z);obj.scale.set(a,b,c);return obj
+ }
+ ball(head,coat,0,0,0,.913,.64,.648);
+ ball(face,graphite,0,0,.079,.788,.502,.496);
+ ball(face,ceramic,0,-.01,.108,.769,.475,.485);
+ ball(face,soft,-.38,.316,.37,.16,.022,.025).rotation.z=.35;
+ const eyes=[],arms=[];
+ for(const i of [-1,1]){
+  ball(head,graphite,i*.855,-.015,-.05,.138,.245,.226);
+  ball(head,coat,i*.915,-.02,-.05,.125,.203,.189);
+  ball(head,glow,i*1.028,-.019,-.036,.022,.09,.083);
+  eyes.push(ball(face,glow,i*.268,.015,.564,.058,.14,.035));
+  const arm=join(root,i*.47,-.452,0);arms.push(arm);
+  ball(arm,graphite,0,0,0,.125,.125,.125);
+  ball(arm,coat,0,-.239,0,.148,.319,.178);
+  ball(arm,graphite,0,-.47,0,.103,.134,.115)
+ }
+ const smile=new T.Mesh(new T.TorusGeometry(.116,.014,8,32,1.81),glow);
+ smile.position.set(0,-.05,.586);smile.rotation.z=-Math.PI*.5-.905;face.add(smile);
+ ball(head,graphite,.11,.744,-.08,.025,.23,.025).rotation.z=-.39;
+ ball(head,glow,.193,.94,-.08,.075,.075,.075);
+ ball(root,graphite,0,-.284,0,.312,.199,.296);
+ ball(root,coat,0,-.63,0,.535,.496,.47);
+ ball(root,graphite,0,-.623,.445,.137,.137,.034);
+ ball(root,glow,0,-.623,.475,.058,.058,.012);
+ ball(root,graphite,0,-1.05,0,.289,.106,.286);
+ ball(root,glow,0,-1.127,0,.188,.035,.19);
+ scene.add(new T.HemisphereLight(0xfffdf3,0x737779,1.5));
+ const key=new T.DirectionalLight(0xfffef2,2.4),rim=new T.DirectionalLight(0xf2f4ee,3.2);
+ key.position.set(-3,4,3);rim.position.set(2,1,-2);scene.add(key,rim);
+ return (t,w,h,mouse,wave)=>{
+  root.scale.setScalar(Math.min(w*.305,h*.332));
+  root.position.y=h*(.019*Math.sin(t*2)-.025);
+  root.rotation.set(.04,-.06+.13*mouse.x,-.05+.04*Math.sin(t)-wave*.075);
+  head.rotation.set(-.065-.29*mouse.y,.44*mouse.x+.095*Math.sin(t*.86),.085*Math.sin(t*.65+.52)+.1*wave);
+  const blink=Math.abs((t+1)%4.4-2.2);
+  for(const eye of eyes)eye.scale.y=.015+.125*Math.min(1,blink/.099);
+  arms[0].rotation.z=-.48-.13*Math.sin(t*1.36);
+  arms[1].rotation.z=.55+.13*Math.sin(t*1.67)+wave*(1.84+.26*Math.sin(t*15));
+  arms[1].rotation.x=-.42*wave;
+  arms[1].position.z=.72*wave;
+  arms[1].position.x=.47+.19*wave
  }
 }
-
+// One transparent WebGL canvas, reused only on pages with an active scene.
 function createUniverse({land,read,three}){
- const $=id=>document.getElementById(id),drawSky=makeSky($('nebula'),$('sky'));
- const robot=robotDock($('bot'),$('botRetry'),$('botFallback'));
- const host={home:$('universe'),contact:$('crowd'),work:$('crystal'),lab:$('globeFrame'),about:$('botFallback')};
- const aim={x:0,y:0,on:false},mouse={...aim},local={...aim};
- let page='',stage,scenes={},renderer,camera,crew,atlas,bloom,canvas,flat,T,failure=false,hidden=false;
- let t=.26,previous=0,raf=0,lost=false;
- function fallback(){
-   failure=true;
-   $('world').style.opacity='';
-   canvas?.remove();canvas=document.createElement('canvas');
-   canvas.className='space-layer';canvas.setAttribute('aria-hidden','true');flat=canvas.getContext('2d');
-   if(crew)change(page)
- }
- function setup(three){
-   T=three;canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');canvas.className='space-layer';
-   const flight=new T.Scene();
-   scenes.home=scenes.contact=flight;
-   crew=makeCrew(T,flight,7);
-   camera=new T.OrthographicCamera(-1,1,1,-1,.1,5000);camera.position.z=2000;
-   try{
-    renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-    renderer.setClearColor(0,0);
-    renderer.debug.onShaderError=()=>{if(!failure)queueMicrotask(fallback)};
-    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;$('world').style.opacity=''});
-    canvas.addEventListener('webglcontextrestored',()=>{lost=false;change(page)});
-    change(page)
-   }catch{fallback()}
+ const $=id=>document.getElementById(id),bot=$('bot'),world=$('world');
+ const host={work:$('crystal'),meet:$('globeFrame'),about:bot};
+ const aim={x:0,y:0},mouse={x:0,y:0},scenes={};
+ let page='',stage,renderer,camera,atlas,bloom,companion,canvas,T;
+ let t=.26,previous=0,raf=0,lost=false,failure=false,hidden=false,waveUntil=-2;
+ function release(){world.style.opacity='';bot.classList.remove('ready');canvas?.remove()}
+ function fallback(){failure=true;release();cancelAnimationFrame(raf);raf=0}
+ function setup(lib){
+   T=lib;canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');canvas.className='space-layer';
+   camera=new T.OrthographicCamera(-1,1,1,-1,.1,9000);camera.position.z=4200;
+   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+   renderer.setClearColor(0,0);
+   renderer.debug.onShaderError=()=>queueMicrotask(fallback);
+   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;release()});
+   canvas.addEventListener('webglcontextrestored',()=>{lost=false;change(page)});
+   change(page)
  }
  function resize(){
-    if(!canvas||!stage)return;
-    const w=stage.clientWidth,h=stage.clientHeight;
-    if(!w||!h)return;
-    const ratio=Math.min(1.55,window.devicePixelRatio||1,Math.sqrt(2100000/(w*h)));
-    if(!failure){
-      camera.left=-w/2;camera.right=w/2;camera.top=h/2;camera.bottom=-h/2;camera.updateProjectionMatrix();
-      renderer.setDrawingBufferSize(w,h,ratio);
-    }else{canvas.width=w*ratio;canvas.height=h*ratio;flat.setTransform(ratio,0,0,ratio,0,0)}
+   if(!canvas||!stage||failure||lost||!renderer)return;
+   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+   const ratio=Math.min(1.65,window.devicePixelRatio||1,Math.sqrt(2100000/(w*h)));
+   camera.left=-w/2;camera.right=w/2;camera.top=h/2;camera.bottom=-h/2;camera.updateProjectionMatrix();
+   renderer.setDrawingBufferSize(w,h,ratio)
  }
  const watch=new ResizeObserver(()=>{resize();wake(true)});
  const seen=new IntersectionObserver(([e])=>{if(e.target===stage){hidden=!e.isIntersecting;if(!hidden)wake(true)}});
  function change(next){
    if(!next)return;
-   page=next;
    if(stage){watch.unobserve(stage);seen.unobserve(stage)}
-   stage=host[page];hidden=false;
-   robot(page==='about',read().paused);
-   if(!canvas){wake(true);return}
-   if(page==='lab'&&!failure&&!atlas){
-     atlas=makeAtlas(T,land,()=>wake(true));scenes.lab=new T.Scene();scenes.lab.add(atlas.group)
-   }
-   if((page==='work'||page==='about')&&!failure&&!bloom){
-     bloom=makeBloom(T);scenes.work=scenes.about=new T.Scene();scenes.work.add(bloom.mesh)
-   }
-   if(failure&&page!=='home'&&page!=='contact')canvas.remove();
-   else if(stage)stage.append(canvas);
-   if(stage){watch.observe(stage);seen.observe(stage);resize()}
-   wake(true)
+   release();page=next;stage=host[page];hidden=false;
+   cancelAnimationFrame(raf);raf=0;
+   if(!stage||!renderer||failure||lost)return;
+   try{
+    if(!scenes[page]){
+     const scene=scenes[page]=new T.Scene();
+     if(page==='meet'){atlas=makeAtlas(T,land,()=>wake(true));scene.add(atlas.group)}
+     if(page==='work'){bloom=makeBloom(T);scene.add(bloom.mesh)}
+     if(page==='about')companion=makeCompanion(T,scene)
+    }
+    stage.append(canvas);watch.observe(stage);seen.observe(stage);resize();wake(true)
+   }catch(e){fallback()}
  }
- // Project the same live skeleton in software on machines without WebGL 2.
- function drawFlat(w,h){
-   flat.clearRect(0,0,w,h);
-   const items=[];
-   for(const pool of crew.pools){
-     const A=pool.instanceMatrix.array,B=pool.instanceColor.array;
-     for(let i=0;i<pool.count;i++){
-       const j=i*16,r=Math.hypot(A[j],A[j+1],A[j+2]),s=Math.hypot(A[j+4],A[j+5],A[j+6]);
-       items.push([A[j+14],w/2+A[j+12],h/2-A[j+13],r,s,Math.atan2(A[j+4],A[j+5]),B[i*3],B[i*3+1],B[i*3+2]])
-     }
-   }
-   items.sort((a,b)=>a[0]-b[0]);
-   for(const [z,x,y,r,s,angle,R,G,B] of items){
-     flat.save();flat.translate(x,y);flat.rotate(angle);
-     const grad=flat.createLinearGradient(-r,-s,r,s);
-     const rgb='rgb('+Math.round(R*255)+','+Math.round(G*255)+','+Math.round(B*255)+')';
-     if(R<0){['#c2fbff','#203064','#0c1236','#ffc599','#281c41','#3c78bf'].forEach((c,i)=>grad.addColorStop(i*.2,c))}
-     else{grad.addColorStop(0,'#91ccff');grad.addColorStop(.32,rgb);grad.addColorStop(.56,rgb);grad.addColorStop(1,'#35305f')}
-     flat.fillStyle=grad;flat.beginPath();flat.ellipse(0,0,r,s,0,0,Math.PI*2);flat.fill();flat.restore()
-   }
- }
- function render(p){
-   if(!stage||!crew||hidden||lost||!canvas.isConnected||stage.hidden)return;
-   const w=stage.clientWidth,h=stage.clientHeight;
-   if(!w||!h)return;
-   if(page==='home'||page==='contact'){
-     const b=stage.getBoundingClientRect();
-     local.x=((mouse.x+1)*innerWidth/2-b.left)/w*2-1;
-     local.y=1-((1-mouse.y)*innerHeight/2-b.top)/h*2;
-     local.on=mouse.on;
-     crew.draw(page,t,w,h,local);
-     if(failure){drawFlat(w,h);return}
-   }else if(failure)return;
-   else if(page==='lab')atlas.place(w,h,p);
-   else if(page==='work'||page==='about')bloom.step(t,w,h,mouse);
-   renderer.render(scenes[page],camera);
-   if(page==='lab')$('world').style.opacity='0'
- }
- function step(now,force){
+ function draw(now,force){
+   if(!stage||!renderer||lost||failure||hidden||document.hidden||!canvas.isConnected)return;
+   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
    const p=read();
-   if(document.hidden)return;
-   if(!force&&previous&&now-previous<(innerWidth<=800?31:15))return;
-   const dt=Math.max(0,Math.min(.05,(now-previous)/1000));previous=now;
+   if(!force&&previous&&now-previous<(innerWidth<=800?30:14))return;
    if(!p.paused&&!force){
-     t+=dt;
-     mouse.x+=(aim.x-mouse.x)*.078;mouse.y+=(aim.y-mouse.y)*.078;mouse.on=aim.on
+    t+=Math.max(0,Math.min(.05,(now-previous)/1000));
+    mouse.x+=(aim.x-mouse.x)*.11;mouse.y+=(aim.y-mouse.y)*.11
    }
-   drawSky(t,page,mouse,force);
-   try{render(p)}catch(e){if(!failure)fallback()}
+   previous=now;
+   try{
+    if(page==='meet'){if(p.mapped)return;atlas.place(w,h,p)}
+    else if(page==='work')bloom.step(t,w,h,mouse);
+    else companion(t,w,h,mouse,p.paused?Number(bot.classList.contains('hello')):Math.min(1,Math.max(0,Math.min(waveUntil-t,t-waveUntil+1.8)*4)));
+    renderer.render(scenes[page],camera);
+    if(page==='meet')world.style.opacity='0';
+    if(page==='about')bot.classList.add('ready')
+   }catch(e){fallback()}
  }
  function next(now){
-   raf=0;if(document.hidden||read().paused)return;
-   step(now,false);
-   if(!raf)raf=requestAnimationFrame(next)
+   raf=0;if(!stage||document.hidden||read().paused||hidden||failure||lost||page==='meet')return;
+   draw(now,false);if(!raf&&!failure)raf=requestAnimationFrame(next)
  }
  function wake(redraw){
-   if(redraw)step(performance.now(),true);
-   if(!raf&&!read().paused&&!document.hidden)raf=requestAnimationFrame(next)
+   if(redraw)draw(performance.now(),true);
+   if(!raf&&stage&&page!=='meet'&&!hidden&&!failure&&!lost&&renderer&&!read().paused&&!document.hidden)raf=requestAnimationFrame(next)
  }
- function state(){
-   const stop=read().paused;
-   if(stop){cancelAnimationFrame(raf);raf=0}
-   robot(page==='about',stop);
-   wake(true)
- }
+ function state(){if(read().paused){cancelAnimationFrame(raf);raf=0}wake(true)}
+ let reset;
+ bot.onclick=()=>{
+  waveUntil=t+1.8;bot.classList.add('hello');clearTimeout(reset);
+  reset=setTimeout(()=>{bot.classList.remove('hello');if(page==='about')wake(true)},1800);
+  wake(true)
+ };
  document.addEventListener('pointermove',e=>{
-   if(read().paused||e.pointerType==='touch')return;
-   aim.x=e.clientX/innerWidth*2-1;aim.y=1-e.clientY/innerHeight*2;aim.on=true
+  if(!stage||read().paused||e.pointerType==='touch')return;
+  const b=stage.getBoundingClientRect(),clamp=x=>Math.min(1,Math.max(-1,x));
+  aim.x=clamp((e.clientX-b.left)/b.width*2-1);aim.y=clamp(1-(e.clientY-b.top)/b.height*2);
+  if(page==='about'&&!bot.classList.contains('ready'))bot.style.setProperty('--look',(aim.x*18)+'deg')
  },{passive:true});
- document.documentElement.addEventListener('pointerleave',()=>{aim.on=false;aim.x=aim.y=0});
+ document.documentElement.addEventListener('pointerleave',()=>{aim.x=aim.y=0});
  window.addEventListener('resize',()=>{resize();wake(true)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else wake(true)});
- const ready=three.then(setup).catch(()=>{failure=true;return false});
- return {ready,change,state,fallbackActive:()=>lost||failure,refresh:()=>wake(true),native:()=>!!atlas&&!lost&&!failure&&!!canvas?.isConnected}
+ const ready=three.then(setup).catch(fallback);
+ return {ready,change,state,fallbackActive:()=>lost||failure,refresh:()=>wake(true),native:()=>page==='meet'&&!!atlas&&!lost&&!failure&&!!canvas?.isConnected}
 }
-
 // Asteroid Belt Planet, by Kedhareswer Naidu (21st.dev). Adapted from the supplied TSX for a buildless site.
 // The original GLSL pipeline bakes the surface once; only the orbital uniforms move each frame.
 function startPlanet(THREE,root,canvas,settings){
@@ -952,7 +658,7 @@ void main() {
   vec3 toPlanet = normalize(-vWorld);
   float shine = max(dot(n, toPlanet), 0.0) * max(dot(-toPlanet, uLight), 0.0) * 0.06;
   float lum = vTone * (1.7 * lit + 0.02 + shine);
-  gl_FragColor = vec4(vec3(.67,.82,1.2)*lum+vec3(.28,.095,.21)*pow(1.-abs(n.z),3.), 1.0);
+  gl_FragColor = vec4(vec3(lum), 1.0);
 }
 `
 
@@ -970,65 +676,115 @@ void main() {
 const PLANET_FRAG = /* glsl */ `
 uniform sampler2D uSurf;
 uniform vec3 uBeltN;
+uniform float uRelief;
 uniform float uBeltShadow;
 uniform mat3 uRot;
 varying vec3 vObj;
 varying vec3 vWorld;
-void main(){
-  vec3 d=normalize(vObj),n=normalize(uRot*d),V=normalize(cameraPosition-vWorld);
-  vec2 uv=vec2(atan(d.z,d.x)/6.28318531+.5,asin(clamp(d.y,-1.,1.))/3.14159265+.5);
-  vec3 paint=texture2D(uSurf,uv).rgb;
-  float shade=1.,den=dot(uLight,uBeltN);
-  if(abs(den)>.001){
-    float t=-dot(vWorld,uBeltN)/den;
-    if(t>0.){
-      vec3 q=vWorld+uLight*t;
-      shade=1.-uBeltShadow*beltDensity(length(q))*(.4+.55*noise3(q*16.));
+const float PI = 3.14159265;
+vec4 surf(vec3 d) {
+  vec2 uv = vec2(atan(d.z, d.x) / (2.0 * PI) + 0.5, asin(clamp(d.y, -1.0, 1.0)) / PI + 0.5);
+  return texture2D(uSurf, uv);
+}
+void main() {
+  vec3 d = normalize(vObj);
+  vec3 a = abs(d.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+  vec3 t1 = normalize(cross(a, d));
+  vec3 t2 = cross(d, t1);
+  float e = 0.0024;
+  vec4 s0 = surf(d);
+  float h1 = surf(normalize(d + t1 * e)).r;
+  float h2 = surf(normalize(d + t2 * e)).r;
+  vec3 g = ((h1 - s0.r) * t1 + (h2 - s0.r) * t2) / e;
+  mat3 M = uRot;
+  vec3 n = normalize(M * normalize(d - uRelief * g));
+  vec3 ng = normalize(M * d);
+  vec3 V = normalize(cameraPosition - vWorld);
+  float cosi = max(dot(n, uLight), 0.0);
+  float cosg = dot(ng, uLight);
+  // The geometric terminator wins, so relief never lights the night side.
+  cosi *= smoothstep(-0.06, 0.16, cosg);
+  float coso = max(dot(ng, V), 0.0);
+  float ls = 2.0 * cosi / (cosi + coso + 0.05);
+  float lit = mix(cosi, 0.5 * ls, 0.3);
+  // Shadow band: where the ray to the light crosses the belt plane.
+  float shade = 1.0;
+  float den = dot(uLight, uBeltN);
+  if (abs(den) > 1e-3) {
+    float t = -dot(vWorld, uBeltN) / den;
+    if (t > 0.0) {
+      vec3 q = vWorld + uLight * t;
+      float rr = length(q);
+      float grit = 0.55 + 0.45 * noise3(q * 9.0);
+      shade = 1.0 - uBeltShadow * beltDensity(rr) * grit;
     }
   }
-  float light=dot(n,uLight);
-  float rim=1.-max(0.,dot(n,V));
-  float phase=smoothstep(-.45,.82,light);
-  vec3 atmosphere=mix(vec3(.42,.14,1.),vec3(.26,.82,1.48),phase);
-  vec3 albedo=paint*(.046+1.22*pow(phase,1.7)*shade)+vec3(.01,.012,.036);
-  albedo+=vec3(.16,.01,.32)*exp(-abs(light-.05)*6.)*.48;
-  albedo+=atmosphere*(.3*pow(rim,2.)+1.06*pow(rim,6.))*(.43+phase);
-  albedo+=vec3(.67,.97,1.)*pow(rim,14.)*(.22+.93*phase);
-  gl_FragColor=vec4(albedo,1.);
+  float albedo = s0.g;
+  float lum = albedo * (1.45 * lit * shade + 0.012);
+  gl_FragColor = vec4(vec3(lum), 1.0);
 }
 `
+
+// Baked once: height (r) and albedo (g) over an equirectangular map.
 const BAKE_FRAG = /* glsl */ `
 uniform vec2 uSize;
 uniform float uSeed;
-float cloud(vec3 p){
- float v=0.0;
- float a=0.53;
- for(int i=0;i<6;i++){
-  v+=a*(noise3(p)-0.5);
-  p=2.08*p.yzx+vec3(7.7,11.3,9.4);
-  a*=.51;
- }
- return v;
+uniform float uCraters;
+uniform float uMaria;
+const float PI = 3.14159265;
+vec4 hash43(vec3 p) {
+  vec4 p4 = fract(vec4(p.xyzx) * vec4(0.1031, 0.1030, 0.0973, 0.1099));
+  p4 += dot(p4, p4.wzxy + 33.33);
+  return fract((p4.xxyz + p4.yzzw) * p4.zywx);
 }
-void main(){
- vec2 coord=gl_FragCoord.xy/uSize;
- float lon=(coord.x-0.5)*6.2831853, lat=(coord.y-0.5)*3.14159265;
- vec3 d=vec3(cos(lat)*cos(lon),sin(lat),cos(lat)*sin(lon));
- vec3 p=d*vec3(3.,7.,3.)+uSeed;
- float flow=cloud(p);
- float wisps=cloud(2.7*p+vec3(flow,flow*2.6,0.0));
- float y=d.y+flow*.092+wisps*.069;
- float bands=cloud(vec3(6.1,y*32.,12.4))+.23*cloud(10.*p);
- float filament=noise3(vec3(4.,y*164.,4.5));
- float ocean=.54+.225*sin(y*12.2+flow*1.4)+bands*.65+wisps*.25+.075*filament;
- vec3 c=mix(vec3(.065,.065,.28),vec3(.24,.2,.8),smoothstep(.05,.5,ocean));
- c=mix(c,vec3(.12,.63,1.),smoothstep(.43,.80,ocean));
- float drift=sin(y*7.+.8)*.5+.5;
- c=mix(c,vec3(.72,.31,.91)*(.5+ocean*.55),drift*.83);
- c=mix(c,vec3(1.0,.68,.83),smoothstep(.7,1.,ocean)*(.25+.75*drift));
- c+=vec3(.36,.65,.68)*(filament-.5)*.29;
- c+=vec3(.2,.4,.5)*pow(smoothstep(.45,.85,ocean),4.);
- gl_FragColor=vec4(max(c,.01),1.);
+float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
+float smax(float a, float b, float k) { return -smin(-a, -b, k); }
+float craterLayer(vec3 p, float scale, float dens, float seed) {
+  vec3 g = p * scale + seed;
+  vec3 i = floor(g), f = g - i;
+  float h = 0.0;
+  for (int z = -1; z <= 1; z++)
+  for (int y = -1; y <= 1; y++)
+  for (int x = -1; x <= 1; x++) {
+    vec3 o = vec3(float(x), float(y), float(z));
+    vec4 rnd = hash43(i + o + seed * 1.37);
+    if (rnd.w > dens) continue;
+    float rad = 0.16 + 0.3 * fract(rnd.w * 91.7 + rnd.x * 3.1);
+    vec3 c = o + 0.15 + rnd.xyz * 0.7;
+    float q = length(f - c) / rad;
+    if (q > 1.9) continue;
+    float cav = q * q - 1.0;
+    float rimX = min(q - 1.75, 0.0);
+    float age = fract(rnd.x * 17.3 + rnd.y * 5.1);
+    float rim = (0.18 + 0.3 * age) * rimX * rimX;
+    float s = smax(cav, -0.3 - 0.2 * age, 0.3);
+    s = smin(s, rim, 0.32);
+    h += s * rad * (0.35 + 0.65 * age);
+  }
+  return h / scale;
+}
+float fbm(vec3 p) {
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++) { s += a * noise3(p); p = p * 2.03 + 11.7; a *= 0.5; }
+  return s;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / uSize;
+  float lon = (uv.x - 0.5) * 2.0 * PI;
+  float lat = (uv.y - 0.5) * PI;
+  vec3 d = vec3(cos(lat) * cos(lon), sin(lat), cos(lat) * sin(lon));
+  vec3 p = d + uSeed * 0.731;
+  float mare = smoothstep(0.47, 0.6, fbm(p * 1.4 + 3.0)) * uMaria;
+  float ridge = 1.0 - abs(fbm(p * 2.2 + 7.0) * 2.0 - 1.0);
+  float terrain = (fbm(p * 4.0) - 0.5) * 0.07 + ridge * ridge * 0.035 + (fbm(p * 16.0) - 0.5) * 0.012;
+  float k = uCraters;
+  float cr = craterLayer(d, 2.6, 0.22 * k, uSeed) * 1.3
+           + craterLayer(d, 6.0, 0.36 * k, uSeed + 7.0)
+           + craterLayer(d, 13.0, 0.45 * k, uSeed + 13.0)
+           + craterLayer(d, 29.0, 0.5 * k, uSeed + 29.0) * 0.9;
+  float h = terrain * (1.0 - 0.7 * mare) + cr * (1.0 - 0.45 * mare) * 0.5;
+  float albedo = 0.86 - 0.32 * mare + 0.1 * (fbm(p * 9.0) - 0.5) + 0.6 * clamp(-cr, 0.0, 0.05);
+  gl_FragColor = vec4(h, clamp(albedo, 0.2, 1.0), 0.0, 1.0);
 }
 `
 
@@ -1056,8 +812,8 @@ const DUST_FRAG = /* glsl */ `
 varying float vLum;
 void main() {
   vec2 c = gl_PointCoord - 0.5;
-  float a = (1.0-smoothstep(0.2,0.5,length(c)));
-  gl_FragColor = vec4(vec3(.63,.85,1.12)*vLum*a, 1.0);
+  float a = smoothstep(0.5, 0.2, length(c));
+  gl_FragColor = vec4(vec3(vLum * a), 1.0);
 }
 `
 
@@ -1079,19 +835,14 @@ uniform float uHaze;
 uniform float uLayer;
 varying vec3 vLocal;
 varying vec3 vWorld;
-void main(){
- float r=length(vLocal.xz);
- float a=atan(-vLocal.z,vLocal.x)-uTime*uOmega*.31;
- float fine=noise3(vec3(r*243.,0.1,uLayer));
- float t=(r-uIn)/(uOut-uIn);
- float ribbons=pow(.5+.5*sin(59.*r+2.8*fine),4.);
- float dust=noise3(vec3(cos(a)*13.,sin(a)*13.,r*22.));
- float v=beltDensity(r)*(.065+.19*ribbons+.075*dust+.15*fine);
- v+=.42*exp(-abs(t-.085)*180.)+.35*exp(-abs(t-.955)*260.)+.22*exp(-abs(t-.67)*210.);
- v*=.18+.82*planetShadow(vWorld);
- vec3 color=mix(vec3(.25,.63,1.2),vec3(.86,.38,1.),smoothstep(.1,.75,t));
- color=mix(color,vec3(1.3,.77,.57),.52+.43*cos(3.14*t+1.5*a));
- gl_FragColor=vec4(color*v*uHaze,1.);
+void main() {
+  float r = length(vLocal.xz);
+  float ang = atan(-vLocal.z, vLocal.x) - uTime * uOmega * 0.3;
+  vec3 q = vec3(cos(ang) * r, sin(ang) * r, uLayer) * 2.2;
+  float n = noise3(q) * 0.6 + noise3(q * 2.7 + 5.0) * 0.4;
+  float d = beltDensity(r) * smoothstep(0.22, 0.85, n);
+  float lum = d * uHaze * 0.13 * (0.12 + 0.88 * planetShadow(vWorld));
+  gl_FragColor = vec4(vec3(lum), 1.0);
 }
 `
 
@@ -1158,19 +909,52 @@ void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }
 const POST_FRAG = /* glsl */ `
 uniform sampler2D uScene;
 uniform vec2 uRes;
+uniform float uCell;
+uniform float uMode;
+uniform float uLevels;
 uniform float uExposure;
 uniform float uGrain;
-float grain(vec2 p){
-  return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));
+uniform vec3 uInk;
+uniform vec3 uBg;
+float hash12(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
 }
-void main(){
- vec4 raw=texture2D(uScene,gl_FragCoord.xy/uRes);
- vec3 rgb=max(vec3(0.),raw.rgb*uExposure);
- float peak=max(rgb.r,max(rgb.g,rgb.b));
- float a=clamp(max(raw.a,peak*1.32),0.,1.);
- vec3 mapped=min(rgb,vec3(.84))+.16*(1.-exp(-max(rgb-.84,0.)*5.7));
- mapped+=a*.035*(grain(gl_FragCoord.xy)-.5)*uGrain;
- gl_FragColor=vec4(clamp(mapped,vec3(0.),vec3(a)),a);
+float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+float tone(vec2 uv) {
+  float x = texture2D(uScene, uv).r;
+  float l = 1.0 - exp(-x * uExposure * 2.6);
+  return pow(clamp(l, 0.0, 1.0), 1.2);
+}
+void main() {
+  vec2 fc = gl_FragCoord.xy;
+  float v;
+  if (uMode < 0.5) {
+    // Dither: one tone per grain cell, thresholded against blue-ish noise.
+    vec2 cell = floor(fc / uCell);
+    float L = tone((cell + 0.5) * uCell / uRes);
+    L += uGrain * 0.012 * step(0.985, hash12(cell + 3.1));
+    float thr = mix(ign(cell), hash12(cell), 0.45);
+    float n = uLevels - 1.0;
+    v = clamp(floor(L * n + thr) / n, 0.0, 1.0);
+  } else if (uMode < 1.5) {
+    // Halftone: a 45-degree dot screen, dot area follows the tone.
+    float p = uCell * 2.4;
+    mat2 R = mat2(0.7071, 0.7071, -0.7071, 0.7071);
+    vec2 g = R * fc / p;
+    vec2 id = floor(g) + 0.5;
+    vec2 ctr = transpose(R) * (id * p);
+    float L = tone(ctr / uRes);
+    float rad = sqrt(L) * 0.72;
+    float dist = length(g - id);
+    float aa = 0.7 / p;
+    v = smoothstep(rad + aa, rad - aa, dist);
+  } else {
+    float L = tone(fc / uRes);
+    v = clamp(L + uGrain * 0.03 * (hash12(fc) - 0.5), 0.0, 1.0);
+  }
+  gl_FragColor = vec4(mix(uBg, uInk, v), 1.0);
 }
 `
 
@@ -1209,7 +993,7 @@ function glyphPoints(el, origin, budget) {
       range.setEnd(n, i + 1)
       const b = range.getBoundingClientRect()
       if (!b.width) continue
-      g.fillText(text[i], b.left - box.left + b.width / 2 + 2, b.top - box.top + b.height / 2 + 2)
+      g.fillText(text[i].toUpperCase(), b.left - box.left + b.width / 2 + 2, b.top - box.top + b.height / 2 + 2)
     }
   }
   const d = g.getImageData(0, 0, W, H).data
@@ -1228,8 +1012,8 @@ function glyphPoints(el, origin, budget) {
   return out
 }
 const FOV = 28
-const BAKE_W = 1536
-const BAKE_H = 768
+const BAKE_W = 1024
+const BAKE_H = 512
 
 // What the scene needs rebuilt when it changes (everything else is a uniform).
 function buildKey(p) {
@@ -1316,7 +1100,7 @@ function buildScene(renderer, P, paramsRef) {
   })
   const planetGeo = keep(new THREE.SphereGeometry(1, 192, 128))
   const axis = new THREE.Group()
-  axis.rotation.set(0.21, 0, 0.38)
+  axis.rotation.set(-0.25, 0, 0.38)
   const planet = new THREE.Mesh(planetGeo, planetMat)
   axis.add(planet)
   scene.add(axis)
@@ -1426,7 +1210,7 @@ function buildScene(renderer, P, paramsRef) {
     const m = material(DUST_VERT, DUST_FRAG, { uPx: pxU }, {
       transparent: true,
       depthWrite: false,
-      blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor,
+      blending: THREE.AdditiveBlending,
     })
     const pts = new THREE.Points(g, m)
     pts.frustumCulled = false
@@ -1441,7 +1225,7 @@ function buildScene(renderer, P, paramsRef) {
     const m = material(HAZE_VERT, HAZE_FRAG, { uHaze: { value: 1 }, uLayer: { value: i * 3.7 } }, {
       transparent: true,
       depthWrite: false,
-      blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor,
+      blending: THREE.AdditiveBlending,
       side: THREE.DoubleSide,
     })
     hazeMats.push(m)
@@ -1450,35 +1234,32 @@ function buildScene(renderer, P, paramsRef) {
     belt.add(mesh)
   })
 
-  // Luminous ion shell plus a pair of moons in the planet's coordinate space.
-  const halo = material(PLANET_VERT, `
-    varying vec3 vObj;
-    varying vec3 vWorld;
-    void main(){
-     vec3 V=normalize(cameraPosition-vWorld);
-     float radius=length(cross(vWorld,V));
-     float fall=max(0.,radius-.998);
-     float sun=smoothstep(-.9,.55,dot(normalize(vWorld),uLight));
-     vec3 tint=mix(vec3(.34,.045,.91),vec3(.17,.64,1.08),sun);
-     float glare=.84*exp(-fall*68.)+.25*exp(-fall*11.)+.07*exp(-fall*4.);
-     gl_FragColor=vec4(tint*glare*(.27+.88*sun)*(1.-smoothstep(1.,1.54,radius)),1.);
+  // ---- stars --------------------------------------------------------------------
+  const starCount = Math.round(700 * P.stars)
+  let starMat = null
+  if (starCount > 0) {
+    const pos = new Float32Array(starCount * 3)
+    const st = new Float32Array(starCount * 2)
+    for (let i = 0; i < starCount; i++) {
+      const z = rand() * 2 - 1
+      const a = rand() * Math.PI * 2
+      const q = Math.sqrt(1 - z * z)
+      pos.set([q * Math.cos(a) * 150, z * 150, q * Math.sin(a) * 150], i * 3)
+      const b = Math.pow(rand(), 3)
+      st.set([1 + b * 1.6, 0.12 + 0.75 * b], i * 2)
     }
-  `, {}, {transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor});
-  const shell=new THREE.Mesh(planetGeo,halo);
-  shell.scale.setScalar(1.54);scene.add(shell);
-  const satelliteMat=material(PLANET_VERT,`
-   varying vec3 vObj;
-   varying vec3 vWorld;
-   void main(){
-    vec3 n=normalize(vObj);
-    float rock=.18+noise3(n*4.)*.45+noise3(n*16.)*.31+noise3(n*41.)*.26;
-    float sun=pow(max(.0,dot(n,uLight)),.72);
-    float rim=pow(1.-max(dot(n,normalize(cameraPosition-vWorld)),0.),3.);
-    gl_FragColor=vec4(vec3(.015,.025,.09)+vec3(.85,.83,1.)*rock*sun+rim*vec3(.38,.71,1.),1.);
-   }
-  `,{});
-  const pebble=keep(new THREE.SphereGeometry(1,44,28));
-  const moons=[.138,.064].map(s=>{const mesh=new THREE.Mesh(pebble,satelliteMat);mesh.scale.setScalar(s);scene.add(mesh);return mesh});
+    const g = keep(new THREE.BufferGeometry())
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3))
+    g.setAttribute("aStar", new THREE.BufferAttribute(st, 2))
+    starMat = material(STAR_VERT, STAR_FRAG, { uDpr: { value: 1 } }, {
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    })
+    const pts = new THREE.Points(g, starMat)
+    pts.frustumCulled = false
+    scene.add(pts)
+  }
 
   // ---- post ----------------------------------------------------------------------
   const sceneTarget = keep(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 }))
@@ -1487,10 +1268,13 @@ function buildScene(renderer, P, paramsRef) {
       uniforms: {
         uScene: { value: sceneTarget.texture },
         uRes: { value: new THREE.Vector2(1, 1) },
-
+        uCell: { value: 2 },
+        uMode: { value: 0 },
+        uLevels: { value: 4 },
         uExposure: { value: 1 },
         uGrain: { value: 1 },
-
+        uInk: { value: new THREE.Vector3() },
+        uBg: { value: new THREE.Vector3() },
       },
       vertexShader: POST_VERT,
       fragmentShader: POST_FRAG,
@@ -1656,7 +1440,7 @@ function buildScene(renderer, P, paramsRef) {
   shardGeo.setAttribute("aSize", sSizeAttr)
   shardGeo.setAttribute("aTone", sToneAttr)
   shardGeo.setDrawRange(0, 0)
-  const shardMat = material(SHARD_VERT, DUST_FRAG, { uPx: pxU }, { transparent: true, depthWrite: false, blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor })
+  const shardMat = material(SHARD_VERT, DUST_FRAG, { uPx: pxU }, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
   const shardPts = new THREE.Points(shardGeo, shardMat)
   shardPts.frustumCulled = false
   scene.add(shardPts)
@@ -1860,10 +1644,8 @@ function buildScene(renderer, P, paramsRef) {
     planet.rotation.y = time * 0.018 * p.spin
     planet.updateMatrixWorld(true)
     planetMat.uniforms.uRot.value.setFromMatrix4(planet.matrixWorld)
-    moons[0].position.set(-1.28+.26*Math.cos(time*.106),.95+.13*Math.sin(time*.106),-.67+.5*Math.cos(time*.106))
-    moons[1].position.set(.9+.13*Math.cos(time*.15),1.14+.2*Math.sin(time*.15),-.18)
     for (const m of hazeMats) m.uniforms.uHaze.value = p.haze
-
+    if (starMat) starMat.uniforms.uDpr.value = dpr * sceneScale
     pxU.value = sh / (2 * Math.tan((FOV * Math.PI) / 360))
     if (free) {
       free.mesh.setMatrixAt(0, tmpM.compose(free.pos, free.quat, free.scale))
@@ -1884,15 +1666,23 @@ function buildScene(renderer, P, paramsRef) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
 
     renderer.setRenderTarget(sceneTarget)
-    renderer.setClearColor(0x000000, 0)
+    renderer.setClearColor(0x000000, 1)
     renderer.clear()
     renderer.render(scene, camera)
     renderer.setRenderTarget(null)
 
     const u = postMat.uniforms
     u.uRes.value.set(width, height)
+    u.uCell.value = Math.max(1, Math.round(p.stippleSize * dpr))
+    u.uMode.value = STIPPLES.indexOf(p.stipple)
+    u.uLevels.value = p.levels
     u.uExposure.value = p.exposure
     u.uGrain.value = p.grain
+    const [ir, ig, ib] = hexToRgb(p.ink)
+    const [br, bg, bb] = hexToRgb(p.background)
+    // The post shader writes display values directly, so the hex goes in as is.
+    u.uInk.value.set(ir, ig, ib)
+    u.uBg.value.set(br, bg, bb)
     renderer.render(postScene, orthoCam)
   }
 
@@ -1913,16 +1703,16 @@ function buildScene(renderer, P, paramsRef) {
     },
   }
 }
-const mobile = innerWidth<=800, paramsRef={current:sanitize({...BELT_PLANET_DEFAULTS,
+const mobile = innerWidth<800, paramsRef={current:sanitize({...BELT_PLANET_DEFAULTS,
   background:settings.design.background,ink:settings.design.text,
-  roll:settings.motion.angle, tilt:Math.max(3,Math.abs(settings.motion.tilt)), spin:1.27, speed:.87*settings.motion.speed/100,
-  rocks:mobile?1900:4050, rockSize:1.04,dust:mobile?.48:1.08, haze:.64,
-  lightFront:.46,lightAngle:133,craters:1.12,relief:1.2,stipple:"dither",
-  grain:.65,levels:5,stars:1.1,exposure:1.04
+  roll:settings.motion.angle, tilt:Math.max(3,Math.abs(settings.motion.tilt)), spin:.72, speed:.87*settings.motion.speed/100,
+  rocks:mobile?1900:4050, rockSize:1.05,dust:mobile?.43:1, haze:.7,
+  lightFront:.39,lightAngle:137,craters:1.12,relief:1.2,stipple:"dither",
+  grain:.65,levels:5,stars:1.1,exposure:1.13
 })};
-const interactive=true, shatter=true, reform=1800, renderScale=1, repaintRef={};
+const interactive=true, shatter=true, renderScale=1, repaintRef={};
 
-const renderer = new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});
+const renderer = new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
 if(!renderer.getContext().getExtension('EXT_color_buffer_float')){renderer.dispose();throw Error('Float targets not available')}
 let failed=false;
 renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')};
@@ -1940,9 +1730,9 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
     let cssH = 1
     const resize = () => {
       if (!canvas.clientWidth || !canvas.clientHeight) return
-      const mobile = innerWidth <= 800
-      paramsRef.current.center = mobile ? [.5,.326] : [.72,.48]
-      paramsRef.current.size = mobile ? Math.min(1.19,innerHeight/innerWidth*.73) : Math.min(1.30,innerWidth/innerHeight*.77)
+      const mobile = innerWidth < 800
+      paramsRef.current.center = mobile ? [.5,.315] : [.712,.492]
+      paramsRef.current.size = mobile ? Math.min(1.18,innerHeight/innerWidth*.73) : Math.min(1.24,innerWidth/innerHeight*.735)
       cssW = Math.max(1, canvas.clientWidth)
       cssH = Math.max(1, canvas.clientHeight)
       dpr = Math.min(window.devicePixelRatio || 1, 1.65) * Math.max(0.25, renderScale)
@@ -1963,7 +1753,7 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
     let tiltOffset = 0
     let drag = null
     // Shattered text, and when it broke.
-    const broken = new Map()
+    let overRole = false
 
     const draw = () => {
       built.render({ time: time, width, height, dpr, par, quality, tiltOffset })
@@ -1980,7 +1770,7 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
 
     // ---- pointer ---------------------------------------------------------------
     const onMove = (e) => {
-      if (!interactive || document.body.classList.contains("paused")) return
+      if (!interactive) return
       if (drag && e.pointerId === drag.id) {
         if (drag.rock) {
           const r = root.getBoundingClientRect()
@@ -2078,28 +1868,22 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       if (!drag) tiltOffset = approach(tiltOffset, 0, dt, 0.9)
       built.step(dt, cssW, cssH)
       const hit = shatter ? built.rockCircle(cssW, cssH) : null
+      // One impact per pass, even when a dragged rock is held over the role.
       if (hit) {
         const r = root.getBoundingClientRect()
-        root.closest("section").querySelectorAll("[data-shatter]").forEach((node) => {
-          const el = node
-          if (broken.has(el)) return
+        const el = root.closest("section").querySelector("[data-shatter]")
+        if (el) {
           const b = el.getBoundingClientRect()
           const nx = Math.max(b.left - r.left, Math.min(hit.x, b.right - r.left))
           const ny = Math.max(b.top - r.top, Math.min(hit.y, b.bottom - r.top))
-          if (Math.hypot(nx - hit.x, ny - hit.y) > hit.r) return
-          built.burstScreen(glyphPoints(el, r, 4500), hit.x, hit.y, cssW, cssH)
-          el.style.visibility = "hidden"
-          broken.set(el, clock)
-        })
-      }
-      if (reform > 0) {
-        broken.forEach((at, el) => {
-          if (clock - at < reform / 1000) return
-          broken.delete(el)
-          el.style.visibility = ""
-          el.animate([{ opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)" }], { duration: 1400, easing: "ease-out" })
-        })
-      }
+          const contact = Math.hypot(nx-hit.x, ny-hit.y) <= hit.r
+          if (contact && !overRole && !el.classList.contains("burst")) {
+            built.burstScreen(glyphPoints(el, r, 1250), hit.x, hit.y, cssW, cssH)
+            el.dispatchEvent(new Event("asteroid"))
+          }
+          overRole = contact
+        }
+      } else overRole = false
 
       const idle = clock - lastPointer > 4
       const goal = target && !idle ? target : idleDrift(clock)
@@ -2122,7 +1906,7 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
     resize()
     draw()
     if(!failed)canvas.classList.add("active")
-    if(running()) raf = requestAnimationFrame(frame)
+    if(!still) raf = requestAnimationFrame(frame)
 
     return () => {
       cancelAnimationFrame(raf)
@@ -2138,7 +1922,7 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       root.style.cursor = ""
       canvas.removeEventListener("webglcontextlost", onLost)
       canvas.removeEventListener("webglcontextrestored", onRestored)
-      broken.forEach((_, el) => (el.style.visibility = ""))
+
       built.dispose()
       renderer.dispose()
     }

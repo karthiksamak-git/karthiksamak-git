@@ -1,0 +1,9 @@
+[
+  ["tap", "#discover"],
+  ["see", "#work:not([hidden]) .tile"],
+  ["scroll", "#cards .tile:first-child"],
+  ["tap", "#cards .tile:first-child"],
+  ["see", "#project[open] #projectName"],
+  ["key", "Escape"],
+  ["see", "#cards .tile:first-child:focus"]
+]

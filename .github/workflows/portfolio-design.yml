@@ -1,0 +1,37 @@
+name: Portfolio design review
+on:
+  push:
+    branches: [portfolio-lorenz]
+    paths:
+      - 'skills-lock.json'
+      - 'tests/work-journey.json'
+      - '.github/workflows/portfolio-design.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the portfolio design skill for Codex
+        run: |
+          npx --yes skills@1.12.2 add Leonxlnx/taste-skill@bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb --skill design-taste-frontend --agent codex --yes
+          test -s .agents/skills/design-taste-frontend/scripts/look.mjs
+          node -e "console.log('Project lock', JSON.stringify(require('./skills-lock.json')))"
+      - name: Review responsive layouts and project navigation
+        run: |
+          node .agents/skills/design-taste-frontend/scripts/look.mjs index.html --kind portfolio --full --wait 2100 --task tests/work-journey.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-review
+          path: .taste-skill/look/
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: ignore

@@ -5,6 +5,7 @@ on:
     paths:
       - 'skills-lock.json'
       - 'tests/work-journey.json'
+      - 'tests/phone-meet.json'
       - '.github/workflows/portfolio-design.yml'
 permissions:
   contents: read
@@ -19,14 +20,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install the portfolio design skill for Codex
+      - name: Restore the locked portfolio design skill for Codex
         run: |
-          npx --yes skills@1.12.2 add Leonxlnx/taste-skill@bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb --skill design-taste-frontend --agent codex --yes
-          test -s .agents/skills/design-taste-frontend/scripts/look.mjs
-          node -e "console.log('Project lock', JSON.stringify(require('./skills-lock.json')))"
+          npx --yes skills@1.12.2 install --agent codex --frozen-lockfile
+          # Run only the local checker and its modules. Keep the reference catalog,
+          # third-party site tools and agent hooks out of the review directory.
+          src=.agents/skills/design-taste-frontend/scripts
+          mkdir -p "$RUNNER_TEMP/check/lib" "$RUNNER_TEMP/portfolio"
+          cp "$src/look.mjs" "$RUNNER_TEMP/check/"
+          cp "$src"/lib/{browser,deadline,files,help,look-assets,look-motion,look-page,look-reflow,look-report,look-task,proc,serve}.mjs "$RUNNER_TEMP/check/lib/"
+          cp -R index.html gravity "$RUNNER_TEMP/portfolio/"
       - name: Review responsive layouts and project navigation
         run: |
-          node .agents/skills/design-taste-frontend/scripts/look.mjs index.html --kind portfolio --full --wait 2100 --task tests/work-journey.json
+          node "$RUNNER_TEMP/check/look.mjs" "$RUNNER_TEMP/portfolio/index.html" --kind portfolio --full --wait 2100 --task tests/work-journey.json
+      - name: Check the Meet link on a small phone
+        run: |
+          node "$RUNNER_TEMP/check/look.mjs" "$RUNNER_TEMP/portfolio/index.html" --kind portfolio --at 320x720 --name small --task tests/phone-meet.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

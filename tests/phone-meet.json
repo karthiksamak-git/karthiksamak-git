@@ -1,0 +1,5 @@
+[
+  ["scroll", "#home .orbit-links a[href='#meet']"],
+  ["tap", "#home .orbit-links a[href='#meet']"],
+  ["see", "#meet:not([hidden]) #world"]
+]

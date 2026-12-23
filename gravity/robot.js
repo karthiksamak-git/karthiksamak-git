@@ -46,20 +46,27 @@ const robotProfile = [
   ['certs', /\b(certificat\w*|certified|certs|credentials?|badges?|courses?)\b/],
   ['cloud', /\bcloud\b/],
   ['projects', /\b(projects?|has he (built|made|created)|have you (built|made|created)|what did he (build|make)|portfolio|showcase|repos(itor(y|ies))?)\b/],
-  ['experience', /\b(experience\w*|professional background|jobs?|career|work (history|background)|his work|your work|karthiks work)\b|^work$/],
+  ['experience', /\b(experience\w*|professional background|jobs?|career|work (history|background)|his (previous |past )?work|your work|karthiks work)\b|^work$/],
   ['web', /\b(front ?end|back ?end|full ?stack|web dev\w*|react|java ?script|node|mongo)\b/],
   ['ai', /\b(a ?i|artificial intelligence|machine learning|deep learning|language models?|m ?l|generative|data science)\b/],
   ['skills', /\b(skills?|technolog\w*|programming|coding|languages?|python|type ?script|kotlin|c plus plus|tech|tools?|stack|expertise|good at)\b/],
   ['name', /\b(full name|his name|karthiks name|name of the developer)\b/],
-  ['bio', /^(?:please )?(?:(?:tell me |(?:can|could) you tell me )(?:something |more |a bit )?about |about |who (?:is |s )?|whos |introduce )?(?:karthik( (?:samak|sam\w*|summer))?|he|him|yourself|the developer|the author|your (owner|creator|developer))$|\b(who (made|built|created|developed) you|what (does he|does karthik|do you) do|resume|c v|cv|bio|profession|role)\b/]
+  ['bio', /^(?:please )?(?:(?:tell me |tell |(?:can|could) you tell me )(?:something |more |a bit )?about |about |who (?:is |s )?|whos |introduce )?(?:karthik( (?:samak|sam\w*|summer))?|he|him|yourself|your self|the developer|the author|your (owner|creator|developer))$|\b(who (made|built|created|developed) you|what (does he|does karthik|do you) do|resume|c v|cv|bio|profession|role)\b/]
 ];
 
 function robotAnswer(heard, memory = {}) {
-  const q = String(heard).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ')
-    .replace(/\b(ka?rth?i[ck]k?|car ?tick|car ?thick|car ?tech|kartick)\b/g,'karthik').trim();
+  let q = String(heard).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ')
+    .replace(/\b(ka?rth?i[ck]k?|car ?tick|car ?thick|car ?tech|kartick|car ?thik)\b/g,'karthik').trim();
   if (!q || q.length > 155) return '';
-  if (/^(hi|hey|hello|namaste)( there| robot| bot)?$/.test(q)) return 'start.hello';
-  if (/^(who are you|whats your name|what is your name|who am i talking to|are you a robot)$/.test(q)) return 'start.who';
+  q = q.replace(/^(?:(?:um|uh|okay|ok|well) )+/, '').replace(/ (?:please|thanks|thank you)$/, '');
+  const greeting = /^(?:hi+|high|hai|hiya|hey|hello+|hallo|namaste)(?: there)?(?: little)?(?: robot| robo| bot| buddy| karthik)?$/;
+  if (greeting.test(q)) return 'start.hello';
+  q = q.replace(/^(?:hi+|hey|hello+|hai)(?: there)?(?: robot| robo| bot)? /, '');
+  if (greeting.test(q)) return 'start.hello';
+  if (/^((can|could|do) (you|u) (still )?(hear|here) me( now| clearly)?|am i audible|are you listening( to me)?|is (the |my |this )?(mic|microphone) working|mic(rophone)? (check|test)|testing( one two three)?)$/.test(q)) return 'start.hear';
+  if (/^(are you (there|working|ready|online)|talk to me|say something|anyone there)$/.test(q)) return 'start.ready';
+  if (/^how (are you|are you doing|s it going|is it going)( today)?$/.test(q)) return 'start.fine';
+  if (/^(who are you|what are you|whats your name|what is your name|who am i talking to|are you a robot)$/.test(q)) return 'start.who';
   if (/^(what can i ask( you)?|help|what can you do|what can you tell me|what should i ask)$/.test(q)) return 'start.help';
   if (/^(thanks|thank you)( very much| robot)?$/.test(q)) return 'start.thanks';
 
@@ -89,10 +96,35 @@ function robotAnswer(heard, memory = {}) {
   return 'profile.' + match[0];
 }
 
+// A narrow second pass for short greetings and name queries. [unk] lets
+// the decoder reject words outside the vocabulary rather than force a match.
+const greetingGrammar = JSON.stringify([
+  'hi','high','hello','hello there','hey','hey robot','hi robot','hello robot','hello bot',
+  'who are you','hey who are you','what is your name','what is his name',
+  'can you hear me','how are you','hey how are you','hey can you hear me','are you there','are you listening',
+  'tell me about yourself','who is karthik','who is karthik samak','what does karthik do',
+  'tell me about karthik','tell me about karthik samak','where is karthik from',
+  'what are his hobbies','what are your hobbies','what are his skills','what are your skills',
+  'tell me about his projects','tell me about your projects','what are your projects',
+  'what projects have you built','do you have any work experience','what are your certifications','what is your education','what is your experience',
+  'how can i contact you','what programming languages do you know','[unk]'
+]);
+const shortPhrases = new Set(JSON.parse(greetingGrammar).filter(t => t !== '[unk]'));
+
 // Capture the microphone only for an explicit, visible About session. Vosk runs
 // in a local worker. Its IndexedDB cache holds the language model, never speech.
 function bindRobot(button, status, notify, duck) {
   const url = file => new URL('./gravity/' + file, document.baseURI).href;
+  const cue = document.getElementById('voiceCue');
+  const caption = document.getElementById('voiceState');
+  function label(text, accessible = text) {
+    if (caption) caption.textContent = text;
+    status.textContent = accessible;
+  }
+  function show(state, text, accessible) {
+    button.dataset.voice = state;
+    label(text, accessible);
+  }
   const packs = new Map();
   let active = null, engine, freeTimer;
 
@@ -121,7 +153,7 @@ function bindRobot(button, status, notify, duck) {
       const file = group === 'lines' ? 'robot-replies' : 'voice/' + group;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15000);
-      packs.set(group, fetch(url(file + '.json?v=rms2'), {
+      packs.set(group, fetch(url(file + '.json?v=hear3'), {
         credentials:'omit', signal:controller.signal
       }).then(r => {
         if (!r.ok) throw Error('Voice pack');
@@ -152,15 +184,13 @@ function bindRobot(button, status, notify, duck) {
     }
   }
 
-  function listening() {
-    button.dataset.voice = 'listening';
-    status.textContent = 'Listening';
-  }
-
   function stop(sound = false) {
     const s = active;
     if (!s) return;
     active = null;
+    clearTurn(s);
+    clearTimeout(s.slow);
+    clearTimeout(s.watch);
     clearTimeout(s.next);
     clearTimeout(s.guard);
     s.stream?.getTracks().forEach(track => track.stop());
@@ -170,7 +200,8 @@ function bindRobot(button, status, notify, duck) {
       else s.tap.onaudioprocess = null;
       s.tap.disconnect();
     }
-    s.pending.length = 0;
+    releaseRetry(s);
+    s.pending.length = s.recent.length = 0;
     s.rec?.remove();
     if (s.clip) {
       s.clip.onended = null;
@@ -186,7 +217,8 @@ function bindRobot(button, status, notify, duck) {
     delete button.dataset.voice;
     button.setAttribute('aria-pressed','false');
     button.setAttribute('aria-label','Start talking to Karthik’s robot');
-    status.textContent = '';
+    label('');
+    cue?.style.removeProperty('--input');
     // Release idle model memory. No timer ends an active conversation.
     freeTimer = setTimeout(() => {
       if (active || !engine) return;
@@ -202,30 +234,146 @@ function bindRobot(button, status, notify, duck) {
     notify(message);
   }
 
+  function clearTurn(s) {
+    clearTimeout(s.partialTimer);
+    clearTimeout(s.hintTimer);
+    s.partial = '';
+  }
+
+  function ready(s) {
+    if (s !== active || !s.rec || !s.frames || s.ctx.state !== 'running') return;
+    if (!s.announced) {
+      // The startup sound means both the input and the language model are ready.
+      s.announced = true;
+      chime(s.ctx, true);
+    }
+    show('listening', 'Listening');
+  }
+
+  function missed(s) {
+    if (active !== s || !s.rec) return;
+    clearTimeout(s.hintTimer);
+    label('Try “Tell me about his projects”');
+    s.hintTimer = setTimeout(() => {
+      if (active === s && s.rec) label('Listening');
+    }, 3500);
+  }
+
+  function releaseRetry(s) {
+    clearTimeout(s.retryTimer);
+    const retry = s.retry;
+    s.retry = null;
+    retry?.remove();
+  }
+
+  // Re-decode a missed short utterance with the limited vocabulary. Require a
+  // complete phrase, never a partial or a guess for an unrelated question.
+  function retryShort(s, frames, text) {
+    const rec = s.rec;
+    if (!frames.length || text.split(' ').length > 9 || /weather|news|joke|president|price|password|phone|private/.test(text)) return missed(s);
+    releaseRetry(s);
+    const retry = s.retry = new s.model.KaldiRecognizer(16000, greetingGrammar);
+    const finish = result => {
+      if (s !== active || s.retry !== retry || s.rec !== rec) return;
+      releaseRetry(s);
+      const phrase = result?.text?.trim();
+      const words = result?.result || [];
+      const clear = !words.length || words.reduce((sum,w) => sum + w.conf, 0) / words.length >= .55;
+      const id = clear && shortPhrases.has(phrase) ? robotAnswer(phrase, s.memory) : '';
+      if (id) reply(s, id);
+      else missed(s);
+    };
+    retry.on('result', e => finish(e.result));
+    retry.on('error', () => finish());
+    s.retryTimer = setTimeout(() => finish(), 2500);
+    retry.setWords(true);
+    // Pad clipped word boundaries and lift a quiet syllable without clipping.
+    const audio = new Float32Array(3200 + frames.reduce((size, f) => size + f.length, 0));
+    let peak = 0, at = 1600;
+    for (const frame of frames) { audio.set(frame, at); at += frame.length }
+    for (const x of audio) peak = Math.max(peak, Math.abs(x));
+    if (peak < .002) return finish();
+    const gain = Math.min(10, .75 / peak);
+    if (gain > 1) for (let i = 0; i < audio.length; i++) audio[i] *= gain;
+    retry.acceptWaveformFloat(audio,16000);
+    retry.retrieveFinalResult();
+  }
+
+  function processFrame(s, samples) {
+    s.rec.acceptWaveformFloat(samples, 16000);
+    // Keep a bounded rolling window in RAM, cleared on every result and stop.
+    s.recent.push(samples);
+    while (s.recent.length > 54) s.recent.shift();
+    let energy = 0;
+    for (const x of samples) energy += x*x;
+    const rms = Math.sqrt(energy / samples.length);
+    s.floor = Math.max(.00025, Math.min(.012, s.floor * .97 + .03 * Math.min(rms, s.floor * 2)));
+    if (rms > Math.max(.001, s.floor * 2.6)) {
+      s.voiced += samples.length;
+      s.quiet = 0;
+    } else if (s.voiced) {
+      s.quiet += samples.length;
+      // A single "hi" can finish before there is even a partial transcript.
+      if (s.voiced >= 1000 && s.quiet >= 12800 && !s.finalizing) {
+        s.finalizing = true;
+        clearTimeout(s.partialTimer);
+        s.rec.retrieveFinalResult();
+      }
+    }
+  }
+
   function listen(s) {
     if (active !== s) return;
-    const rec = s.rec = new s.model.KaldiRecognizer(16000);
-    rec.setWords(true);
+    let rec;
+    try {
+      rec = s.rec = new s.model.KaldiRecognizer(16000);
+      rec.setWords(true);
+    } catch { return fail(s, 'Voice unavailable. Tap to retry.') }
     rec.on('error', () => {
       if (s.rec === rec) fail(s, 'Voice unavailable. Tap to retry.');
     });
+    // Vosk can hold a complete phrase as a partial in a noisy room. Ask for
+    // its final text after the words have settled, even without total silence.
+    rec.on('partialresult', ({result}) => {
+      if (active !== s || s.rec !== rec) return;
+      const part = result?.partial?.trim() || '';
+      if (part === s.partial) return;
+      s.partial = part;
+      clearTimeout(s.partialTimer);
+      if (!part) return;
+      s.partialTimer = setTimeout(() => {
+        if (active === s && s.rec === rec && s.partial === part) rec.retrieveFinalResult();
+      }, 1900);
+    });
     rec.on('result', ({result}) => {
-      if (active !== s || s.rec !== rec || !result?.text?.trim()) return;
-      const words = result.result || [];
-      if (words.length && words.reduce((sum,w) => sum + w.conf, 0) / words.length < .47) return;
-      const id = robotAnswer(result.text, s.memory);
+      if (active !== s || s.rec !== rec) return;
+      const text = result?.text?.trim() || s.partial;
+      const hasVoice = s.voiced >= 1000;
+      const frames = s.recent;
+      s.recent = [];
+      s.quiet = s.voiced = 0;
+      s.finalizing = false;
+      clearTurn(s);
+      if (!text && !hasVoice) return;
+      const words = result?.result || [];
+      const confidence = words.length ? words.reduce((sum,w) => sum + w.conf, 0) / words.length : 1;
+      const id = text && confidence >= .27 ? robotAnswer(text, s.memory) : '';
       if (id) reply(s, id);
+      else retryShort(s, frames, text);
     });
     s.busy = false;
-    s.tap.port?.postMessage(true);
-    listening();
-    for (const frame of s.pending) rec.acceptWaveformFloat(frame, 16000);
+    if (s.announced) s.tap.port?.postMessage(true);
+    ready(s);
+    for (const frame of s.pending) processFrame(s, frame);
     s.pending.length = 0;
   }
 
   async function reply(s, id) {
     // Keep the same microphone track, suppressing the speaker's own output.
+    releaseRetry(s);
     s.busy = true;
+    show('reply','Getting reply…');
+    cue?.style.removeProperty('--input');
     s.tap.port?.postMessage(false);
     s.rec.remove();
     s.rec = null;
@@ -250,8 +398,7 @@ function bindRobot(button, status, notify, duck) {
       source.connect(volume).connect(s.ctx.destination);
       source.onended = resume;
       source.start();
-      status.textContent = lines?.[group]?.[key] || 'Speaking';
-      button.dataset.voice = 'speaking';
+      show('speaking', 'Speaking', lines?.[group]?.[key]);
       s.guard = setTimeout(() => {
         source.onended = null;
         source.stop();
@@ -264,8 +411,21 @@ function bindRobot(button, status, notify, duck) {
 
   function feed(s, samples) {
     if (active !== s || s.busy) return;
+    s.frames++;
+    if (s.frames === 1 && !s.announced) ready(s);
+    let power = 0;
+    for (let i = 0; i < samples.length; i++) power += samples[i] * samples[i];
+    const rms = Math.sqrt(power / (samples.length || 1));
+    if (rms > .00005) s.lastSound = performance.now();
+    const meter = Math.min(1, Math.max(0, Math.sqrt(rms * 29) - .05));
+    cue?.style.setProperty('--input',meter.toFixed(2));
+    if (s.announced && s.rec && !s.partial && !s.hintTimer) {
+      const quiet = performance.now() - s.lastSound > 7500;
+      const next = quiet ? 'No input · Check your mic' : 'Listening';
+      if (caption?.textContent !== next) label(next);
+    }
     if (s.rec) {
-      s.rec.acceptWaveformFloat(samples, 16000);
+      processFrame(s, samples);
       return;
     }
     // Keep the first question during a cold download, plus recent input.
@@ -274,9 +434,9 @@ function bindRobot(button, status, notify, duck) {
     s.pending.push(samples);
   }
 
-  async function connect(s) {
+  async function connect(s, legacy = false) {
     const ctx = s.ctx;
-    if (ctx.audioWorklet && window.AudioWorkletNode) {
+    if (!legacy && ctx.audioWorklet && window.AudioWorkletNode) {
       try {
         await ctx.audioWorklet.addModule(url('mic.js?v=1'));
         if (s !== active) return;
@@ -308,8 +468,16 @@ function bindRobot(button, status, notify, duck) {
     s.input = ctx.createMediaStreamSource(s.stream);
     // Both processors output zeroes. The microphone is never monitored on speakers.
     s.input.connect(s.tap).connect(ctx.destination);
-    button.dataset.voice = 'listening';
-    status.textContent = 'Listening';
+    s.watch = setTimeout(() => {
+      if (active !== s || s.frames) return;
+      if (s.tap?.port) {
+        s.input.disconnect();
+        s.tap.port.close();
+        s.tap.disconnect();
+        s.tap = null;
+        connect(s, true).catch(() => fail(s, 'Check your microphone and try again.'));
+      } else fail(s, 'No microphone input. Check your mic and try again.');
+    }, 2200);
   }
 
   async function start() {
@@ -320,15 +488,18 @@ function bindRobot(button, status, notify, duck) {
     try { ctx = new (window.AudioContext || window.webkitAudioContext)() }
     catch { return notify('Audio unavailable on this device.') }
     clearTimeout(freeTimer);
-    const s = active = {ctx, memory:{}, pending:[]};
+    const s = active = {
+      ctx, memory:{}, pending:[], recent:[], frames:0, lastSound:performance.now(),
+      floor:.0006, voiced:0, quiet:0
+    };
     button.setAttribute('aria-pressed','true');
     button.setAttribute('aria-label','Stop listening');
-    button.dataset.voice = 'starting';
-    status.textContent = 'Starting microphone';
+    show('starting','Waiting for microphone…');
     duck(true);
     // Request microphone and unlock sound inside the user gesture.
-    ctx.resume().catch(() => fail(s, 'Enable audio and try again.'));
-    chime(ctx, true);
+    ctx.resume().then(() => {
+      if (!s.announced) ready(s);
+    }).catch(() => fail(s, 'Enable audio and try again.'));
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {channelCount:1, echoCancellation:true, noiseSuppression:true, autoGainControl:true},
@@ -342,7 +513,15 @@ function bindRobot(button, status, notify, duck) {
       return fail(s, 'Check your microphone and try again.');
     }
     try {
+      show('starting','Loading voice…');
+      s.slow = setTimeout(() => {
+        if (active === s && !s.announced) label('Loading voice · 47 MB on first use');
+      }, 5000);
+      getPack('lines');
+      getPack('start');
+      getPack('profile');
       const [model] = await Promise.all([loadEngine(), connect(s)]);
+      clearTimeout(s.slow);
       if (s !== active) return;
       s.model = model;
       listen(s);

@@ -31,6 +31,26 @@ async function run() {
    window.testTracks=[];
    window.spoken=[];
    window.chimes=[];
+   window.audible=[];
+   const original=AudioNode.prototype.connect;
+   AudioNode.prototype.connect=function(dest,...args){
+    const connected=original.call(this,dest,...args);
+    if(this instanceof GainNode && dest===this.context.destination){
+     const analyser=this.context.createAnalyser();
+     original.call(this,analyser);
+     const values=new Float32Array(analyser.fftSize);
+     const read=setInterval(()=>{
+      if(this.context.state==='closed')return clearInterval(read);
+      analyser.getFloatTimeDomainData(values);
+      if(document.getElementById('bot')?.dataset.voice==='speaking'&&values.some(v=>Math.abs(v)>.035)){
+       audible.push(document.getElementById('botStatus').textContent);
+       clearInterval(read);
+      }
+     },30);
+     setTimeout(()=>clearInterval(read),11000);
+    }
+    return connected;
+   };
    const capture=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
    navigator.mediaDevices.getUserMedia=async options=>{
     const stream=await capture(options);
@@ -64,20 +84,28 @@ async function run() {
    }).observe(bot,{attributes:true,attributeFilter:['data-voice']});
    new MutationObserver(()=>{if(toast.textContent)log('error '+toast.textContent)}).observe(toast,{childList:true});
   });
+  const t0=Date.now();
+  const cue=page.locator('#voiceCue');
+  assert.equal(await cue.isVisible(),false);
   await button.click();
-  const listening=()=>page.waitForFunction(()=>document.getElementById('bot').dataset.voice==='listening',null,{timeout:9000});
+  const listening=()=>page.waitForFunction(()=>document.getElementById('bot').dataset.voice==='listening',null,{timeout:35000});
   await listening();
   assert.equal(await page.evaluate(()=>testTracks[0].readyState),'live');
   assert.deepEqual(await page.evaluate(()=>chimes),[523.25,1046.5,783.99,1567.98]);
-  await page.waitForTimeout(24000);
+  assert.equal(await cue.isVisible(),true);
+  console.log('Robot ready after',Date.now()-t0,'ms');
+  await page.waitForTimeout(Math.max(0,39500-(Date.now()-t0)));
   assert.equal(await button.getAttribute('aria-pressed'),'true','silence must not time out');
   assert.equal(await page.evaluate(()=>testTracks[0].readyState),'live');
   console.log('Robot stayed active through silence');
-  await page.waitForTimeout(19500);
+  await page.waitForTimeout(25500);
   const said=await page.evaluate(()=>spoken);
+  const played=await page.evaluate(()=>audible);
+  console.log('Robot audible greetings',played.filter(x=>x===replies.start.hello).length);
   console.log('Robot answers',JSON.stringify(said));
   await button.click();
   assert.equal(await button.getAttribute('aria-pressed'),'false');
+  assert.equal(await cue.isVisible(),false);
   assert.deepEqual(await page.evaluate(()=>[testTracks[0].readyState,...chimes.slice(-4)]),['ended',659.25,1318.5,392,784]);
   await button.click();
   await listening();
@@ -89,7 +117,8 @@ async function run() {
   await page.waitForSelector('#contact:not([hidden])');
   assert.deepEqual(await page.evaluate(()=>testTracks.map(t=>t.readyState)),['ended','ended','ended']);
   console.log('Robot distinct start/stop chimes, click, Escape, navigation and track cleanup passed');
-  assert.deepEqual(said,[replies.profile.hobbies,replies.profile.projects,replies.profile.skills]);
+  assert.deepEqual(said,[replies.start.hello,replies.start.hello,replies.profile.hobbies,replies.profile.projects,replies.profile.skills,replies.start.hear]);
+  assert.deepEqual(played,said,'real output should contain speech for every matched question');
   assert.deepEqual(errors,[]);
   console.log('Robot real English recognition, unrelated speech and follow-up checks passed');
  }finally{await browser.close()}

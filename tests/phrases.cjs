@@ -4,31 +4,7 @@ const {chromium}=require('playwright-core');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs');
 const path=require('node:path');
-const fixtures=[
- ['Hello','start.hello'],
- ['Hi','start.hello'],
- ['Hello robot','start.hello'],
- ['Hey, can you hear me?','start.hello'],
- ['What is your name?','start.who'],
- ['Hey, who are you?','start.who'],
- ['Tell me about yourself','profile.bio'],
- ['Tell me about Karthik','profile.bio'],
- ['Who is Karthik Samak?','profile.bio'],
- ['What does Karthik do?','profile.bio'],
- ['What are your hobbies?','profile.hobbies'],
- ['What projects have you built?','profile.projects'],
- ['Tell me about your projects','profile.projects'],
- ['What are your skills?','profile.skills'],
- ['What are your certifications?','profile.certs'],
- ['Where are you from?','profile.city'],
- ['Tell me about your education','profile.study'],
- ['Do you have any work experience?','profile.experience'],
- ['Where can I contact you?','profile.contact'],
- ['What is the weather today?',''],
- ['Tell me a joke',''],
- ['How much does a car cost?',''],
- ['Who is the president?','']
-];
+const fixtures=require('./greetings.cjs');
 async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
@@ -47,7 +23,8 @@ async function run(){
    const wav=fs.readFileSync(output).toString('base64');
    const result=await page.evaluate(async data=>{
     const audio=await decoder.decodeAudioData(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer);
-    const rec=new model.KaldiRecognizer(16000);
+    const decode=grammar=>{
+     const rec=new model.KaldiRecognizer(16000,grammar);
     rec.setWords(true);
     return new Promise((resolve,reject)=>{
      rec.on('error',reject);
@@ -62,6 +39,11 @@ async function run(){
      for(let i=0;i<input.length;i+=1280)rec.acceptWaveformFloat(input.slice(i,i+1280),16000);
      rec.retrieveFinalResult();
     });
+    };
+    const primary=await decode();
+    if(primary.key) return primary;
+    const fallback=await decode(greetingGrammar);
+    return shortPhrases.has(fallback.heard) && fallback.confidence>=.55 ? fallback : primary;
    },wav);
    if(result.key===expected)correct++;
    if(!expected&&result.key)unrelated++;

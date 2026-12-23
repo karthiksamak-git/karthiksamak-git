@@ -97,7 +97,7 @@ async function checkRobot(page) {
  assert.equal(count,Object.values(lines).reduce((n,set)=>n+Object.keys(set).length,0));
  console.log('Robot decoded',count,'non-silent MP3 replies');
  const questions=[
-  ['What are his hobbies?','profile.hobbies'],['What certificates does he have?','profile.certs'],
+  ['hi','start.hello'],['high','start.hello'],['can you hear me','start.hear'],['What are his hobbies?','profile.hobbies'],['What certificates does he have?','profile.certs'],
   ['Where did he study?','profile.study'],['What programming languages does he know?','profile.skills'],
   ['What languages does he speak?','profile.languages'],['What internships has he done?','profile.intern'],
   ['His phone number?',''],['What is the weather?',''],

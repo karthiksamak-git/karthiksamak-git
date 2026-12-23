@@ -10,6 +10,7 @@
 <link rel="modulepreload" href="./gravity/three.module.min.js">
 <script defer src="./gravity/gsap.min.js"></script>
 <script defer src="./gravity/universe.js?v=orbit-dock-1"></script>
+<script defer src="./gravity/sound.js?v=chimes-1"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -25,7 +26,7 @@ h1:focus,h2:focus,#guestbook:focus{outline:none}
 p,h1,h2,h3{margin:0}
 .symbols{display:none}
 svg{width:20px;height:20px;vertical-align:middle;flex:none}
-#bar,.identity,.tools,.sound,.actions,.horizon,.orbit-links,.location,.pagehead,.filters,.row,.dialogtop,.guestTitle,.socials,footer,.job,.kicker{display:flex;align-items:center}
+#bar,.identity,.actions,.horizon,.orbit-links,.location,.pagehead,.filters,.row,.dialogtop,.guestTitle,.socials,footer,.job,.kicker{display:flex;align-items:center}
 #bar,.horizon,.row,.dialogtop,.pagehead,.guestTitle,footer,.job{justify-content:space-between}
 #bar{position:fixed;inset:0 0 auto;height:var(--bar);padding:0 var(--side);z-index:8;pointer-events:none}
 #bar>*{pointer-events:auto}
@@ -33,15 +34,17 @@ body:not([data-active=home]) #bar{background:linear-gradient(var(--bg) 3%,color-
 .identity{gap:9px;font-size:24px;line-height:1;font-weight:700;letter-spacing:-.07em}
 .identity svg{width:40px;height:40px;color:var(--acid);transition:transform .6s}
 .identity:hover svg{transform:rotate(165deg)}
-.tools{gap:22px}
-.sound{gap:11px;font-size:14px}
-.wave{display:flex;align-items:center;gap:3px;height:26px}
-.wave i{display:block;width:2px;background:var(--acid);height:6px;border-radius:10px}
-.wave i:nth-child(2),.wave i:nth-child(4){height:12px;animation-delay:-.45s}
-.wave i:nth-child(3){height:19px;animation-delay:-.22s}
-.wave i:nth-child(5){animation-delay:-.63s}
-.sound[aria-pressed=true] i{animation-name:wave;animation-duration:.72s;animation-direction:alternate;animation-iteration-count:infinite}
-@keyframes wave{from{transform:scaleY(.45)}to{transform:scaleY(1.65)}}
+.sound{width:46px;height:46px;display:inline-grid;place-items:center;border-radius:50%;color:var(--acid);-webkit-tap-highlight-color:transparent}
+.sound svg{width:26px;height:26px;overflow:visible;transition:transform .32s cubic-bezier(.25,.78,.32,1.4)}
+.sound:hover svg,.sound:focus-visible svg{transform:scale(1.13)}
+.sound:active svg{transform:scale(.91)}
+.sound .sound-ripple{opacity:0;transform:translateX(-2px);transition:opacity .14s,transform .24s}
+.sound .sound-cross{transition:opacity .14s}
+.sound[aria-pressed=true] .sound-cross{opacity:0}
+.sound[aria-pressed=true] .sound-ripple{opacity:1;transform:none}
+.sound[aria-pressed=true] .sound-ripple:last-child{animation:resonate 2.4s ease-in-out infinite}
+@keyframes resonate{0%,100%{opacity:.55;transform:translateX(-.4px)}50%{opacity:1;transform:translateX(.6px)}}
+@media(max-width:800px){.sound svg{width:23px;height:23px}}
 .round{display:inline-grid;place-items:center;border:1px solid var(--edge);width:40px;height:40px;border-radius:50%;font-size:23px}
 .round:hover,.outline:hover{background:var(--ink);color:var(--bg)}
 .pane{position:relative;width:100%;min-height:100svh;isolation:isolate}
@@ -73,7 +76,7 @@ h1 b,h2 b{font:inherit;color:var(--acid);letter-spacing:0}
 .quiet svg,.socials svg{width:15px;height:15px}
 .actions svg,.outline svg,.socials svg{transition:transform .32s}
 .cta:hover svg,.quiet:hover svg,.socials a:hover svg{transform:translateX(4px)}
-.quiet:hover,.orbit-links a:hover,.socials a:hover,.sound:hover,footer a:hover,.row button:hover{color:var(--acid)}
+.quiet:hover,.orbit-links a:hover,.socials a:hover,footer a:hover,.row button:hover{color:var(--acid)}
 .horizon{position:absolute;bottom:32px;left:var(--side);right:var(--side);color:var(--muted)}
 .location{gap:12px}.location i{width:6px;height:6px;background:var(--muted);box-shadow:none}
 .location time{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -135,11 +138,11 @@ dialog h3{margin:24px 0 20px}#stack{margin-top:16px;color:var(--acid);font-size:
 #notes p{margin:8px 0;white-space:pre-line}#guestbook .outline{margin-top:10px}
 footer{border-top:1px solid var(--edge);padding-top:25px}
 
-@media(min-width:801px) and (max-width:1030px){:root{--side:4vw}.tools{gap:12px}#soundlabel{display:none}.intro{width:51%}.intro p{max-width:89%}}
+@media(min-width:801px) and (max-width:1030px){:root{--side:4vw}.intro{width:51%}.intro p{max-width:89%}}
 @media(max-width:800px){
  :root{--bar:70px;--side:6vw}
  #bar{background:var(--bg)!important;backdrop-filter:none!important}
- .identity{font-size:21px}.identity svg{width:31px;height:31px}.tools{gap:15px}.round{width:37px;height:37px}
+ .identity{font-size:21px}.identity svg{width:31px;height:31px}.round{width:37px;height:37px}
  .home{height:auto;min-height:100svh;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 0 calc(106px + env(safe-area-inset-bottom))}
  .home{padding-top:max(314px,min(74vw,52svh))}
  #universe{height:min(100svh,144vw);min-height:490px;top:18px;mask-image:linear-gradient(black 62%,transparent 92%)}
@@ -513,9 +516,15 @@ const arrival=(()=>{
 <header id="bar">
 <a href="#home" class="identity magnet" aria-label="Karthik Samak home"><svg><use href="#orbit"/></svg></a>
 
-<div class="tools">
-<button class="sound" id="sound" aria-pressed="false" aria-label="Play ambient music"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundlabel">Sound off</span></button>
-<button class="round" id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<button type="button" class="sound" id="sound" aria-label="Music and sound effects" aria-pressed="false">
+ <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.3 9.1h3.1l5.2-4.25a.78.78 0 0 1 1.27.6v15.1a.78.78 0 0 1-1.27.6L6.4 16.9H3.3A1.3 1.3 0 0 1 2 15.6v-5.2a1.3 1.3 0 0 1 1.3-1.3Z" stroke="none" fill="currentColor"/>
+  <path class="sound-cross" d="m17.7 10.3 5.4 5.4m0-5.4-5.4 5.4"/>
+  <path class="sound-ripple" d="M16.8 8.7a6.2 6.2 0 0 1 0 8.6"/>
+  <path class="sound-ripple" d="M20.45 5.4a10.8 10.8 0 0 1 0 15.2"/>
+ </svg>
+</button>
+</header>
 <nav id="tabs" aria-label="Portfolio">
  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0">
   <defs>
@@ -583,12 +592,16 @@ const arrival=(()=>{
   const index=locked?links.indexOf(locked):boxes.findIndex(b=>x>=b.left&&x<b.right);
   if(index<0){clear();return}
   const b=boxes[index],position=index+(locked?0:Math.max(-.5,Math.min(.5,(x-b.left)/b.width-.5)));
+  const focused=links[index],changed=!focused.classList.contains('is-hot');
   for(const [i,a] of links.entries()){
    const d=Math.min(1,Math.abs(i-position)/2.8);
    const p=i===index?1:Math.pow(.5+.5*Math.cos(Math.PI*d),1.13);
    a.style.setProperty('--power',String(+p.toFixed(4)));
    a.classList.toggle('is-hot',i===index)
   }
+  // Chime when the magnified icon changes, never on every mousemove.
+  // A simple touch goes directly to the transition. Sliding previews icons.
+  if(changed&&(!touch||touch.moved))focused.dispatchEvent(new Event('dockhighlight',{bubbles:true}))
  }
  function track(x){
   lastX=x;
@@ -637,7 +650,7 @@ const arrival=(()=>{
  window.addEventListener('blur',()=>{touch=null;clear()});
  window.addEventListener('resize',clear);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){touch=null;clear()}});
- document.getElementById('motion').addEventListener('click',clear)
+ reduced.addEventListener('change',clear)
 })();
 </script>
 <main id="main">
@@ -1185,45 +1198,16 @@ all('.gravity').forEach(split);
 function motion(){
  document.body.classList.toggle('paused',paused);
  if(paused){all('[data-shatter]').forEach(el=>el.style.visibility='');$('cursor').style.opacity='0';if(gs)gs.set('.glyph',{clearProps:'transform,color'})}
- $('motion').setAttribute('aria-label',paused?'Play motion':'Pause motion');$('motion').title=$('motion').getAttribute('aria-label');
- $('motion').innerHTML=paused?'<svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2"/></svg>';
+
  if(changing&&paused)settleRole(false);scheduleRole();handleMotion();
  if(!paused)window.dispatchEvent(new Event('sceneResume'));
 }
 motion();
-$('motion').onclick=()=>{paused=!paused;motion();cosmos?.state();if(active==='meet')wakeEarth()};
-reduce.onchange=()=>{paused=reduce.matches;motion();cosmos?.state();if(active==='meet')wakeEarth()};
+reduce.onchange=()=>{paused=reduce.matches||!m.play;motion();cosmos?.state();if(active==='meet')wakeEarth()};
 
-// A tiny original score. Oscillators and delay are created only on a deliberate click.
-let audio,bus,echo,melody,beat=0,playing=false,closing;
-function tone(midi,length,volume,delay,shape='sine'){
- const o=audio.createOscillator(),env=audio.createGain(),at=audio.currentTime+delay;
- o.type=shape;o.frequency.value=440*2**((midi-69)/12);
- env.gain.setValueAtTime(0,at);env.gain.linearRampToValueAtTime(volume,at+Math.min(.9,length*.16));env.gain.exponentialRampToValueAtTime(.0001,at+length);
- o.connect(env);env.connect(bus);env.connect(echo);o.start(at);o.stop(at+length+.05)
-}
-function phrase(){
- const chord=[[45,52,59,60,64],[41,48,55,60,64],[48,55,59,62,67],[43,50,57,60,62]][Math.floor(beat/4)%4];
- if(beat%4===0)chord.forEach((m,i)=>tone(m,9,.059,i*.14));
- const k=[3,2,4,1,2,3,4,3,4,2,3,1,2,4,3,2][beat%16];
- tone(chord[k]+12,4,.047,0);if(beat%3===0)tone(chord[2]+12,3,.031,.84);
- beat++
-}
-$('sound').onclick=async()=>{
- try{
-  if(!audio){
-   audio=new (window.AudioContext||window.webkitAudioContext)();
-   bus=audio.createGain();bus.gain.value=0;bus.connect(audio.destination);
-   echo=audio.createDelay(2);echo.delayTime.value=.84;const decay=audio.createGain();decay.gain.value=.26;echo.connect(decay);decay.connect(echo);decay.connect(bus)
-  }
-  clearTimeout(closing);clearInterval(melody);
-  if(!playing){await audio.resume();beat=0;phrase();melody=setInterval(phrase,1680);bus.gain.setTargetAtTime(.48,audio.currentTime,.3)}
-  else{bus.gain.setTargetAtTime(0,audio.currentTime,.07);closing=setTimeout(()=>audio.suspend(),470)}
-  playing=!playing;$('sound').setAttribute('aria-pressed',playing);$('sound').setAttribute('aria-label',playing?'Mute ambient music':'Play ambient music');$('soundlabel').textContent=playing?'Sound on':'Sound off'
- }catch{notice('Audio unavailable on this device')}
-};
-window.addEventListener('pagehide',()=>{clearInterval(melody);audio?.suspend()});
-window.addEventListener('pageshow',e=>{if(e.persisted&&playing){playing=false;$('sound').setAttribute('aria-pressed','false');$('soundlabel').textContent='Sound off';$('sound').setAttribute('aria-label','Play ambient music')}});
+// Navigation also works if the browser cannot load the sound module.
+const playSound=typeof bindPortfolioSound==='function'?bindPortfolioSound($('sound'),notice):null;
+if(!playSound)$('sound').hidden=true;
 
 // The CPU still appears immediately and stays visible if WebGL is unavailable.
 function sketch(){
@@ -1887,6 +1871,7 @@ $('refresh').onclick=notes;
 
 // Hash routes are independent views. Browser history, reload and direct links land in the same place.
 const nav=all('#tabs a'),cursor=$('cursor');
+$('tabs').addEventListener('dockhighlight',e=>playSound?.('hover',nav.indexOf(e.target)));
 
 function mark(){
  const a=nav.find(x=>x.hash==='#'+active);if(!a)return;
@@ -2012,6 +1997,7 @@ function restorePane(pane){
 function endTrip(){
  if(!trip)return;
  cancelAnimationFrame(flightFrame);flightFrame=0;
+ playSound?.('cancelFlight');
  for(const animation of trip.layers)animation?.cancel?.();
  restorePane(trip.old);restorePane(trip.fresh);
  pen.clearRect(0,0,innerWidth,innerHeight);
@@ -2083,6 +2069,7 @@ function navigate(){
  const dockTile=nav[indexOfPane(next)].querySelector('.dock-app').getBoundingClientRect();
  const origin=[dockTile.left+dockTile.width*.5,dockTile.top+dockTile.height*.3];
  trip={old,fresh,to:next,dir,origin,start:performance.now(),duration:interrupted?610:mobile.matches?740:870,swapped:false,layers:[]};
+ playSound?.('travel',indexOfPane(next),dir,trip.duration/1000);
  flightFrame=requestAnimationFrame(fly)
 }
 window.addEventListener('hashchange',navigate);

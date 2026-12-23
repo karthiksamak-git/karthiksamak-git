@@ -1,0 +1,23 @@
+name: Live portfolio speech check
+on:
+  push:
+    branches: [portfolio-lorenz]
+    paths:
+      - '.github/workflows/portfolio-live.yml'
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the deployed model and replies with synthesized speech only
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends flite
+          npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          python3 tests/voice_input.py "$RUNNER_TEMP/questions.wav"
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/voice.cjs "$RUNNER_TEMP/questions.wav" --live

@@ -3,7 +3,8 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright-core');
 const replies = require('../gravity/robot-replies.json');
-const base = 'http://127.0.0.1:8000/index.html#about';
+const live = process.argv[3] === '--live';
+const base = live ? 'https://karthiksamak-git.github.io/karthiksamak-git/index.html?v='+Date.now()+'#about' : 'http://127.0.0.1:8000/index.html#about';
 
 async function run() {
  const browser = await chromium.launch({channel:'chrome',headless:true,args:[
@@ -16,9 +17,13 @@ async function run() {
   page.on('pageerror',e=>{console.log('Robot error',e.message);errors.push(e.message)});
   page.on('console',m=>{ if (/^(Robot|ASR) /.test(m.text())||m.type()==='error'&&!m.text().includes('ERR_FAILED')) console.log(m.text().slice(0,240)) });
   page.on('requestfailed',r=>{if(r.url().includes('gravity/'))console.log('ASR failed request',r.url())});
+  page.on('response',response=>{
+   const url=new URL(response.url());
+   if (/\/gravity\/(robot|mic\.|listen\/|voice\/)/.test(url.pathname)) console.log('Live asset',response.status(),url.pathname,response.headers()['content-type']||'',response.headers()['content-encoding']||'');
+  });
   await page.route('**/*',r=>{
    const url=new URL(r.request().url());
-   if(url.hostname==='127.0.0.1' || url.protocol==='data:' || url.protocol==='blob:')return r.continue();
+   if(url.origin===new URL(base).origin || url.protocol==='data:' || url.protocol==='blob:')return r.continue();
    if(url.hostname==='api.github.com')return r.fulfill({json:[]});
    return r.abort();
   });
@@ -39,7 +44,9 @@ async function run() {
     return o;
    };
   });
+  console.log('Live target',new URL(base).origin);
   await page.goto(base);
+  if(live)console.log('Live version',await page.locator('script[src*="robot.js"]').getAttribute('src'));
   await page.waitForSelector('#arrival',{state:'hidden'});
   const button = page.locator('#bot');
   await button.waitFor();

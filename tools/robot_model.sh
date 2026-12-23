@@ -18,8 +18,7 @@ mv "$file" model
 test -s model/am/final.mdl && test -s model/graph/HCLr.fst
 tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='2020-01-01 00:00:00Z' --format=ustar -cf - model | gzip -n -6 > "$out/en-us-0.15.tar.gz"
 npm pack vosk-browser@0.0.8 --ignore-scripts --silent
-sha256sum vosk-browser-0.0.8.tgz
-tar -tzf vosk-browser-0.0.8.tgz | head -30
+echo 'fd16fc7e64c935d7a79cf07c8f67d84232b6485376a59144af8a234979a9a4b4  vosk-browser-0.0.8.tgz' | sha256sum -c -
 tar -xOf vosk-browser-0.0.8.tgz package/dist/vosk.js > "$out/vosk-0.0.8.js"
 sha256sum "$out/en-us-0.15.tar.gz" "$out/vosk-0.0.8.js"
 wc -c "$out/en-us-0.15.tar.gz" "$out/vosk-0.0.8.js"

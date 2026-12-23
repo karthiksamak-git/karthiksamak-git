@@ -10,8 +10,10 @@
 <link rel="modulepreload" href="./gravity/three.module.min.js">
 <script defer src="./gravity/gsap.min.js"></script>
 <script defer src="./gravity/universe.js?v=robo-1"></script>
-<script defer src="./gravity/sound.js?v=lines-1"></script>
-<script defer src="./gravity/robot.js?v=hear-3"></script>
+<script defer src="./gravity/sound.js?v=flight-1"></script>
+<script defer src="./gravity/vessel.js?v=1"></script>
+<script defer src="./gravity/passage.js?v=3"></script>
+<script defer src="./gravity/robot.js?v=hear-4"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -276,7 +278,7 @@ footer{gap:16px;flex-wrap:wrap}
 .cover .round{background:#08090acc;backdrop-filter:blur(10px)}
 html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 /* Earth and the street map share the same screen origin. */
-#meet{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,59fr);gap:2%;align-items:center;padding:calc(var(--bar) + 14px) var(--side) 62px;max-width:1920px;margin:auto}
+#constellation{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,59fr);gap:2%;align-items:center;padding:calc(var(--bar) + 14px) var(--side) 62px;max-width:1920px;margin:auto}
 .meetCopy{z-index:1}
 #cityTime{font-variant-numeric:tabular-nums}
 #meetTitle{font-size:clamp(62px,7.45vw,144px);line-height:.99;max-width:4.7em;margin:clamp(24px,4vh,52px) 0}
@@ -307,7 +309,7 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 #beacon:focus-visible{outline:none}
 @keyframes beacon{from{transform:scale(1);opacity:1}to{transform:scale(3.6);opacity:0}}
 @media(max-width:800px){
- #meet{grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(22px,4svh,44px);padding:calc(var(--bar) + 12px) var(--side) calc(132px + env(safe-area-inset-bottom));text-align:center}
+ #constellation{grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(22px,4svh,44px);padding:calc(var(--bar) + 12px) var(--side) calc(132px + env(safe-area-inset-bottom));text-align:center}
  #meet .kicker{justify-content:center}
  #meetTitle{max-width:none;font-size:clamp(40px,10.95vw,78px);margin:15px auto 14px}
  #mapLink{font-size:20px}#coords{font-size:10px}
@@ -339,7 +341,7 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 #meet:not(.atlasMode) #beacon span{display:none}
 #skillsScene{position:absolute;inset:0;isolation:isolate;touch-action:pan-y;border-radius:50%;background:radial-gradient(circle,#c7c4b71c 0%,#7982740a 24%,transparent 65%)}
 .atlasMode #skillsScene{opacity:0;transform:scale(1.7);pointer-events:none;visibility:hidden}
-#meet{overflow:clip}
+#constellation{overflow:clip}
 #tracks,#planets{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .skill{display:grid;place-items:center;position:absolute;left:0;top:0;width:var(--disk);height:var(--disk);grid-template:100%/100%;aspect-ratio:1;border-radius:50%;pointer-events:auto;color:var(--tint);transition:opacity .25s}
 .skill:before{position:absolute;content:'';inset:0;border-radius:50%;background:radial-gradient(circle at 32% 15%,#fff2,transparent 38%),linear-gradient(150deg,color-mix(in srgb,var(--tint) 20%,#101112),#0b0c0d 85%);border:1px solid color-mix(in srgb,var(--tint) 50%,#171919);box-shadow:inset 0 -2px 5px #0006,0 2px 6px #0006}
@@ -356,7 +358,7 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 .paused #meet *{transition:none!important}
 @media(min-width:801px) and (max-width:1140px){#groups{gap:6px}#groups button{padding:7px 10px;font-size:13px}#globeBox{max-width:81svh}}
 @media(max-width:800px){
- #meet{gap:20px;padding-top:calc(var(--bar) + 12px)}
+ #constellation{gap:20px;padding-top:calc(var(--bar) + 12px)}
  #meet:not(.atlasMode) .meetCopy{display:contents}
  #meet:not(.atlasMode) #meetTitle{font-size:clamp(38px,10.4vw,72px);max-width:none;margin:12px 0 0}
  #meet:not(.atlasMode) #globeBox{width:min(95vw,560px);max-width:none}
@@ -421,7 +423,7 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 @keyframes dockLaunch{0%,100%{transform:none}16%{transform:scale(1.065,.91)}47%{transform:translateY(-16px) scale(.99,1.04)}80%{transform:translateY(1px) scale(1.02,.98)}}
 #toast{bottom:calc(109px + env(safe-area-inset-bottom))}
 .page{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
-#meet{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+#constellation{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 #globeBox{max-width:min(74svh,960px)}
 @media(min-width:801px) and (max-width:1200px){
  .horizon{bottom:110px}.home{padding-bottom:80px;min-height:730px}
@@ -430,7 +432,7 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 @media(max-width:800px){
  #tabs{bottom:calc(12px + env(safe-area-inset-bottom));--tile:40px;--gap:12px;--pad:6px;--floor:13px}
  .home{padding-bottom:calc(119px + env(safe-area-inset-bottom))}
- #meet{padding-bottom:calc(139px + env(safe-area-inset-bottom))}
+ #constellation{padding-bottom:calc(139px + env(safe-area-inset-bottom))}
  #globeBox{max-width:none}
 }
 @media(max-width:380px){#tabs{--tile:36px;--gap:10px}}
@@ -452,6 +454,7 @@ body.paused #tabs{--peak:12px}
 .roleLine i{width:.5em;height:.5em;flex:none;box-shadow:0 0 15px #d9ff7352}
 
 </style>
+<link rel="stylesheet" href="./gravity/passage.css?v=4">
 </head>
 <body data-active="home">
 <div id="arrival" hidden>
@@ -689,7 +692,39 @@ const arrival=(()=>{
 <div id="filters" class="filters" aria-label="Project categories"></div></div>
 <div id="cards"></div><button class="outline" id="expand" hidden>View all</button>
 </section>
-<section id="meet" class="pane" aria-labelledby="meetTitle" hidden>
+<section id="meet" class="pane" aria-label="Meet me here" hidden>
+ <div id="passage">
+  <div class="vista" aria-hidden="true">
+   <img id="nearEarth" data-file="horizon.webp" alt="" decoding="async">
+   <img id="farEarth" data-file="studio.webp" alt="" decoding="async">
+  </div>
+  <canvas id="starLane" aria-hidden="true"></canvas>
+  <div id="orbiter" aria-hidden="true">
+   <canvas id="ship3d"></canvas>
+   <canvas id="shipFrames"></canvas>
+  </div>
+  <button type="button" id="shipHit" tabindex="-1" aria-label="Launch the spacecraft"></button>
+  <div id="launchCopy" class="passageCopy">
+   <div class="label kicker"><i></i>Parallel universe</div>
+   <h2 id="launchTitle" tabindex="-1">Find me on<br><em>another Earth</em><b>.</b></h2>
+   <div class="passageActions">
+    <button type="button" class="cta ignite" id="ignite"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M15.5 12C17 7 13.4 3.6 10 2c.8 6.6-5.7 7.5-5.7 13A7.7 7.7 0 0 0 20 15c0-2.8-1.4-5.2-2.3-6.2L15.5 12Z"/><path d="M9 20c-1.8-3.2 1.8-5 2.9-7.1 1.6 2.6 4.4 4.2 2.8 7.1"/></svg>Ignite rocket</button>
+    <button type="button" class="skillsJump quiet">My skills <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+  </div>
+  <div id="arrivalCopy" class="passageCopy" hidden>
+   <div class="label kicker"><i></i>Parallel Earth</div>
+   <h2 tabindex="-1" id="destinationTitle">Hey, I’m<br><em>Karthik</em><b>.</b></h2>
+   <div class="earthTime"><span>Bengaluru</span><time id="parallelTime"></time></div>
+   <div class="passageActions">
+    <button type="button" class="skillsJump cta">My skills <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button type="button" class="returnTrip quiet"><svg aria-hidden="true"><use href="#arrow"/></svg>Fly back</button>
+   </div>
+  </div>
+  <button type="button" id="skipTrip" hidden>Skip flight <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5 9 7-9 7V5Zm13 0v14"/></svg></button>
+  <div id="journeyNote" class="srOnly" role="status"></div>
+ </div>
+ <div id="constellation" aria-labelledby="meetTitle">
  <div class="meetCopy">
   <div class="meetHeading">
    <div class="label kicker"><i></i><span id="skillCount" class="inOrbit"></span><time id="cityTime" class="inAtlas"></time></div>
@@ -698,6 +733,7 @@ const arrival=(()=>{
   <div class="meetActions">
    <div id="groups" class="inOrbit" role="group" aria-label="Focus an orbit"></div>
    <button id="openEarth" type="button" class="inOrbit" aria-label="Explore Earth at Bengaluru, India"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Bengaluru, India <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <button type="button" id="returnFromSkills" class="returnTrip quiet"><svg aria-hidden="true"><use href="#arrow"/></svg>Fly back</button>
    <div class="inAtlas">
     <a id="mapLink" target="_blank" rel="noopener noreferrer">Bengaluru, India <svg aria-hidden="true"><use href="#out"/></svg></a>
     <p class="label" id="coords"></p>
@@ -719,6 +755,7 @@ const arrival=(()=>{
   <output id="skillName" hidden></output>
   <span id="mapStatus" role="status"></span>
   <a id="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap contributors</a>
+ </div>
  </div>
 </section>
 <section id="about" class="pane page" aria-label="About" hidden>
@@ -1123,7 +1160,7 @@ $('role').textContent=hero.role;
 $('summary').textContent=hero.summary;$('location').textContent=hero.city;
 $('time').hidden=!hero.showClock;
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:hero.timeZone,hour:'2-digit',minute:'2-digit',second:'2-digit'});
-function updateTime(){$('cityTime').textContent=$('time').textContent=fmt.format(new Date())+' '+hero.timeLabel}
+function updateTime(){$('parallelTime').textContent=$('cityTime').textContent=$('time').textContent=fmt.format(new Date())+' '+hero.timeLabel}
 updateTime();setInterval(updateTime,1000);
 $('discover').firstElementChild.textContent=hero.primary;
 link($('profile'),hero.profileUrl,hero.secondary);
@@ -1261,7 +1298,7 @@ function sketch(){
  for(let i=0;i<22000;i++){let x=rand()*2-1,y=rand()*2-1;if(x*x+y*y<1){ctx.fillStyle=rand()>.52?d.text:d.background;ctx.globalAlpha=rand()*.25;ctx.fillRect(x*r,y*r,1,1)}}
  ctx.fillStyle=d.text;rings(true);ctx.globalAlpha=1
 }
-let three,cosmos,firstPlanet;
+let three,cosmos,firstPlanet,passage,orbitVisible=false;
 function homePlanet(){
  sketch();
  if(!firstPlanet){
@@ -1453,7 +1490,7 @@ function projectGalaxy(){
  if(!focused)tip.hidden=true
 }
 function galaxyTick(now){
- galaxyFrame=0;if(paused||insideEarth||document.hidden||active!=='meet')return;
+ galaxyFrame=0;if(!orbitVisible||paused||insideEarth||document.hidden||active!=='meet')return;
  if(now-galaxyPrev>=30){
   const dt=Math.min(.06,(now-galaxyPrev)/1000);galaxyPrev=now;
   if(!live()&&!dragStart){
@@ -1513,7 +1550,8 @@ function exploreEarth(show){
   if(leavingCity&&!paused)frame.animate([{filter:'brightness(.66)',opacity:.62},{filter:'none',opacity:1}],{duration:330,easing:'ease-out'});
   if(document.activeElement===beacon||document.activeElement===$('backGalaxy'))globe.focus({preventScroll:true})
  }
- cosmos?.resize?.();wakeEarth()
+ cosmos?.resize?.();wakeEarth();
+ if(show)$('constellation').scrollIntoView({behavior:'instant',block:'start'})
 }
 $('openEarth').onclick=()=>{exploreEarth(true);globe.focus({preventScroll:true})};
 $('backGalaxy').onclick=()=>{exploreEarth(false);$('openEarth').focus({preventScroll:true})};
@@ -1599,7 +1637,7 @@ function updateZoom(){
  if(level>=2.35){spin=longitude;tilt=latitude}
 }
 function tickEarth(now){
- earthFrame=0;if(active!=='meet'||document.hidden||paused)return;
+ earthFrame=0;if(!orbitVisible||active!=='meet'||document.hidden||paused)return;
  if(!insideEarth&&now-earthLast<31){earthFrame=requestAnimationFrame(tickEarth);return}
  const dt=clamp((now-earthLast)/1000,.001,.05);earthLast=now;earthTime+=dt;
  const approach=1-Math.exp(-dt*8.7);
@@ -1621,7 +1659,7 @@ function resumeGlobe(){
  }
 }
 function wakeEarth(){
- if(active!=='meet')return;
+ if(active!=='meet'||!orbitVisible)return;
  fitWorld();wakeGalaxy();
  if(paused&&level!==target){level=target;spin=longitude;tilt=latitude;updateZoom()}
  drawWorld(true);resumeGlobe()
@@ -1649,7 +1687,7 @@ frame.addEventListener('click',e=>{
 });
 // Zooming back out over the margin of a full-size Earth should return to
 // the orbits too. Leave ordinary page scrolling and browser zoom untouched elsewhere.
-$('meet').addEventListener('wheel',e=>{
+$('constellation').addEventListener('wheel',e=>{
  const onGlobe=frame.contains(e.target);
  if(!onGlobe&&(!insideEarth||e.deltaY<=0||e.ctrlKey||mobile.matches))return;
  if(!e.deltaY||e.ctrlKey&&e.deltaMode!==0)return;
@@ -1894,7 +1932,7 @@ function mark(){
 
 function route(){
  const raw=location.hash.slice(1).toLowerCase();
- const dest=raw==='lab'?'meet':raw==='guestbook'?'contact':raw==='experience'?'about':raw;
+ const dest=raw==='lab'||raw==='parallel'?'meet':raw==='guestbook'?'contact':raw==='experience'?'about':raw;
  return nav.some(a=>a.hash==='#'+dest&&!a.hidden)?dest:'home'
 }
 function scrollTarget(){
@@ -1905,15 +1943,16 @@ function scrollTarget(){
 function activate(next){
  if(active==='home'&&changing)settleRole(false);
  if(active==='meet'&&insideEarth)exploreEarth(false);
- if(active)$(active).hidden=true;
+ // A direct URL can start on any tab, even before active has a value.
+ for(const pane of all('.pane'))pane.hidden=pane.id!==next;
  if($('project').open)$('project').close();
- active=next;document.body.dataset.active=next;$(next).hidden=false;mark();scheduleRole();
+ active=next;document.body.dataset.active=next;passage?.sync(next);mark();scheduleRole();
  if(next==='home')homePlanet();
  if(next==='work'&&!$('cards').children.length)cards();
  cosmos?.change(next);
  if(next==='meet')wakeEarth();
  if(next==='contact'){crowd();if(Date.now()-loaded>60000&&!$('refresh').disabled)notes()}
- const headline=$(next).querySelector('h1,h2');
+ const headline=next==='meet'?$(passage?$('meet').classList.contains('parallel')?'destinationTitle':'launchTitle':'meetTitle'):$(next).querySelector('h1,h2');
  if(headline&&location.hash)headline.focus({preventScroll:true});
  scrollTarget();
 }
@@ -2019,7 +2058,7 @@ function endTrip(){
 }
 function launchForeground(f){
  const el=f.fresh;
- const visual={home:'universe',work:'crystal',meet:'globeBox',about:'botCard',contact:'crowd'}[f.to];
+ const visual={home:'universe',work:'crystal',meet:'passage',about:'botCard',contact:'crowd'}[f.to];
  const image=$(visual);
  const duration=f.duration*.59;
  if(image)f.layers.push(image.animate([
@@ -2061,7 +2100,7 @@ function finishTrip(){
  const wanted=route();endTrip();
  if(active!==wanted)activate(wanted)
 }
-handleMotion=()=>{if(paused)finishTrip()};
+handleMotion=()=>{if(paused)finishTrip();passage?.refresh()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)finishTrip()});
 window.addEventListener('resize',finishTrip);
 function navigate(){
@@ -2069,7 +2108,7 @@ function navigate(){
  if(next!=='about')robot?.stop();
  if(trip&&next===trip.to)return;
  const interrupted=!!trip;if(trip)endTrip();
- if(active===next){if(active==='meet'&&insideEarth)exploreEarth(false);scrollTarget();return}
+ if(active===next){if(active==='meet'){if(insideEarth)exploreEarth(false);passage?.sync(next)}scrollTarget();return}
  if(!active||paused||reduce.matches||document.hidden||typeof warp.animate!=='function'){
   activate(next);
   if(!paused&&gs&&next==='home'&&!document.hidden){
@@ -2138,6 +2177,16 @@ three=import('./gravity/three.module.min.js');
 try{
  cosmos=createUniverse({land,three,read:()=>({paused,angle:spin,tilt,elapsed:earthTime,zoom,expanded:insideEarth,mapped:!city.hidden&&city.classList.contains('loaded')})});
 }catch{three.catch(()=>{})}
+try{
+ passage=mountPassage({
+  three, paused:()=>paused||reduce.matches, play:(...args)=>playSound?.(...args),
+  skillsView:visible=>{orbitVisible=visible;if(visible)wakeEarth()},
+  closeAtlas:()=>{if(insideEarth)exploreEarth(false)}
+ })
+}catch(err){
+ // The skills and globe must still be usable if a flight resource is unavailable.
+ $('passage').hidden=true;orbitVisible=true;console.warn('Flight unavailable',err)
+}
 navigate();
 arrival.stage(64,'Preparing the universe…');
 three.then(()=>arrival.stage(86,'Precompiling scenes…')).catch(()=>arrival.stage(86,'Preparing the fallback…'));

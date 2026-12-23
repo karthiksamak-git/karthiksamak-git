@@ -106,6 +106,7 @@ function portfolioInstruments(ctx) {
   }
 
   return { phrase, hover, travel, cancelFlight,
+    duck(on) { output.gain.setTargetAtTime(on ? .072 : .54, ctx.currentTime, .07) },
     fade() { output.gain.setTargetAtTime(0, ctx.currentTime, .009) }
   };
 }
@@ -113,7 +114,7 @@ function portfolioInstruments(ctx) {
 // A deliberate click is the only path that creates an AudioContext.
 // A fresh session after mute prevents old notes and delays from replaying.
 function bindPortfolioSound(button, notify) {
-  let session = null;
+  let session = null, ducked = false;
   function stop(immediate = false) {
     const old = session;
     if (!old) return;
@@ -131,6 +132,11 @@ function bindPortfolioSound(button, notify) {
   }
   function play(part, ...args) {
     const s = session;
+    if (part === 'duck') {
+      ducked = args[0];
+      s?.voices?.duck(ducked);
+      return;
+    }
     if (!s?.voices || document.hidden || s.ctx.state !== 'running') return;
     try { s.voices[part](...args) } catch { failed(s) }
   }
@@ -144,6 +150,7 @@ function bindPortfolioSound(button, notify) {
       await ctx.resume();
       if (s !== session) return;
       s.voices = portfolioInstruments(ctx);
+      if (ducked) s.voices.duck(true);
       s.voices.phrase();
       s.timer = setInterval(() => play('phrase'), 1680);
     } catch { failed(s) }

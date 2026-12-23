@@ -8,7 +8,7 @@ const box=async page=>page.locator('#tabs .dock-app').evaluateAll(items=>items.m
  return {w:Math.round(b.width),x:Math.round(b.x+b.width/2),y:Math.round(b.top),bottom:Math.round(b.bottom)}
 }));
 // Keep all sound tests in the isolated test page. Only the real browser
-// audio graph is measured. No microphone, media files or device settings.
+// audio graph and generated response files are measured. Never use a real mic.
 function observeAudio(){
  const Real=window.AudioContext;
  window.mix={contexts:[],pans:0,flights:0};
@@ -50,6 +50,121 @@ async function checkInstruments(page){
  assert.ok(notes[0][0].rms>notes[0][1].rms && notes[4][0].rms<notes[4][1].rms,'dock pan follows the icons');
  console.log('Audio peaks',notes.map(n=>Math.max(...n.map(x=>x.peak)).toFixed(3)).join(', '),'sweep',sweep.map(x=>x.peak.toFixed(3)).join(', '))
 }
+async function checkBars(page, sound, touch) {
+ const paths=sound.locator('path');
+ assert.deepEqual(await paths.evaluateAll(ps=>ps.map(p=>p.getAttribute('d'))),["M2 10v3","M6 6v11","M10 3v18","M14 8v7","M18 5v13","M22 10v3"]);
+ if (touch) return;
+ await sound.hover();
+ const timing=await paths.evaluateAll(ps=>ps.map(p=>{
+  const css=getComputedStyle(p);
+  return [css.animationName,css.animationDuration,parseFloat(css.animationDelay),css.transformBox];
+ }));
+ for(const [i, [name,duration,delay,box]] of timing.entries()){
+  assert.equal(name,'audio-height, audio-light');
+  assert.ok(duration.startsWith('0.9s'));
+  assert.ok(Math.abs(delay-i*.2)<.001);
+  assert.equal(box,'fill-box');
+ }
+ await page.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await paths.first().evaluate(el=>getComputedStyle(el).animationName),'none');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.mouse.move(15,170);
+ assert.equal(await paths.first().evaluate(el=>getComputedStyle(el).animationName),'none');
+ console.log('Sound six-bar hover timing, reset and reduced motion passed');
+}
+async function checkRobot(page) {
+ const bot=page.locator('#bot');
+ assert.equal(await page.locator('#voice, a[href*="karthik-voice-bot.vercel.app"]').count(),0);
+ assert.ok(!(await page.content()).includes('Ask my voice bot'));
+ assert.equal(await bot.getAttribute('aria-pressed'),'false');
+ assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/gravity/voice/')).length),0);
+ const lines=JSON.parse(fs.readFileSync('gravity/robot-replies.json','utf8'));
+ const count=await page.evaluate(async texts=>{
+  const decoder=new OfflineAudioContext(1,1,24000);
+  let n=0;
+  for(const [group,entries] of Object.entries(texts)){
+   const pack=await (await fetch('./gravity/voice/'+group+'.json')).json();
+   for(const id of Object.keys(entries)){
+    const bytes=Uint8Array.from(atob(pack[id]),c=>c.charCodeAt(0));
+    const buffer=await decoder.decodeAudioData(bytes.buffer);
+    const wave=buffer.getChannelData(0);
+    if(buffer.duration<.35||buffer.duration>10||!wave.some(x=>x>.12)) throw Error('Bad reply '+group+'.'+id);
+    n++;
+   }
+  }
+  return n;
+ },lines);
+ assert.equal(count,Object.values(lines).reduce((n,set)=>n+Object.keys(set).length,0));
+ console.log('Robot decoded',count,'non-silent MP3 replies');
+ const questions=[
+  ['What are his hobbies?','profile.hobbies'],['What certificates does he have?','profile.certs'],
+  ['Where did he study?','profile.study'],['What programming languages does he know?','profile.skills'],
+  ['What languages does he speak?','profile.languages'],['What internships has he done?','profile.intern'],
+  ['His phone number?','start.private'],['What is the weather?','start.unknown'],
+  ['Who is Karthik Samak?','profile.bio'],['Goodbye','start.bye']
+ ];
+ const projects=await page.evaluate(()=>JSON.parse(document.getElementById('portfolio-content').textContent).content.projects);
+ Object.keys(lines.builds).forEach((id,n)=>{
+  questions.push(['Tell me about '+projects[n].title,'builds.'+id],['What did he build it with?','tools.'+id]);
+ });
+ assert.deepEqual(await page.evaluate(qs=>{
+  const m={};
+  return qs.map(([q])=>robotAnswer(q,m));
+ },questions),questions.map(([,key])=>key));
+ console.log('Robot answers for all projects, follow-ups and profile passed');
+ await page.evaluate(()=>{
+  window.probe={starts:0,aborts:0};
+  window.SpeechRecognition=class {
+   start(){probe.starts++;probe.current=this}
+   abort(){probe.aborts++;probe.current=null}
+  };
+ });
+ const state=s=>page.waitForFunction(expected=>document.getElementById('bot').dataset.voice===expected,s);
+ const phrase=async expected=>{
+  await state('speaking');
+  assert.equal(await page.locator('#botStatus').textContent(),expected);
+ };
+ const ask=async word=>page.evaluate(transcript=>{
+  const mic=probe.current;
+  const end=mic.onend;
+  mic.onresult({resultIndex:0,results:[[{transcript}]]});
+  end();
+ },word);
+ const idle=async()=>{await page.waitForFunction(()=>!document.getElementById('bot').dataset.voice);assert.equal(await bot.getAttribute('aria-pressed'),'false')};
+ const before=await page.evaluate(()=>mix.flights);
+ await bot.click();
+ await phrase(lines.start.hi);
+ assert.equal(await page.evaluate(()=>probe.starts),0);
+ await state('listening');
+ await ask('Tell me about Event Hub');
+ await phrase(lines.builds.event);
+ await state('listening');
+ await ask('What was it built with?');
+ await phrase(lines.tools.event);
+ await state('listening');
+ await ask('Bye');
+ await phrase(lines.start.bye);
+ await idle();
+ assert.deepEqual(await page.evaluate(()=>[probe.starts,probe.aborts,mix.flights]),[3,3,before+4]);
+ await bot.focus();await page.keyboard.press('Enter');
+ await state('listening');
+ await page.evaluate(()=>probe.current.onerror({error:'not-allowed'}));
+ await phrase(lines.start.denied);
+ await idle();
+ assert.equal(await page.evaluate(()=>probe.starts),4);
+ await bot.click();await state('speaking');await bot.click();await idle();
+ await bot.click();await state('listening');
+ await page.keyboard.press('Escape');await idle();
+ assert.ok(await page.evaluate(()=>!probe.current));
+ await page.evaluate(()=>{window.SpeechRecognition=window.webkitSpeechRecognition=undefined});
+ await bot.click();await phrase(lines.start.unavailable);
+ await idle();
+ await page.evaluate(()=>{
+  window.webkitSpeechRecognition=class {start(){probe.starts++;probe.current=this}abort(){probe.aborts++;probe.current=null}};
+ });
+ await bot.click();await state('listening');
+ console.log('Robot greeting, simulated speech, turn-taking, denial, keyboard, repeat click, unsupported and prefixed API passed');
+}
 async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true});
  const errors=[];
@@ -79,6 +194,7 @@ async function run(){
    assert.equal((await sound.textContent()).trim(),'');
    assert.equal(await sound.getAttribute('aria-pressed'),'false');
    assert.equal(await page.evaluate(()=>mix.contexts.length),0);
+   await checkBars(page,sound,touch);
    if(!touch)await checkInstruments(page);
    const buttons=page.locator('#tabs a');
    assert.equal(await buttons.count(),5);
@@ -207,6 +323,11 @@ async function run(){
      await buttons.nth(i).click();
      await page.waitForSelector(['#home','#work','#meet','#about','#contact'][i]+':not([hidden])',{timeout:5000});
      await page.waitForTimeout(820);
+     if(i===3)await checkRobot(page);
+     if(i===4){
+      assert.ok(await page.evaluate(()=>!probe.current&&!document.getElementById('bot').dataset.voice));
+      console.log('Robot navigation shutdown passed');
+     }
     }
     console.log('All five sections opened');
    }

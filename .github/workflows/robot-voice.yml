@@ -5,7 +5,6 @@ on:
     paths:
       - 'tools/robot_voice.py'
       - 'gravity/robot-replies.json'
-      - '.github/workflows/robot-voice.yml'
 permissions:
   contents: read
 jobs:
@@ -30,8 +29,3 @@ jobs:
           name: robot-${{ matrix.pack }}
           path: gravity/voice/${{ matrix.pack }}.json
           retention-days: 1
-      - name: Export public audio for the read-only build
-        run: |
-          echo "::group::Public audio data"
-          fold -b -w 4800 gravity/voice/${{ matrix.pack }}.json | sed 's/^/VoiceData /'
-          echo "::endgroup::"

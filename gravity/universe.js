@@ -207,7 +207,7 @@ function makeCompanion(T,scene){
  const smile=new T.Mesh(new T.TorusGeometry(.116,.014,8,32,1.81),glow);
  smile.position.set(0,-.05,.586);smile.rotation.z=-Math.PI*.5-.905;face.add(smile);
  ball(head,graphite,.11,.744,-.08,.025,.23,.025).rotation.z=-.39;
- ball(head,glow,.193,.94,-.08,.075,.075,.075);
+ const beacon=ball(head,glow,.193,.94,-.08,.075,.075,.075);
  ball(root,graphite,0,-.284,0,.312,.199,.296);
  ball(root,coat,0,-.63,0,.535,.496,.47);
  ball(root,graphite,0,-.623,.445,.137,.137,.034);
@@ -217,7 +217,10 @@ function makeCompanion(T,scene){
  scene.add(new T.HemisphereLight(0xfffdf3,0x737779,1.5));
  const key=new T.DirectionalLight(0xfffef2,2.4),rim=new T.DirectionalLight(0xf2f4ee,3.2);
  key.position.set(-3,4,3);rim.position.set(2,1,-2);scene.add(key,rim);
- return (t,w,h,mouse,wave)=>{
+ return (t,w,h,mouse,wave,voice)=>{
+  beacon.scale.setScalar(voice==='listening' ? .096+.014*Math.sin(t*5):.075);
+  const talking=voice==='speaking';
+  smile.scale.setScalar(talking?1+.16*Math.sin(t*25)+.08*Math.cos(t*37):1);
   root.scale.setScalar(Math.min(w*.305,h*.332));
   root.position.y=h*(.019*Math.sin(t*2)-.025);
   root.rotation.set(.04,-.06+.13*mouse.x,-.05+.04*Math.sin(t)-wave*.075);
@@ -289,7 +292,7 @@ function createUniverse({land,read,three}){
    try{
     if(page==='meet'){if(p.mapped)return;atlas.place(w,h,p)}
     else if(page==='work')bloom.step(t,w,h,mouse);
-    else companion(t,w,h,mouse,p.paused?Number(bot.classList.contains('hello')):Math.min(1,Math.max(0,Math.min(waveUntil-t,t-waveUntil+1.8)*4)));
+    else companion(t,w,h,mouse,p.paused?Number(bot.classList.contains('hello')):Math.min(1,Math.max(0,Math.min(waveUntil-t,t-waveUntil+1.8)*4)),p.paused?null:bot.dataset.voice);
     renderer.render(scenes[page],camera);
     if(page==='meet')world.style.opacity='0';
     if(page==='about')bot.classList.add('ready')

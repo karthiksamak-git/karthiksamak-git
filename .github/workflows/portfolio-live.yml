@@ -1,5 +1,6 @@
-name: Live portfolio speech check
+name: Live portfolio checks
 on:
+  workflow_dispatch:
   push:
     branches: [portfolio-lorenz]
     paths:
@@ -20,6 +21,24 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends flite
           npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
           python3 tests/voice_input.py "$RUNNER_TEMP/questions.wav"
-          curl -fsSL "https://karthiksamak-git.github.io/karthiksamak-git/index.html?v=3e2d3db9" -o "$RUNNER_TEMP/portfolio.html"
-          grep -F 'robot.js?v=hear-3' "$RUNNER_TEMP/portfolio.html" >/dev/null
+          curl -fsSL "https://karthiksamak-git.github.io/karthiksamak-git/index.html?v=a447a3ad" -o "$RUNNER_TEMP/portfolio.html"
+          grep -F 'robot.js?v=hear-4' "$RUNNER_TEMP/portfolio.html" >/dev/null
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/voice.cjs "$RUNNER_TEMP/questions.wav" --live
+
+  live-flight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm Pages serves the tested flight files
+        run: |
+          url='https://karthiksamak-git.github.io/karthiksamak-git'
+          for file in index.html gravity/passage.js gravity/passage.css gravity/sound.js gravity/robot.js gravity/vessel.js gravity/orbit/*.webp; do
+            curl --fail --silent --show-error --retry 3 "$url/$file?v=a447a3ad" -o "$RUNNER_TEMP/flight.check"
+            cmp "$RUNNER_TEMP/flight.check" "$file"
+          done
+          echo 'Live version a447a3ad matched the tested site'
+          npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/flight.cjs "$url/index.html?v=a447a3ad"

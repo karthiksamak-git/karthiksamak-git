@@ -34,6 +34,8 @@ async function check(browser,width,height,gpu) {
    await p.waitForFunction(away=>location.hash===(away?'#parallel':'#meet')&&!document.body.classList.contains('inFlight')&&
         document.getElementById(away?'arrivalCopy':'launchCopy').getClientRects().length&&!document.getElementById('tabs').inert,away);
    await p.waitForTimeout(430);
+   assert.deepEqual(await p.evaluate(()=>Array.from(document.querySelectorAll('.pane:not([hidden])'),e=>e.id)),['meet']);
+   console.log('Flight viewport',width,await p.evaluate(()=>[innerWidth,innerHeight,scrollY,document.body.scrollWidth,document.documentElement.scrollWidth]));
    assert.equal(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth+1&&scrollY<3),true);
    const bounds=await p.locator(away?'#arrivalCopy':'#launchCopy').evaluate(el=>{
      const rects=[el.querySelector('h2 em'),el.querySelector('h2 b'),...el.querySelectorAll('button')].map(n=>n.getBoundingClientRect());
@@ -71,7 +73,7 @@ async function check(browser,width,height,gpu) {
     await p.waitForTimeout(975);
     await preview(p,'jump'+width);
     if(!gpu)assert.equal(await p.evaluate(()=>shipFrames.width),360);
-    await p.waitForTimeout(1390);
+    await p.waitForTimeout(1360);
     await preview(p,'earth'+width);
   }
   await ready(true);

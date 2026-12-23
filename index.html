@@ -12,7 +12,7 @@
 <script defer src="./gravity/universe.js?v=robo-1"></script>
 <script defer src="./gravity/sound.js?v=flight-1"></script>
 <script defer src="./gravity/vessel.js?v=1"></script>
-<script defer src="./gravity/passage.js?v=1"></script>
+<script defer src="./gravity/passage.js?v=2"></script>
 <script defer src="./gravity/robot.js?v=hear-3"></script>
 <style>
 /* Gravity • typography and layout */
@@ -1943,9 +1943,10 @@ function scrollTarget(){
 function activate(next){
  if(active==='home'&&changing)settleRole(false);
  if(active==='meet'&&insideEarth)exploreEarth(false);
- if(active)$(active).hidden=true;
+ // A direct URL can start on any tab, even before active has a value.
+ for(const pane of all('.pane'))pane.hidden=pane.id!==next;
  if($('project').open)$('project').close();
- active=next;document.body.dataset.active=next;$(next).hidden=false;passage?.sync(next);mark();scheduleRole();
+ active=next;document.body.dataset.active=next;passage?.sync(next);mark();scheduleRole();
  if(next==='home')homePlanet();
  if(next==='work'&&!$('cards').children.length)cards();
  cosmos?.change(next);

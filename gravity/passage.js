@@ -219,7 +219,9 @@ function mountPassage({three,paused,play,skillsView,closeAtlas}) {
     L=small?Math.min(w*1.03,h*.447):Math.min(w*.438,h*.69,820);
     px=Math.round(Math.min(900,L*Math.max(1,ratio)));
     ship.style.width=ship.style.height=L+'px';
+    // Keep the hit area stable while the ship floats or turns to the pointer.
     hit.style.width=L*.326+'px';hit.style.height=L*.9+'px';
+    hit.style.transform='translate3d('+(w*(small?.52:.737)-L*.163)+'px,'+(h*(small?.30:.442)-L*.45)+'px,0) rotate('+(small?.63:.575)+'rad)';
     tile=-2;stamp=0;prev=0;run()
   }
   function pose(now,bank,power,twist){
@@ -265,7 +267,6 @@ function mountPassage({three,paused,play,skillsView,closeAtlas}) {
     ship.style.visibility='';
     pose(now,bank,power,(1-bank)*(.075*Math.sin(t*.58)+x*.24));
     ship.style.transform='translate3d('+(sx-L*.5)+'px,'+(sy-L*.5)+'px,0) rotate('+turn+'rad) scale('+(size/L)+')';
-    if(resting)hit.style.transform='translate3d('+(sx-L*.163)+'px,'+(sy-L*.45)+'px,0) rotate('+turn+'rad)';
     sky.plume(sx,sy,size,turn,power,bank,t,back)
   }
   function tick(now){

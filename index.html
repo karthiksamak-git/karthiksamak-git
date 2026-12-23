@@ -11,7 +11,7 @@
 <script defer src="./gravity/gsap.min.js"></script>
 <script defer src="./gravity/universe.js?v=robo-1"></script>
 <script defer src="./gravity/sound.js?v=lines-1"></script>
-<script defer src="./gravity/robot.js?v=hello-1"></script>
+<script defer src="./gravity/robot.js?v=listen-2"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -27,7 +27,7 @@ h1:focus,h2:focus,#guestbook:focus{outline:none}
 p,h1,h2,h3{margin:0}
 .symbols{display:none}
 svg{width:20px;height:20px;vertical-align:middle;flex:none}
-#bar,.identity,.actions,.horizon,.orbit-links,.location,.pagehead,.filters,.row,.dialogtop,.guestTitle,.socials,footer,.job,.kicker{display:flex;align-items:center}
+#bar,.identity,.actions,.horizon,.location,.pagehead,.filters,.row,.dialogtop,.guestTitle,.socials,footer,.job,.kicker{display:flex;align-items:center}
 #bar,.horizon,.row,.dialogtop,.pagehead,.guestTitle,footer,.job{justify-content:space-between}
 #bar{position:fixed;inset:0 0 auto;height:var(--bar);padding:0 var(--side);z-index:8;pointer-events:none}
 #bar>*{pointer-events:auto}
@@ -66,7 +66,7 @@ h1 b,h2 b{font:inherit;color:var(--acid);letter-spacing:0}
 .gravity{display:inline-block}.glyph{display:inline-block;white-space:pre;transform-origin:50% 85%}
 #summary{color:#c2c4c8;max-width:23em;font-size:clamp(17px,1.38vw,23px);line-height:1.48;letter-spacing:-.022em}
 .actions{gap:27px;flex-wrap:wrap;margin-top:32px}
-.cta,.quiet,.outline,.orbit-links a,.socials a{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:500}
+.cta,.quiet,.outline,.socials a{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:500}
 .cta,.outline{font-size:15px;border-radius:var(--radius,50px);padding:15px 24px}
 .cta{color:var(--contrast,#090a0d);background:var(--acid);font-weight:600;gap:26px}
 .cta:hover{background:var(--ink);color:var(--bg)}
@@ -75,12 +75,10 @@ h1 b,h2 b{font:inherit;color:var(--acid);letter-spacing:0}
 .quiet svg,.socials svg{width:15px;height:15px}
 .actions svg,.outline svg,.socials svg{transition:transform .32s}
 .cta:hover svg,.quiet:hover svg,.socials a:hover svg{transform:translateX(4px)}
-.quiet:hover,.orbit-links a:hover,.socials a:hover,footer a:hover,.row button:hover{color:var(--acid)}
+.quiet:hover,.socials a:hover,footer a:hover,.row button:hover{color:var(--acid)}
 .horizon{position:absolute;bottom:32px;left:var(--side);right:var(--side);color:var(--muted)}
 .location{gap:12px}.location i{width:6px;height:6px;background:var(--muted);box-shadow:none}
 .location time{color:var(--ink);font-variant-numeric:tabular-nums}
-.orbit-links{gap:20px}.orbit-links span{width:1px;height:14px;background:var(--edge)}
-.orbit-links svg{width:22px;height:22px}
 #warp{position:fixed;z-index:7;pointer-events:none}
 #cursor{position:fixed;left:-14px;top:-14px;z-index:18;pointer-events:none;border:1px solid var(--acid);width:28px;height:28px;border-radius:50%;opacity:0;transition:opacity .25s,background .25s}
 #cursor.hover{background:var(--acid);mix-blend-mode:difference}
@@ -151,7 +149,7 @@ footer{border-top:1px solid var(--edge);padding-top:25px}
  h1{font-size:calc(clamp(70px,16vw,116px)*var(--zoom,1));line-height:.89;margin:18px 0 20px}
  #summary{font-size:16px;max-width:26em}.actions{margin-top:24px;gap:20px}
  .horizon{margin:32px var(--side) 0;position:static;gap:14px;flex-wrap:wrap}
- .orbit-links span,.orbit-links a:first-child{display:none}.location{gap:8px}
+ .location{gap:8px}
  .page{padding-top:calc(var(--bar) + 30px);padding-bottom:120px}
  h2{font-size:clamp(47px,11vw,82px);margin-top:18px}
  .pagehead{gap:20px;margin-bottom:25px}.filters button{font-size:13px;padding:7px 12px}
@@ -248,11 +246,10 @@ footer{gap:16px;flex-wrap:wrap}
  .side{top:auto}
  .filters{max-width:none}
  .label{letter-spacing:.1em}
- .orbit-links a:first-child{display:inline-flex}.orbit-links span{display:block}
  .horizon{margin-top:24px;line-height:1.25}
  .story h3{font-size:26px}
 }
-@media(max-width:440px){.horizon{display:grid}.orbit-links{gap:16px}#crystal{opacity:.38}#bar .identity{justify-content:flex-start}}
+@media(max-width:440px){.horizon{display:grid}#crystal{opacity:.38}#bar .identity{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.tile:hover .cover,.tile:hover .cover>*{transform:none!important}}
 .paused .tile .cover,.paused .tile:hover .cover>*{transform:none!important}
 .cover{aspect-ratio:2.01}
@@ -672,7 +669,7 @@ const arrival=(()=>{
 <a class="quiet" id="profile" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg><use href="#out"/></svg></a>
 </div></div>
 <div class="horizon"><span class="label location"><i></i><span id="location"></span><time id="time"></time></span>
-<div class="orbit-links"><a class="label" href="#meet"><svg><use href="#orbit"/></svg>Meet Me Here</a><span></span><a class="label" href="#guestbook">Guestbook</a></div></div>
+</div>
 </section>
 <section id="work" class="pane page" aria-label="Work" hidden>
 <div class="pagehead"><div id="crystal" aria-hidden="true"></div><div><div class="label kicker"><i></i>Project archive</div><h2 tabindex="-1" id="workTitle">Selected <em>work</em><b>.</b></h2></div>
@@ -715,7 +712,7 @@ const arrival=(()=>{
 <div class="bio"><div class="side"><div class="label kicker"><i></i>Behind the code</div>
 <h2 id="aboutTitle" tabindex="-1">About <em>me</em><b>.</b></h2><img id="portrait" alt="" hidden>
 <div id="botCard">
- <button type="button" id="bot" aria-label="Talk to Karthik’s robot" aria-pressed="false">
+ <button type="button" id="bot" aria-label="Start talking to Karthik’s robot" aria-pressed="false">
   <svg id="botFallback" viewBox="0 0 300 300" fill="none" aria-hidden="true">
    <defs><linearGradient id="enamel" x1="0%" y1="0%" x2="70%" y2="100%"><stop stop-color="#fffef4"/><stop offset=".56" stop-color="#e8e6df"/><stop offset="1" stop-color="#858685"/></linearGradient></defs>
    <ellipse cx="150" cy="260" rx="54" ry="7" fill="#efedde" opacity=".08"/>
@@ -1194,9 +1191,6 @@ for(const s of sections){
  const a=document.querySelector('#tabs a[href="#'+s.anchor+'"]');if(a){a.hidden=!s.visible;const name=s.anchor==='contact'?'Contact':site[s.anchor+'Link'];if(name){a.querySelector('.dock-name').textContent=name;a.setAttribute('aria-label',name)}}
  title(s.anchor+'Title',s.title)
 }
-if(hidden.has('contact')){
- const links=document.querySelector('.orbit-links');links.querySelector('a[href="#guestbook"]').hidden=true;links.querySelector('span').hidden=true
- }
 if(hidden.has('work')){$('discover').href='#meet';$('discover').firstElementChild.textContent='Meet Me Here'}
 all('.gravity').forEach(split);
 function motion(){

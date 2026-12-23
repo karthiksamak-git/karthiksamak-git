@@ -1,35 +1,30 @@
-name: Encode flight plates
+name: Render orbital artwork
 on:
   push:
     branches: [portfolio-lorenz]
     paths:
       - 'artwork/orbit/*.png'
+      - 'gravity/vessel.js'
+      - 'tools/ship-render.cjs'
       - '.github/workflows/orbit-art.yml'
 permissions:
   contents: read
 jobs:
-  encode:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Encode both original images at full resolution
+      - name: Render the low-power fallback from the same 3D model
         run: |
-          if ! command -v cwebp >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends webp
-          fi
           mkdir -p "$RUNNER_TEMP/orbit"
-          for name in horizon studio; do
-            dest="$RUNNER_TEMP/orbit/$name.webp"
-            cwebp -quiet -m 6 -q 90 -sharp_yuv "artwork/orbit/$name.png" -o "$dest"
-            wc -c "$dest"
-            base64 -w 3500 "$dest" | sed "s/^/Plate-$name /"
-          done
+          npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tools/ship-render.cjs "$RUNNER_TEMP/orbit"
       - uses: actions/upload-artifact@v4
         with:
           path: ${{ runner.temp }}/orbit/*.webp
-          name: orbital-images
+          name: vehicle
           retention-days: 1

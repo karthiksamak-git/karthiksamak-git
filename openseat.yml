@@ -1,0 +1,57 @@
+name: OpenSeat
+on:
+  workflow_dispatch:
+    inputs:
+      check_only:
+        type: boolean
+        description: Check sign-in and forms without submitting
+        required: true
+        default: true
+      resume:
+        type: boolean
+        description: Retry sign-in after correcting a login problem
+        default: false
+  schedule:
+    - cron: '43 * 23-31 12 *'
+    - cron: '43 * 1-5 1 *'
+permissions:
+  contents: write
+concurrency:
+  group: openseat
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.OPENSEAT_ACTIVE == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check end date in India
+        id: window
+        run: |
+          if [[ "$(date -u +%s)" -lt "$(date -u -d '2027-01-05 18:30:00 UTC' +%s)" ]]; then
+            echo 'open=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Window closed. No sign-in attempted.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Load pinned worker and run offline checks
+        if: steps.window.outputs.open == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for file in rules.cjs test.cjs worker.cjs; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          done
+          node test.cjs
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.66.1
+      - name: Check and apply through VTU
+        if: steps.window.outputs.open == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VTU_EMAIL_1: ${{ secrets.VTU_EMAIL_1 }}
+          VTU_PASSWORD_1: ${{ secrets.VTU_PASSWORD_1 }}
+          VTU_EMAIL_2: ${{ secrets.VTU_EMAIL_2 }}
+          VTU_PASSWORD_2: ${{ secrets.VTU_PASSWORD_2 }}
+          ACTIVATE: ${{ vars.OPENSEAT_ACTIVE == 'true' && (github.event_name == 'schedule' || inputs.check_only == false) }}
+          RESUME: ${{ inputs.resume == true }}
+        run: node worker.cjs

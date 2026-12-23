@@ -7,6 +7,7 @@ on:
       - 'gravity/**'
       - 'tests/portfolio.cjs'
       - 'tests/voice.cjs'
+      - 'tests/phrases.cjs'
       - 'tests/voice_input.py'
       - '.github/workflows/portfolio-ui.yml'
 permissions:
@@ -46,4 +47,5 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
           python3 tests/voice_input.py "$RUNNER_TEMP/questions.wav"
           python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/phrases.cjs "$RUNNER_TEMP"
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/voice.cjs "$RUNNER_TEMP/questions.wav"

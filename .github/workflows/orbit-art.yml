@@ -1,0 +1,35 @@
+name: Encode flight plates
+on:
+  push:
+    branches: [portfolio-lorenz]
+    paths:
+      - 'artwork/orbit/*.png'
+      - '.github/workflows/orbit-art.yml'
+permissions:
+  contents: read
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Encode both original images at full resolution
+        run: |
+          if ! command -v cwebp >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends webp
+          fi
+          mkdir -p "$RUNNER_TEMP/orbit"
+          for name in horizon studio; do
+            dest="$RUNNER_TEMP/orbit/$name.webp"
+            cwebp -quiet -m 6 -q 90 -sharp_yuv "artwork/orbit/$name.png" -o "$dest"
+            wc -c "$dest"
+            base64 -w 3500 "$dest" | sed "s/^/Plate-$name /"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          path: ${{ runner.temp }}/orbit/*.webp
+          name: orbital-images
+          retention-days: 1

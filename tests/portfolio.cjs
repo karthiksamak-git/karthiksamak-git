@@ -7,6 +7,49 @@ const box=async page=>page.locator('#tabs .dock-app').evaluateAll(items=>items.m
  const b=item.getBoundingClientRect();
  return {w:Math.round(b.width),x:Math.round(b.x+b.width/2),y:Math.round(b.top),bottom:Math.round(b.bottom)}
 }));
+// Keep all sound tests in the isolated test page. Only the real browser
+// audio graph is measured. No microphone, media files or device settings.
+function observeAudio(){
+ const Real=window.AudioContext;
+ window.mix={contexts:[],pans:0,flights:0};
+ window.AudioContext=class extends Real{
+  constructor(...args){super(...args);mix.contexts.push(this)}
+  createStereoPanner(){mix.pans++;return super.createStereoPanner()}
+  createBufferSource(){mix.flights++;return super.createBufferSource()}
+ }
+}
+async function checkInstruments(page){
+ const levels=await page.evaluate(async()=>{
+  const rate=32000;
+  async function render(schedule){
+   const ctx=new OfflineAudioContext(2,rate,rate);
+   schedule(portfolioInstruments(ctx));
+   const out=await ctx.startRendering();
+   return [0,1].map(channel=>{
+    const data=out.getChannelData(channel);
+    let power=0,peak=0,tail=0;
+    for(let i=0;i<data.length;i++){
+     power+=data[i]**2;
+     peak=Math.max(peak,Math.abs(data[i]));
+     if(i>rate*.96)tail=Math.max(tail,Math.abs(data[i]))
+    }
+    return {rms:Math.sqrt(power/data.length),peak,tail}
+   })
+  }
+  const notes=[];
+  for(let i=0;i<5;i++)notes.push(await render(v=>v.hover(i)));
+  const sweep=await render(v=>v.travel(1,1,.87));
+  return {notes,sweep}
+ });
+ const {notes,sweep}=levels;
+ for(const pair of [...notes,sweep]){
+  for(const {rms,peak,tail} of pair){
+   assert.ok(rms>.001 && peak<.65 && tail<.0005,'audible, unclipped, finite effect with quiet tail')
+  }
+ }
+ assert.ok(notes[0][0].rms>notes[0][1].rms && notes[4][0].rms<notes[4][1].rms,'dock pan follows the icons');
+ console.log('Audio peaks',notes.map(n=>Math.max(...n.map(x=>x.peak)).toFixed(3)).join(', '),'sweep',sweep.map(x=>x.peak.toFixed(3)).join(', '))
+}
 async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true});
  const errors=[];
@@ -26,9 +69,17 @@ async function run(){
     return r.abort()
    });
    page.setDefaultTimeout(9500);
+   await page.addInitScript(observeAudio);
    await page.goto(base);
    await page.waitForSelector('#arrival',{state:'hidden'});
    await page.waitForSelector('#meet:not([hidden])');
+   const sound=page.locator('#sound');
+   assert.equal(await page.locator('#bar button').count(),1);
+   assert.equal(await page.locator('#motion,#soundlabel').count(),0);
+   assert.equal((await sound.textContent()).trim(),'');
+   assert.equal(await sound.getAttribute('aria-pressed'),'false');
+   assert.equal(await page.evaluate(()=>mix.contexts.length),0);
+   if(!touch)await checkInstruments(page);
    const buttons=page.locator('#tabs a');
    assert.equal(await buttons.count(),5);
    assert.equal(await page.locator('#planets .skill').count(),71);
@@ -39,6 +90,10 @@ async function run(){
    const withinViewport=async()=>assert.ok(await page.locator('#tabs').evaluate(x=>{const b=x.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1}));
    await withinViewport();
    await page.screenshot({path:'ui-preview/meet-'+width+'.png'});
+   const toggleAudio=()=>touch?sound.tap():sound.click();
+   await toggleAudio();
+   await page.waitForFunction(()=>mix.contexts[0]?.state==='running');
+   assert.equal(await sound.getAttribute('aria-pressed'),'true');
    const returnScene='#meet:not(.atlasMode) #skillsScene:not([inert])';
    const verifyGlobe=async()=>{
     await page.waitForSelector('#meet.atlasMode');
@@ -85,8 +140,12 @@ async function run(){
     for(const i of [2,0,1,3,4]){
      await page.mouse.move(10,180);
      await page.waitForTimeout(400);
+     const initial=await page.evaluate(()=>mix.pans);
      await page.mouse.move(before[i].x,before[i].bottom-10);
      await page.waitForTimeout(450);
+     await page.mouse.move(before[i].x+2,before[i].bottom-10);
+     await page.waitForTimeout(85);
+     assert.equal(await page.evaluate(()=>mix.pans),initial+1,'one chime per highlighted icon');
      const after=await box(page);
      console.log('Hover',i,JSON.stringify(after));
      await withinViewport();
@@ -120,9 +179,16 @@ async function run(){
     await page.waitForTimeout(950);
     assert.equal(await page.locator('#work .tile').count(),14)
    }
+   const flights=await page.evaluate(()=>mix.flights);
+   assert.equal(flights,touch?2:1,'one sweep per change of section');
+   await toggleAudio();
+   await page.waitForFunction(()=>mix.contexts[0].state==='closed');
+   assert.equal(await sound.getAttribute('aria-pressed'),'false');
    if(touch)await buttons.first().tap();else await buttons.first().click();
    await page.waitForSelector('#home:not([hidden])');
    await page.waitForTimeout(1200);
+   assert.deepEqual(await page.evaluate(()=>[mix.flights,mix.contexts.length]),[flights,1],'muted navigation stays silent');
+   console.log(width,'Sound toggle and tab effects passed');
    assert.equal(await page.locator('#name [data-shatter]').count(),0);
    assert.equal(await page.locator('#role[data-shatter]').count(),1);
    const role=page.locator('#role'),first=await role.textContent();

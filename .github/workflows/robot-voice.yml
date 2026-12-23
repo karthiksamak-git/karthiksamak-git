@@ -1,0 +1,37 @@
+name: Render portfolio robot
+on:
+  push:
+    branches: [portfolio-lorenz]
+    paths:
+      - 'tools/robot_voice.py'
+      - 'gravity/robot-replies.json'
+      - '.github/workflows/robot-voice.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      matrix:
+        pack: [start, profile, builds, tools]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install speech renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends flite lame
+      - name: Synthesize public replies
+        run: python3 tools/robot_voice.py ${{ matrix.pack }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robot-${{ matrix.pack }}
+          path: gravity/voice/${{ matrix.pack }}.json
+          retention-days: 1
+      - name: Export public audio for the read-only build
+        run: |
+          echo "::group::Public audio data"
+          fold -b -w 4800 gravity/voice/${{ matrix.pack }}.json | sed 's/^/VoiceData /'
+          echo "::endgroup::"

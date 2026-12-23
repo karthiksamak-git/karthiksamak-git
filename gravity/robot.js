@@ -96,6 +96,16 @@ function robotAnswer(heard, memory = {}) {
   return 'profile.' + match[0];
 }
 
+// A soft initial H can disappear in microphone noise suppression. Accept
+// the homophone only as a single short, finalized sound with word timings.
+// A partial "I" or a longer sentence must go through the normal matcher.
+function clippedGreeting(result, voicedSamples) {
+  const words = result?.result;
+  if (!/^(i|eye|aye)$/i.test(result?.text?.trim()) || words?.length !== 1) return false;
+  const duration = words[0].end - words[0].start;
+  return duration >= .06 && duration <= .72 && voicedSamples <= 14400;
+}
+
 // A narrow second pass for short greetings and name queries. [unk] lets
 // the decoder reject words outside the vocabulary rather than force a match.
 const greetingGrammar = JSON.stringify([
@@ -300,7 +310,9 @@ function bindRobot(button, status, notify, duck) {
   }
 
   function processFrame(s, samples) {
-    s.rec.acceptWaveformFloat(samples, 16000);
+    // Retain the original frame for energy measurement and the short-word retry
+    // even when the worker takes ownership of the submitted buffer.
+    s.rec.acceptWaveformFloat(samples.slice(), 16000);
     // Keep a bounded rolling window in RAM, cleared on every result and stop.
     s.recent.push(samples);
     while (s.recent.length > 54) s.recent.shift();
@@ -349,6 +361,7 @@ function bindRobot(button, status, notify, duck) {
       if (active !== s || s.rec !== rec) return;
       const text = result?.text?.trim() || s.partial;
       const hasVoice = s.voiced >= 1000;
+      const greeting = clippedGreeting(result, s.voiced);
       const frames = s.recent;
       s.recent = [];
       s.quiet = s.voiced = 0;
@@ -357,7 +370,8 @@ function bindRobot(button, status, notify, duck) {
       if (!text && !hasVoice) return;
       const words = result?.result || [];
       const confidence = words.length ? words.reduce((sum,w) => sum + w.conf, 0) / words.length : 1;
-      const id = text && confidence >= .27 ? robotAnswer(text, s.memory) : '';
+      const id = greeting ? robotAnswer('hi', s.memory)
+        : text && confidence >= .27 ? robotAnswer(text, s.memory) : '';
       if (id) reply(s, id);
       else retryShort(s, frames, text);
     });

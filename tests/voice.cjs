@@ -84,6 +84,13 @@ async function run() {
    }).observe(bot,{attributes:true,attributeFilter:['data-voice']});
    new MutationObserver(()=>{if(toast.textContent)log('error '+toast.textContent)}).observe(toast,{childList:true});
   });
+  const clipped=await page.evaluate(()=>{
+    const syllable=(text,duration,voiced=4600)=>clippedGreeting({text,result:[{start:.1,end:.1+duration}]},voiced);
+    return [syllable('i',.27),syllable('I want a car',.3),syllable('i',1.2),syllable('i',.24,24000),
+      clippedGreeting({partial:'i'},4200),syllable('why',.3),syllable('weather',.3)];
+  });
+  assert.deepEqual(clipped,[true,false,false,false,false,false,false]);
+  console.log('Robot clipped greeting and exclusions passed');
   const t0=Date.now();
   const cue=page.locator('#voiceCue');
   assert.equal(await cue.isVisible(),false);

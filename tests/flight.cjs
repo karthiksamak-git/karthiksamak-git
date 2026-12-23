@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const root=process.argv[2]||'http://127.0.0.1:8000/index.html';
 const site=new URL(root);
 async function preview(p,label){
-  if(!process.env.FLIGHT_PREVIEW)return;
+  if(!process.env.FLIGHT_PREVIEW||!/^arrival|^problem|^turned|^wide|^earth1366|^skills390/.test(label))return;
   const data=(await p.screenshot({type:'jpeg',quality:77})).toString('base64');
   for(let i=0;i<data.length;i+=3500)console.log('Preview-'+label+' '+data.slice(i,i+3500));
 }
@@ -73,7 +73,7 @@ async function check(browser,width,height,gpu) {
     await p.waitForTimeout(975);
     await preview(p,'jump'+width);
     if(!gpu)assert.equal(await p.evaluate(()=>shipFrames.width),360);
-    await p.waitForTimeout(1360);
+    await p.waitForTimeout(1100);
     await preview(p,'earth'+width);
   }
   await ready(true);
@@ -81,7 +81,11 @@ async function check(browser,width,height,gpu) {
   if(gpu)assert.equal(await p.locator('#sound').getAttribute('aria-pressed'),'true');
   await tap('#arrivalCopy .skillsJump');
   await p.waitForTimeout(1120);
-  await p.waitForFunction(()=>document.getElementById('tracks').width>305);
+  await p.waitForFunction(()=>{
+    const tracks=document.getElementById('tracks'),stage=document.getElementById('globeBox');
+    const n=Math.round(stage.clientWidth*Math.min(devicePixelRatio,2));
+    return n>0&&tracks.width===n&&tracks.height===n&&stage.getBoundingClientRect().top<innerHeight
+  });
   assert.equal(await p.locator('#planets .skill').count(),71);
   await tap('#groups button:nth-child(2)');
   await preview(p,'skills'+width);
@@ -111,6 +115,37 @@ async function check(browser,width,height,gpu) {
   await preview(p,'problem'+width);throw e
  }finally{await p.close()}
 }
+async function checkRotation(browser){
+ const p=await browser.newPage({viewport:{width:820,height:1180},reducedMotion:'reduce',isMobile:true,hasTouch:true});
+ try{
+  await p.route('**/*',r=>new URL(r.request().url()).origin===site.origin?r.continue():r.abort());
+  await p.goto(root+'#parallel');
+  await p.waitForSelector('#arrival',{state:'hidden'});
+  await p.waitForFunction(()=>document.getElementById('farEarth').naturalWidth>1000);
+  await p.waitForSelector('#arrivalCopy .returnTrip');
+  for(const [width,height] of [[820,1180],[740,380],[844,390],[375,812]]){
+   await p.setViewportSize({width,height});await p.waitForTimeout(220);
+   const bounds=await p.evaluate(()=>{
+     const r=document.getElementById('arrivalCopy').getBoundingClientRect();
+     return [r.top,r.bottom,document.getElementById('tabs').getBoundingClientRect().top]
+   });
+   console.log('Flight rotated',width,bounds);
+   await preview(p,(width===820?'wide':'turned')+width);
+   assert.ok(bounds[0]>0&&bounds[1]<bounds[2], 'actions available after rotation')
+  }
+  await p.locator('#arrivalCopy .returnTrip').tap();
+  await p.waitForFunction(()=>location.hash==='#meet'&&!document.getElementById('launchCopy').hidden);
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  await p.waitForTimeout(200);
+  await p.locator('#ignite').tap();
+  await p.waitForSelector('body.inFlight #skipTrip');
+  await p.evaluate(()=>{location.hash='about'});
+  await p.waitForSelector('#about:not([hidden])');
+  await p.waitForTimeout(1150);
+  assert.ok(await p.evaluate(()=>!document.body.classList.contains('inFlight')&&!document.getElementById('tabs').inert));
+  console.log('Flight deep link, interruption and rotation passed')
+ }finally{await p.close()}
+}
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl']});
  try{
@@ -118,6 +153,7 @@ async function check(browser,width,height,gpu) {
   for(const args of [[1366,820,true],[390,844,false],[320,690,false]]){
    try{await check(browser,...args)}catch{ok=false}
   }
+  await checkRotation(browser);
   if(!ok)process.exitCode=1;
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

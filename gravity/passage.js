@@ -106,7 +106,7 @@ function passageSky(canvas) {
     c.restore()
   }
   function crossing(p,t,back) {
-    const a=fade(.085,.31,p),vanish=1-fade(.86,1,p),speed=fade(.16,.49,p)*(1-fade(.68,.86,p));
+    const a=fade(.085,.31,p),vanish=1-fade(.845,.99,p),speed=fade(.16,.49,p)*(1-fade(.68,.86,p));
     const d=back?-1:1,focus=Math.max(w,h),s=Math.min(w,h);
     c.globalAlpha=a*vanish;c.fillStyle='#030506';c.fillRect(0,0,w,h);
     if(!a)return;
@@ -150,9 +150,9 @@ function passageSky(canvas) {
     const flash=fade(.56,.656,p)*(1-fade(.656,.76,p));
     shine(0,0,s*.58,1,flash*.95);
     shine(0,0,focus*1.1,1,flash,.021);
-    if(p>.63){
-      const k=fade(.63,.97,p),r=s*.035/(1.008-k*.99);
-      const light=fade(.63,.727,p)*(1-fade(.915,.991,p));
+    if(p>.606){
+      const k=fade(.606,.946,p),r=s*.058/(1.09-k);
+      const light=fade(.606,.721,p)*(1-fade(.863,.983,p));
       shine(0,0,r*1.42,back?3:0,light*.7);
       c.globalCompositeOperation='source-over';
       c.globalAlpha=light;
@@ -160,7 +160,10 @@ function passageSky(canvas) {
       else {c.fillStyle='#14191c';c.beginPath();c.arc(0,0,r,0,tau);c.fill()}
       c.globalCompositeOperation='lighter';
       shine(-r*.665,-r*.718,r*.69,1,light*.85);
-      shine(-r*.665,-r*.718,focus*.48,1,light*.67,.015)
+      shine(-r*.665,-r*.718,focus*.48,1,light*.67,.015);
+      const sunrise=fade(.82,.90,p)*(1-fade(.90,.996,p));
+      shine(-r*.52,-r*.65,s*.94,1,sunrise*.58);
+      shine(-r*.52,-r*.65,focus*.89,back?3:0,sunrise*.54,.04)
     }
     c.restore();c.globalAlpha=1
   }
@@ -191,6 +194,7 @@ function mountPassage({three,paused,play,skillsView,closeAtlas}) {
     for(const img of stage.querySelectorAll('img[data-file]'))img.src=path+img.dataset.file;
     mode(false);
     still.onload=angles.onload=()=>{tile=-2;run()};
+    still.onerror=()=>{if(!angles.src)angles.src=path+'angles.webp'};
     still.src=path+'ship.webp';
     sky.prepare();
     // Prefer the cached poses over software WebGL on small and low-memory devices.
@@ -213,7 +217,7 @@ function mountPassage({three,paused,play,skillsView,closeAtlas}) {
     const width=stage.clientWidth,height=stage.clientHeight;
     if(!width||!height)return;
     w=width;h=height;
-    small=w<=800&&!(w>=650&&innerHeight<=580);
+    small=w<=800&&!(w>=650&&innerHeight<=580||w>=590&&innerHeight<=480);
     const ratio=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1450000/(w*h)));
     sky.resize(w,h,ratio);
     L=small?Math.min(w*1.03,h*.447):Math.min(w*.438,h*.69,820);
@@ -234,7 +238,7 @@ function mountPassage({three,paused,play,skillsView,closeAtlas}) {
       }catch{drawing=null;tile=-2}
     }
     mode(false);
-    const i=bank>.018&&angles.naturalWidth?Math.round(bank*23):-1;
+    const i=(bank>.018||!still.naturalWidth)&&angles.naturalWidth?Math.round(bank*23):-1;
     if(i===tile||i===-1&&!still.naturalWidth)return;
     const n=i===-1?Math.min(px,900):360;
     if(film.width!==n){film.width=film.height=n}
@@ -304,6 +308,7 @@ function mountPassage({three,paused,play,skillsView,closeAtlas}) {
     launch.hidden=there;arrival.hidden=!there;hit.hidden=there
   }
   function lock(on){
+    $('cursor').style.opacity='0';
     document.body.classList.toggle('inFlight',on);stage.classList.toggle('crossing',on);
     tabs.inert=skills.inert=launch.inert=arrival.inert=hit.inert=on;
     skip.hidden=!on;

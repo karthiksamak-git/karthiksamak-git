@@ -50,7 +50,7 @@ body.inFlight #tabs{opacity:0;pointer-events:none}
  #passage{min-height:max(680px,100svh);align-items:end;justify-content:center;padding:0 var(--side) calc(116px + env(safe-area-inset-bottom))}
  .vista{bottom:auto;height:70%}
  .vista img{object-position:75% 50%}
- #farEarth{object-position:82% 50%}
+ #farEarth{object-position:75% 50%}
  .vista:after{background:linear-gradient(0deg,#040506 1%,#040506b3 14%,transparent 47%)}
  #passage:after{content:'';position:absolute;inset:auto 0 0;height:12%;z-index:-3;background:linear-gradient(0deg,var(--bg),transparent)}
  .passageCopy{text-align:center;max-width:100%}
@@ -61,7 +61,9 @@ body.inFlight #tabs{opacity:0;pointer-events:none}
  .passageActions .quiet,.passageActions .cta{font-size:14px;gap:8px}
  #ignite{padding:12px 17px}
  .earthTime{margin-top:12px;font-size:14px}
- #meet.parallel:not(.atlasMode) #returnFromSkills{margin-inline:auto}
+ #meet.parallel:not(.atlasMode) #returnFromSkills{display:inline-flex;vertical-align:middle;margin:14px 0 0 12px}
+ #meet.parallel:not(.atlasMode) #openEarth{vertical-align:middle}
+ #groups button,#openEarth,#returnFromSkills{-webkit-tap-highlight-color:transparent}
 }
 @media(max-width:360px){.passageActions{gap:12px}.passageActions .quiet,.passageActions .cta{font-size:13px}#ignite{padding-inline:13px}.passageCopy h2{font-size:12vw}}
 @media(max-height:690px) and (max-width:800px){#passage{min-height:max(583px,100svh);padding-bottom:100px}.passageActions{margin-top:16px}.passageCopy h2,#arrivalCopy h2{font-size:clamp(38px,11.6vw,55px)}}
@@ -74,3 +76,31 @@ body.inFlight #tabs{opacity:0;pointer-events:none}
 #passage{overflow-anchor:none}
 #constellation{overflow-anchor:none}
 @media(prefers-reduced-motion:reduce){#passage *,#constellation *{transition:none!important}}
+
+body.inFlight #cursor{visibility:hidden}
+body.inFlight #bar{background:linear-gradient(#05060870,transparent)!important;backdrop-filter:none!important}
+#meet .passageActions button,#shipHit{-webkit-tap-highlight-color:transparent}
+@media(min-width:801px) and (max-aspect-ratio:5/4){
+ #farEarth{object-position:78% 50%}
+}
+@media(max-width:800px) and (orientation:portrait){
+ #passage.arrived .vista{top:calc(var(--bar) - 24px);height:min(55%,calc(100% - 295px))}
+ #passage.arrived .vista:after{background:linear-gradient(0deg,#040506 1%,#0405064a 12%,transparent 24%)}
+}
+@media(max-width:360px){
+ #meet.parallel:not(.atlasMode) #returnFromSkills{font-size:13px;gap:5px;margin-left:8px}
+ #meet.parallel #openEarth{gap:7px;font-size:14px}
+}
+@media(orientation:landscape) and (max-height:480px) and (min-width:590px){
+ #passage{min-height:max(345px,100svh);padding:68px var(--side) 82px;align-items:center;justify-content:start}
+ .passageCopy{max-width:54%;text-align:left}
+ .passageCopy .kicker,.passageActions,.earthTime{justify-content:start}
+ .passageCopy h2,#arrivalCopy h2{font-size:min(7.1vw,12.8svh);margin-top:8px}
+ .passageActions{gap:18px;margin-top:12px}
+ .passageActions .quiet,.passageActions .cta{font-size:13px;min-height:42px}
+ .passageActions .cta,#ignite{padding:10px 15px;gap:8px}
+ .earthTime{margin-top:8px;font-size:13px}
+ .vista{height:100%}
+ .vista:after{background:linear-gradient(90deg,#040506dd,transparent 68%),linear-gradient(0deg,var(--bg),transparent 23%)}
+ #skipTrip{top:16px;right:calc(var(--side) + 52px);z-index:7}
+}

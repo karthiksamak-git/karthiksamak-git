@@ -11,7 +11,7 @@
 <script defer src="./gravity/gsap.min.js"></script>
 <script defer src="./gravity/universe.js?v=robo-1"></script>
 <script defer src="./gravity/sound.js?v=lines-1"></script>
-<script defer src="./gravity/robot.js?v=listen-2"></script>
+<script defer src="./gravity/robot.js?v=hear-3"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -225,6 +225,19 @@ html,body{min-width:0}
 #botCard{position:relative;max-width:500px;margin:24px 0 0}
 #bot{display:block;width:100%;position:relative;overflow:hidden;border-radius:24px;isolation:isolate;height:clamp(262px,39svh,456px);background:radial-gradient(closest-side,#efede510,transparent)}
 #botFallback{position:absolute;inset:0;width:100%;height:100%;transform:perspective(600px) rotateY(var(--look,0deg));transition:transform .25s ease-out}
+/* No chrome at rest. Show the microphone state only during a session. */
+#voiceCue{display:none;position:absolute;inset:auto 0 -21px;align-items:center;justify-content:center;gap:9px;min-height:18px;color:var(--muted);font:500 12px/1.3 Plex,monospace;letter-spacing:.035em;pointer-events:none}
+#bot[aria-pressed=true]~#voiceCue{display:flex}
+#voiceCue .levels{height:16px;display:flex;align-items:center;gap:2px;color:var(--acid)}
+#voiceCue i{display:block;width:2px;border-radius:3px;background:currentColor;transition:transform .095s ease-out}
+#voiceCue i:nth-child(odd){height:9px;transform:scaleY(calc(.3 + var(--input,0) * .7))}
+#voiceCue i:nth-child(even){height:15px;transform:scaleY(calc(.25 + var(--input,0) * .75))}
+#voiceCue i:nth-child(3){height:18px}
+#bot[data-voice=starting]~#voiceCue .levels{animation:waitingForVoice 1.1s ease-in-out infinite alternate}
+#bot[data-voice=speaking]~#voiceCue i{animation:answerBars .21s ease-in-out infinite alternate}
+#bot[data-voice=speaking]~#voiceCue i:nth-child(even){animation-delay:-.19s}
+@keyframes waitingForVoice{to{opacity:.3}}
+@keyframes answerBars{to{transform:scaleY(1)}}
 #bot.ready #botFallback{visibility:hidden}
 #bot[data-voice=listening] #botFallback circle[cy="34"]{filter:drop-shadow(0 0 6px var(--acid))}
 @media(prefers-reduced-motion:no-preference){
@@ -730,6 +743,7 @@ const arrival=(()=>{
   </svg>
  </button>
  <span id="botStatus" class="srOnly" role="status"></span>
+ <span id="voiceCue" aria-hidden="true"><span class="levels"><i></i><i></i><i></i><i></i><i></i></span><span id="voiceState"></span></span>
 </div></div>
 <div class="story"><p id="story"></p><p id="education"></p>
 <div id="experience"><h3 id="expTitle">Experience</h3><div id="jobs"></div>

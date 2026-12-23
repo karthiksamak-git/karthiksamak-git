@@ -4,7 +4,10 @@
     "who": "I'm Karthik's robot.",
     "thanks": "You're welcome!",
     "help": "Ask about his projects, skills, or experience.",
-    "ask": "Which project?"
+    "ask": "Which project?",
+    "hear": "Yes, I can hear you.",
+    "ready": "I'm here. Ask me about Karthik.",
+    "fine": "I'm doing well. Thank you!"
   },
   "profile": {
     "bio": "Karthik is a software developer in Bengaluru. He builds apps and AI tools.",

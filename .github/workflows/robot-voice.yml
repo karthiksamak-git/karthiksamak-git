@@ -1,35 +1,35 @@
-name: Build robot speech files
+name: Test short voice questions
 on:
   push:
     branches: [portfolio-lorenz]
     paths:
-      - 'tools/robot_voice.py'
-      - 'tools/robot_model.sh'
-      - 'gravity/robot-replies.json'
+      - '.github/workflows/robot-voice.yml'
 permissions:
   contents: read
 jobs:
-  prepare:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Prepare the on-device recognizer
-        run: bash tools/robot_model.sh
-      - name: Generate the RMS voice clips
+      - name: Render short mic acknowledgments and evaluate an English greeting grammar
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends flite lame
-          python3 tools/robot_voice.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: robot-speech
-          path: |
-            gravity/voice/*.json
-            gravity/listen/vosk-0.0.8.js
-            gravity/listen/en-us-0.15.tar.gz
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 1
+          python3 - <<'PY'
+          import json, tempfile
+          from pathlib import Path
+          from tools.robot_voice import render
+          clips = {}
+          with tempfile.TemporaryDirectory() as folder:
+              for key, line in {"hear":"Yes, I can hear you.","ready":"I'm here. Ask me about Karthik.","fine":"I'm doing well. Thank you!"}.items():
+                  clips[key] = render(line,Path(folder))
+          payload = json.dumps(clips)
+          for i in range(0,len(payload),3200):
+              print('MicClip',payload[i:i+3200])
+          PY
+          npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/greetings.cjs "$RUNNER_TEMP"

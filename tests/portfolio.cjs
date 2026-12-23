@@ -100,8 +100,9 @@ async function checkRobot(page) {
   ['What are his hobbies?','profile.hobbies'],['What certificates does he have?','profile.certs'],
   ['Where did he study?','profile.study'],['What programming languages does he know?','profile.skills'],
   ['What languages does he speak?','profile.languages'],['What internships has he done?','profile.intern'],
-  ['His phone number?','start.private'],['What is the weather?','start.unknown'],
-  ['Who is Karthik Samak?','profile.bio'],['Goodbye','start.bye']
+  ['His phone number?',''],['What is the weather?',''],
+  ['Tell me about Paris',''],['What is Java?',''],['Play a song',''],['Help me write code',''],
+  ['Who is Karthik Samak?','profile.bio'],['Goodbye','']
  ];
  const projects=await page.evaluate(()=>JSON.parse(document.getElementById('portfolio-content').textContent).content.projects);
  Object.keys(lines.builds).forEach((id,n)=>{
@@ -112,58 +113,30 @@ async function checkRobot(page) {
   return qs.map(([q])=>robotAnswer(q,m));
  },questions),questions.map(([,key])=>key));
  console.log('Robot answers for all projects, follow-ups and profile passed');
+ // Denied or revoked permission must never start the engine or speak.
  await page.evaluate(()=>{
-  window.probe={starts:0,aborts:0};
-  window.SpeechRecognition=class {
-   start(){probe.starts++;probe.current=this}
-   abort(){probe.aborts++;probe.current=null}
+  window.deniedCalls=0;
+  navigator.mediaDevices.getUserMedia=async()=>{
+   deniedCalls++;
+   throw new DOMException('Synthetic denial','NotAllowedError')
   };
  });
- const state=s=>page.waitForFunction(expected=>document.getElementById('bot').dataset.voice===expected,s);
- const phrase=async expected=>{
-  await state('speaking');
-  assert.equal(await page.locator('#botStatus').textContent(),expected);
- };
- const ask=async word=>page.evaluate(transcript=>{
-  const mic=probe.current;
-  const end=mic.onend;
-  mic.onresult({resultIndex:0,results:[[{transcript}]]});
-  end();
- },word);
- const idle=async()=>{await page.waitForFunction(()=>!document.getElementById('bot').dataset.voice);assert.equal(await bot.getAttribute('aria-pressed'),'false')};
  const before=await page.evaluate(()=>mix.flights);
- await bot.click();
- await phrase(lines.start.hi);
- assert.equal(await page.evaluate(()=>probe.starts),0);
- await state('listening');
- await ask('Tell me about Event Hub');
- await phrase(lines.builds.event);
- await state('listening');
- await ask('What was it built with?');
- await phrase(lines.tools.event);
- await state('listening');
- await ask('Bye');
- await phrase(lines.start.bye);
- await idle();
- assert.deepEqual(await page.evaluate(()=>[probe.starts,probe.aborts,mix.flights]),[3,3,before+4]);
  await bot.focus();await page.keyboard.press('Enter');
- await state('listening');
- await page.evaluate(()=>probe.current.onerror({error:'not-allowed'}));
- await phrase(lines.start.denied);
- await idle();
- assert.equal(await page.evaluate(()=>probe.starts),4);
- await bot.click();await state('speaking');await bot.click();await idle();
- await bot.click();await state('listening');
- await page.keyboard.press('Escape');await idle();
- assert.ok(await page.evaluate(()=>!probe.current));
- await page.evaluate(()=>{window.SpeechRecognition=window.webkitSpeechRecognition=undefined});
- await bot.click();await phrase(lines.start.unavailable);
- await idle();
+ await page.waitForFunction(()=>document.getElementById('toast').textContent.includes('microphone'));
+ assert.deepEqual(await page.evaluate(()=>[deniedCalls,mix.flights]),[1,before]);
+ assert.equal(await bot.getAttribute('aria-pressed'),'false');
  await page.evaluate(()=>{
-  window.webkitSpeechRecognition=class {start(){probe.starts++;probe.current=this}abort(){probe.aborts++;probe.current=null}};
+  navigator.mediaDevices.getUserMedia=()=>new Promise(resolve=>window.late=resolve);
  });
- await bot.click();await state('listening');
- console.log('Robot greeting, simulated speech, turn-taking, denial, keyboard, repeat click, unsupported and prefixed API passed');
+ await bot.click();
+ assert.equal(await bot.getAttribute('aria-pressed'),'true');
+ await bot.click();
+ await page.evaluate(()=>{late({getTracks:()=>[{stop(){window.stopped=true}}]})});
+ await page.waitForFunction(()=>window.stopped);
+ assert.equal(await bot.getAttribute('aria-pressed'),'false');
+ assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/gravity/listen/')).length),0);
+ console.log('Robot denial, no permission retry and cancellation during permission prompt passed');
 }
 async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true});
@@ -188,6 +161,8 @@ async function run(){
    await page.goto(base);
    await page.waitForSelector('#arrival',{state:'hidden'});
    await page.waitForSelector('#meet:not([hidden])');
+   assert.equal(await page.locator('#home .orbit-links,#home a[href="#guestbook"],#home a[href="#meet"]').count(),0);
+   assert.equal(await page.locator('#tabs a[href="#meet"],#contact #guestbook').count(),2);
    const sound=page.locator('#sound');
    assert.equal(await page.locator('#bar button').count(),1);
    assert.equal(await page.locator('#motion,#soundlabel').count(),0);
@@ -325,7 +300,7 @@ async function run(){
      await page.waitForTimeout(820);
      if(i===3)await checkRobot(page);
      if(i===4){
-      assert.ok(await page.evaluate(()=>!probe.current&&!document.getElementById('bot').dataset.voice));
+      assert.ok(await page.evaluate(()=>!document.getElementById('bot').dataset.voice));
       console.log('Robot navigation shutdown passed');
      }
     }

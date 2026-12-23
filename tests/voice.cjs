@@ -1,0 +1,90 @@
+// Chrome's input device supplies a synthetic spoken WAV, never a physical mic.
+// Exercise getUserMedia, the worklet, worker, local English model and audio output.
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright-core');
+const replies = require('../gravity/robot-replies.json');
+const base = 'http://127.0.0.1:8000/index.html#about';
+
+async function run() {
+ const browser = await chromium.launch({channel:'chrome',headless:true,args:[
+  '--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',
+  '--use-file-for-fake-audio-capture='+process.argv[2]+'%noloop'
+ ]});
+ try {
+  const page = await browser.newPage({viewport:{width:1280,height:800}});
+  const errors=[];
+  page.on('pageerror',e=>{console.log('Robot error',e.message);errors.push(e.message)});
+  page.on('console',m=>{ if (/^(Robot|ASR) /.test(m.text())||m.type()==='error'&&!m.text().includes('ERR_FAILED')) console.log(m.text().slice(0,240)) });
+  page.on('requestfailed',r=>{if(r.url().includes('gravity/'))console.log('ASR failed request',r.url())});
+  await page.route('**/*',r=>{
+   const url=new URL(r.request().url());
+   if(url.hostname==='127.0.0.1' || url.protocol==='data:' || url.protocol==='blob:')return r.continue();
+   if(url.hostname==='api.github.com')return r.fulfill({json:[]});
+   return r.abort();
+  });
+  await page.addInitScript(()=>{
+   window.testTracks=[];
+   window.spoken=[];
+   window.chimes=[];
+   const capture=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+   navigator.mediaDevices.getUserMedia=async options=>{
+    const stream=await capture(options);
+    testTracks.push(...stream.getTracks());
+    return stream;
+   };
+   const osc=AudioContext.prototype.createOscillator;
+   AudioContext.prototype.createOscillator=function(){
+    const o=osc.call(this),ramp=o.frequency.exponentialRampToValueAtTime.bind(o.frequency);
+    o.frequency.exponentialRampToValueAtTime=(hz,t)=>{chimes.push(hz);return ramp(hz,t)};
+    return o;
+   };
+  });
+  await page.goto(base);
+  await page.waitForSelector('#arrival',{state:'hidden'});
+  const button = page.locator('#bot');
+  await button.waitFor();
+  assert.deepEqual(await page.evaluate(()=>[testTracks.length,chimes.length,!!window.Vosk]),[0,0,false]);
+  await page.evaluate(()=>{
+   const bot=document.getElementById('bot'), status=document.getElementById('botStatus');
+   const toast=document.getElementById('toast');
+   const start=performance.now();
+   const log=msg=>console.log('Robot '+((performance.now()-start)/1000).toFixed(1)+'s '+msg);
+   const answer=window.robotAnswer;
+   window.robotAnswer=(q,m)=>{const result=answer(q,m);console.log('ASR fixture',q,'->',result);return result};
+   new MutationObserver(()=>{
+    if(bot.dataset.voice==='speaking') spoken.push(status.textContent);
+    log(String(bot.dataset.voice)+' '+status.textContent)
+   }).observe(bot,{attributes:true,attributeFilter:['data-voice']});
+   new MutationObserver(()=>{if(toast.textContent)log('error '+toast.textContent)}).observe(toast,{childList:true});
+  });
+  await button.click();
+  const listening=()=>page.waitForFunction(()=>document.getElementById('bot').dataset.voice==='listening',null,{timeout:9000});
+  await listening();
+  assert.equal(await page.evaluate(()=>testTracks[0].readyState),'live');
+  assert.deepEqual(await page.evaluate(()=>chimes),[523.25,1046.5,783.99,1567.98]);
+  await page.waitForTimeout(24000);
+  assert.equal(await button.getAttribute('aria-pressed'),'true','silence must not time out');
+  assert.equal(await page.evaluate(()=>testTracks[0].readyState),'live');
+  console.log('Robot stayed active through silence');
+  await page.waitForTimeout(19500);
+  const said=await page.evaluate(()=>spoken);
+  console.log('Robot answers',JSON.stringify(said));
+  await button.click();
+  assert.equal(await button.getAttribute('aria-pressed'),'false');
+  assert.deepEqual(await page.evaluate(()=>[testTracks[0].readyState,...chimes.slice(-4)]),['ended',659.25,1318.5,392,784]);
+  await button.click();
+  await listening();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(()=>testTracks[1].readyState),'ended');
+  await button.click();
+  await listening();
+  await page.locator('#tabs a[href="#contact"]').click();
+  await page.waitForSelector('#contact:not([hidden])');
+  assert.deepEqual(await page.evaluate(()=>testTracks.map(t=>t.readyState)),['ended','ended','ended']);
+  console.log('Robot distinct start/stop chimes, click, Escape, navigation and track cleanup passed');
+  assert.deepEqual(said,[replies.profile.hobbies,replies.profile.projects,replies.profile.skills]);
+  assert.deepEqual(errors,[]);
+  console.log('Robot real English recognition, unrelated speech and follow-up checks passed');
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

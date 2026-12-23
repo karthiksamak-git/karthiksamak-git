@@ -3,7 +3,6 @@ on:
   push:
     branches: [portfolio-lorenz]
     paths:
-      - '.github/workflows/robot-voice.yml'
       - 'tools/robot_voice.py'
       - 'tools/robot_model.sh'
       - 'gravity/robot-replies.json'
@@ -34,32 +33,3 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 1
-  bundle:
-    needs: prepare
-    if: github.repository == 'karthiksamak-git/karthiksamak-git' && github.ref == 'refs/heads/portfolio-lorenz'
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: robot-speech
-          path: ${{ runner.temp }}/speech
-      - name: Save only the static speech files to the portfolio source branch
-        run: |
-          set -euo pipefail
-          files=(listen/vosk-0.0.8.js listen/en-us-0.15.tar.gz voice/start.json voice/profile.json voice/builds.json voice/tools.json)
-          mkdir -p gravity/listen
-          for path in "${files[@]}"; do
-            install -m 0644 "$RUNNER_TEMP/speech/$path" "gravity/$path"
-          done
-          echo 'ffcdf273af2ae57b59e7cb15d7932a7aaac6854cf45295903faddb9baca48cf2  gravity/listen/en-us-0.15.tar.gz' | sha256sum -c -
-          echo '29504515526e974f4cb053cf08811c4de5fb2a74007c0a5a957db50eaa8d5d0c  gravity/listen/vosk-0.0.8.js' | sha256sum -c -
-          for path in "${files[@]}"; do git add -- "gravity/$path"; done
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Bundle the verified local English model and male replies'
-          git push origin HEAD:refs/heads/portfolio-lorenz

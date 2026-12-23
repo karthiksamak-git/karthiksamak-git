@@ -105,7 +105,34 @@ function portfolioInstruments(ctx) {
     note(flight, crest + .046, f * .75, .036, .027, length * .62);
   }
 
-  return { phrase, hover, travel, cancelFlight,
+  // Engine, fly-by and a resolving chord. All use the same opt-in mixer.
+  function rocket(back, length) {
+    cancelFlight();
+    const t = ctx.currentTime, peak = t + .62 * length;
+    const dir = back ? -1 : 1, f = back ? hz(57) : hz(60);
+    flight = ctx.createGain();
+    flight.connect(stereo(-.26 * dir, .23 * dir, length * .67));
+    const wind = ctx.createBufferSource(), tone = ctx.createBiquadFilter(), env = ctx.createGain();
+    wind.buffer = air;
+    wind.loop = true;
+    tone.type = 'lowpass';
+    tone.Q.value = .55;
+    tone.frequency.setValueAtTime(90, t);
+    tone.frequency.exponentialRampToValueAtTime(490, t + length * .18);
+    tone.frequency.exponentialRampToValueAtTime(2850, peak);
+    tone.frequency.exponentialRampToValueAtTime(160, t + length * .92);
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(.62, t + length * .14);
+    env.gain.linearRampToValueAtTime(.27, peak);
+    env.gain.exponentialRampToValueAtTime(.0001, t + length * .93);
+    wind.connect(tone);tone.connect(env);env.connect(flight);
+    wind.start(t);wind.stop(t + length);
+    note(flight, t, f / 2, .155, length * .14, length * .62, f / 6);
+    note(flight, t + length * .24, f * 1.5, .054, length * .37, length * .53, f / 3);
+    [1,1.5,2].forEach((k,i)=>note(flight, peak + i * .117, f * k, .048, .09, length * .34));
+  }
+
+  return { phrase, hover, travel, cancelFlight, rocket,
     duck(on) { output.gain.setTargetAtTime(on ? .072 : .54, ctx.currentTime, .07) },
     fade() { output.gain.setTargetAtTime(0, ctx.currentTime, .009) }
   };

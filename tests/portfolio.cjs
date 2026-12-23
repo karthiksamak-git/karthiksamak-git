@@ -217,6 +217,8 @@ async function run(){
     await buttons.nth(2).tap();
     await page.waitForSelector('#meet:not([hidden])');
     await page.waitForTimeout(950);
+    await page.locator('#launchCopy .skillsJump').click();
+    await page.waitForTimeout(900);
     await page.locator('#world').tap();
     await verifyGlobe();
     const g=await page.locator('#globeFrame').boundingBox(),cx=g.x+g.width*.5,cy=g.y+g.height*.5;
@@ -249,6 +251,8 @@ async function run(){
     }
     await page.mouse.move(10,180);await page.waitForTimeout(460);
     assert.deepEqual(await box(page),before,'dock should return to rest');
+    await page.locator('#launchCopy .skillsJump').click();
+    await page.waitForTimeout(900);
     await page.locator('#world').click();
     await page.waitForSelector('#meet.atlasMode');
     await page.waitForTimeout(900);

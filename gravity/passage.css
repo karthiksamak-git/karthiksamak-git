@@ -1,0 +1,76 @@
+/* A single skills atlas is shared by both sides of the crossing. */
+#meet{overflow:clip}
+#constellation{min-height:100svh;width:100%;position:relative;isolation:isolate}
+#passage{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:max(590px,100svh);background:#040506;padding:calc(var(--bar) + 16px) var(--side) calc(112px + env(safe-area-inset-bottom))}
+.vista,.vista img,.vista:after,#starLane{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vista{z-index:-3;background:radial-gradient(ellipse at 78% 60%,#1a2024,transparent 55%)}
+.vista img{object-fit:cover;object-position:67% 49%}
+#farEarth{opacity:0}
+#passage.arrived #nearEarth{opacity:0}
+#passage.arrived #farEarth{opacity:1}
+.vista:after{content:'';background:linear-gradient(90deg,#050608ce 0%,#05060877 26%,transparent 58%),linear-gradient(0deg,var(--bg),#08090a30 16%,transparent 36%)}
+#starLane{z-index:-2}
+#orbiter{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:-1;transform-origin:center;will-change:transform;contain:layout paint size}
+#orbiter canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#shipHit{position:absolute;top:0;left:0;background:none;z-index:1;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:45%;touch-action:manipulation}
+#passage.arrived:not(.crossing) :is(#orbiter,#shipHit),#passage.crossing #shipHit{display:none}
+.passageCopy{position:relative;z-index:2;width:max-content;max-width:51vw;transition:opacity .34s ease,transform .6s cubic-bezier(.21,.71,.17,1)}
+.passageCopy h2{font-size:clamp(54px,min(7.78vw,12.1vh),158px);line-height:1.02;letter-spacing:-.069em;margin:24px 0 0}
+.passageCopy h2 em{font-size:1.09em;letter-spacing:-.045em;white-space:nowrap}
+#arrivalCopy h2{font-size:clamp(64px,min(8.6vw,13.4vh),160px)}
+.earthTime{display:flex;align-items:center;gap:14px;color:var(--muted);margin-top:22px;font-size:16px}
+.earthTime time{padding-left:14px;border-left:1px solid var(--edge);font:13px/1.2 Plex,monospace;font-variant-numeric:tabular-nums}
+.passageActions{display:flex;align-items:center;gap:clamp(22px,2.4vw,44px);margin-top:clamp(30px,5.5vh,70px)}
+.passageActions button{min-height:50px;white-space:nowrap}
+.passageActions .cta{gap:12px}
+#ignite{padding:15px 25px 15px 21px;box-shadow:0 0 0 1px #d9ff7320,0 6px 44px #d9ff730c;transition:box-shadow .32s,transform .32s,background .25s}
+#ignite:is(:hover,:focus-visible){box-shadow:0 0 0 5px #dafc7512,0 0 42px #d9ff733b;transform:translateY(-3px)}
+#ignite:active{transform:scale(.965)}
+#ignite svg{width:21px;height:21px;transform:none}
+#ignite:hover svg{transform:translateY(-1px) rotate(-8deg)}
+.passageActions .quiet{color:var(--ink);font-size:15px;gap:10px}
+.passageActions .quiet:hover,.returnTrip:hover{color:var(--acid)}
+.skillsJump svg{transform:rotate(90deg)}
+.skillsJump:hover svg{transform:translateY(3px) rotate(90deg)}
+.returnTrip svg,.returnTrip:hover svg{transform:rotate(180deg)}
+#returnFromSkills{display:none;font-size:14px;color:var(--muted);gap:8px}
+#meet.parallel:not(.atlasMode) #returnFromSkills{display:flex;margin-top:12px}
+#returnFromSkills:hover{color:var(--acid)}
+#passage.crossing .passageCopy{opacity:0;transform:translateY(12px) scale(.96);pointer-events:none}
+#skipTrip{position:absolute;right:var(--side);top:calc(var(--bar) + 8px);z-index:4;display:inline-flex;gap:8px;align-items:center;padding:9px 14px;min-height:44px;border:1px solid #fff3;border-radius:100px;background:#08090aa8;font:500 13px/1 Space,Arial,sans-serif}
+#skipTrip svg{width:17px;height:17px}
+#skipTrip:hover{color:var(--acid)}
+body.inFlight{overflow:hidden;overscroll-behavior:none}
+body.inFlight #tabs{opacity:0;pointer-events:none}
+@media(min-width:801px) and (max-aspect-ratio:5/4){
+ .vista img{object-position:62% 50%}
+ .vista:after{background:linear-gradient(90deg,#040506eb,transparent 77%),linear-gradient(0deg,var(--bg),transparent 28%)}
+}
+@media(max-width:800px){
+ #passage{min-height:max(680px,100svh);align-items:end;justify-content:center;padding:0 var(--side) calc(116px + env(safe-area-inset-bottom))}
+ .vista{bottom:auto;height:70%}
+ .vista img{object-position:75% 50%}
+ #farEarth{object-position:82% 50%}
+ .vista:after{background:linear-gradient(0deg,#040506 1%,#040506b3 14%,transparent 47%)}
+ #passage:after{content:'';position:absolute;inset:auto 0 0;height:12%;z-index:-3;background:linear-gradient(0deg,var(--bg),transparent)}
+ .passageCopy{text-align:center;max-width:100%}
+ .passageCopy .kicker,.passageActions,.earthTime{justify-content:center}
+ .passageCopy h2,#arrivalCopy h2{font-size:clamp(45px,min(12.3vw,7.6svh),74px);margin-top:14px;line-height:1.01}
+ .passageActions{margin-top:24px;gap:clamp(18px,6vw,30px)}
+ .passageActions button{min-height:46px}
+ .passageActions .quiet,.passageActions .cta{font-size:14px;gap:8px}
+ #ignite{padding:12px 17px}
+ .earthTime{margin-top:12px;font-size:14px}
+ #meet.parallel:not(.atlasMode) #returnFromSkills{margin-inline:auto}
+}
+@media(max-width:360px){.passageActions{gap:12px}.passageActions .quiet,.passageActions .cta{font-size:13px}#ignite{padding-inline:13px}.passageCopy h2{font-size:12vw}}
+@media(max-height:690px) and (max-width:800px){#passage{min-height:max(583px,100svh);padding-bottom:100px}.passageActions{margin-top:16px}.passageCopy h2,#arrivalCopy h2{font-size:clamp(38px,11.6vw,55px)}}
+@media(max-height:580px) and (min-width:650px){#passage{min-height:max(430px,100svh);padding:76px var(--side) 90px;align-items:center;justify-content:start}.passageCopy{max-width:52%;text-align:left}.passageCopy .kicker,.passageActions,.earthTime{justify-content:start}.passageCopy h2,#arrivalCopy h2{font-size:clamp(43px,7.7vw,65px);margin-top:12px}.passageActions{margin-top:18px}.vista{height:100%}.vista:after{background:linear-gradient(90deg,#040506dd,transparent 62%),linear-gradient(0deg,var(--bg),transparent 23%)}}
+
+#passage .passageActions svg,#returnFromSkills svg{transition:transform .25s ease}
+#passage :is(.skillsJump,.returnTrip) svg,#returnFromSkills svg{width:17px;height:17px}
+#passage .skillsJump:hover svg{transform:translateY(3px) rotate(90deg)}
+#passage .returnTrip:hover svg,#returnFromSkills:hover svg{transform:translateX(-3px) rotate(180deg)}
+#passage{overflow-anchor:none}
+#constellation{overflow-anchor:none}
+@media(prefers-reduced-motion:reduce){#passage *,#constellation *{transition:none!important}}

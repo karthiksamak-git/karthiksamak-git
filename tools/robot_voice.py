@@ -1,4 +1,4 @@
-"""Build small, original robot replies with CMU Flite, then encode mono MP3s.
+"""Build small, original robot replies with the CMU Flite RMS male voice, then encode mono MP3s.
 Run from the project root with Python 3, flite and lame installed.
 The web player needs only the JSON packs. Do not feed visitor audio into this tool.
 """
@@ -16,7 +16,8 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'gravity' / 'voice'
 PRONOUNCE = {
-    'Karthik': 'Kaarthik', 'Jyothy': 'Jyoti', 'Bengaluru': 'Bengalooru',
+    'EventHub': 'Event Hub', 'CareerVerse': 'Career Verse', 'GitSkill': 'Git Skill',
+    'Karthik': 'Kaarthik', 'Samak': 'Sumuck', 'Jyothy': 'Jyoti', 'Bengaluru': 'Bengalooru',
     'AI': 'A I', 'AWS': 'A W S', 'QR': 'Q R', 'TCS': 'T C S',
     'NPTEL': 'N P T E L', '3D': 'three D', 'SQL': 'S Q L', 'ONNX': 'Onnix',
     'API': 'A P I', 'UI': 'U I', 'JS': 'J S', 'IQ': 'I Q', 'SURE': 'Sure',
@@ -29,7 +30,7 @@ PRONOUNCE = {
 def render(line, temp):
     text = re.sub(r'\b\w+\b', lambda m: PRONOUNCE.get(m[0], m[0]), line)
     raw, voiced, mp3 = (temp / f for f in ('plain.wav', 'bot.wav', 'speech.mp3'))
-    subprocess.run(['flite', '-voice', 'slt', '-set', 'duration_stretch=1.10',
+    subprocess.run(['flite', '-voice', 'rms', '-set', 'duration_stretch=0.94',
                     '-t', text, '-o', raw], check=True)
     with wave.open(str(raw), 'rb') as stream:
         assert stream.getnchannels() == 1 and stream.getsampwidth() == 2
@@ -39,12 +40,12 @@ def render(line, temp):
     active = [i for i, v in enumerate(source) if abs(v) > 90]
     start = max(0, active[0] - int(hz * .055))
     source = source[start:active[-1] + int(hz * .11)]
-    # A short metallic double and a very light ring modulator on a higher voice.
+    # A short metallic double and a very light ring modulator on the male voice.
     lag = int(hz * .011)
     samples = []
     for i, v in enumerate(source):
         phase = 2 * math.pi * i / hz
-        voice = v * (.82 + .21 * math.sin(phase * 38) + .06 * math.sin(phase * 76))
+        voice = v * (.8 + .27 * math.sin(phase * 43) + .075 * math.sin(phase * 86))
         if i >= lag:
             voice += .22 * source[i - lag]
         if i >= 3 * lag:
@@ -53,7 +54,7 @@ def render(line, temp):
     scale = 1.52 / max(map(abs, samples))
     data = array.array('h', (int(28200 * math.tanh(x * scale)) for x in samples))
     with wave.open(str(voiced), 'wb') as dest:
-        dest.setparams((1, 2, round(hz * 1.165), 0, 'NONE', ''))
+        dest.setparams((1, 2, round(hz * 0.965), 0, 'NONE', ''))
         dest.writeframes(data.tobytes())
     subprocess.run(['lame','--silent','--noreplaygain','--resample','16','-b','32',
                     '-m','m',str(voiced),str(mp3)], check=True)

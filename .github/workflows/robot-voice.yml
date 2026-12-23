@@ -1,31 +1,38 @@
-name: Render portfolio robot
+name: Build robot speech files
 on:
   push:
     branches: [portfolio-lorenz]
     paths:
       - 'tools/robot_voice.py'
+      - 'tools/robot_model.sh'
       - 'gravity/robot-replies.json'
+      - '.github/workflows/robot-voice.yml'
 permissions:
   contents: read
 jobs:
-  render:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
-    strategy:
-      matrix:
-        pack: [start, profile, builds, tools]
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install speech renderer
+      - name: Prepare the on-device recognizer
+        run: bash tools/robot_model.sh
+      - name: Generate the RMS voice clips
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends flite lame
-      - name: Synthesize public replies
-        run: python3 tools/robot_voice.py ${{ matrix.pack }}
+          flite -lv
+          python3 tools/robot_voice.py
+          python3 -c "import json; print(json.load(open('gravity/voice/profile.json'))['bio'])" | fold -b -w 4200 | sed 's/^/Preview /'
       - uses: actions/upload-artifact@v4
         with:
-          name: robot-${{ matrix.pack }}
-          path: gravity/voice/${{ matrix.pack }}.json
+          name: robot-speech
+          path: |
+            gravity/voice/*.json
+            gravity/listen/vosk-0.0.8.js
+            gravity/listen/en-us-0.15.tar.gz
+          compression-level: 0
+          if-no-files-found: error
           retention-days: 1

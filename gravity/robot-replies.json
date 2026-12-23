@@ -1,18 +1,10 @@
 {
   "start": {
-    "hi": "Hi! What would you like to know about Karthik?",
-    "bye": "Bye! Thanks for visiting.",
-    "hello": "Hello again! What's your question?",
-    "who": "I'm Karthik's little robot.",
-    "fine": "All circuits happy! How are you?",
+    "hello": "Hi!",
+    "who": "I'm Karthik's robot.",
     "thanks": "You're welcome!",
-    "help": "Ask about his projects, skills, hobbies, or certificates.",
-    "unknown": "I don't know that one. Try asking about his work.",
-    "ask": "Which project do you mean?",
-    "denied": "I need microphone access to hear you.",
-    "unavailable": "Hi! This browser can't hear questions. Try Chrome.",
-    "retry": "I couldn't hear you. Tap me to try again.",
-    "private": "I only share what's on Karthik's portfolio."
+    "help": "Ask about his projects, skills, or experience.",
+    "ask": "Which project?"
   },
   "profile": {
     "bio": "Karthik is a software developer in Bengaluru. He builds apps and AI tools.",

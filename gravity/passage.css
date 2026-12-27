@@ -43,7 +43,7 @@ body[data-active=meet] #bar{background:linear-gradient(#08090acf,transparent)!im
 @media(max-height:680px){#ignite{height:47px;bottom:calc(105px + env(safe-area-inset-bottom))}}
 @media(max-height:520px) and (orientation:landscape){
  body[data-active=meet] #bar{height:54px}
- #ignite{height:43px;min-width:130px;font-size:15px;bottom:calc(94px + env(safe-area-inset-bottom))}
+ #ignite{height:43px;min-width:130px;font-size:15px;bottom:calc(111px + env(safe-area-inset-bottom))}
  #meet:not(.atlasMode) #constellation{grid-template-columns:40fr 60fr;gap:0;padding:58px 4vw 98px;text-align:left}
  #meet:not(.atlasMode) .meetCopy{display:block}
  #meet .kicker{justify-content:start}

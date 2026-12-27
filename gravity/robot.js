@@ -228,12 +228,12 @@ async function localAnswer(question,lines,signal){
   finally{model?.destroy()}
 }
 
-function bindRobot(button, status, notify, duck) {
+function bindRobot(button, status, notify, duck, answers = []) {
   const url = file => new URL('./gravity/' + file, document.baseURI).href;
   const cue = document.getElementById('voiceCue');
   const caption = document.getElementById('voiceState');
   function label(text, accessible = text) {
-    if (caption) caption.textContent = text;
+    if (caption) {caption.textContent=text;caption.toggleAttribute("data-answer",text.length>36)}
     status.textContent = accessible;
   }
   function show(state, text, accessible) {
@@ -471,6 +471,8 @@ function bindRobot(button, status, notify, duck) {
       if (!text && !hasVoice) return;
       const words = result?.result || [];
       const confidence = words.length ? words.reduce((sum,w) => sum + w.conf, 0) / words.length : 1;
+      const custom=text && confidence>=.42 && answers.find(a=>normalizeSpeech(a.question)===normalizeSpeech(text));
+      if(custom){reply(s,'start.unknown',text,custom.answer);return}
       const id = greeting ? robotAnswer('hi', s.memory)
         : text && confidence >= .27 ? robotAnswer(text, s.memory) : '';
       if (id) reply(s, id);
@@ -503,7 +505,7 @@ function bindRobot(button, status, notify, duck) {
     speech.speak(line);
     return true;
   }
-  async function reply(s, id, question='') {
+  async function reply(s, id, question='',customAnswer='') {
     if(active!==s||s.busy||!s.rec)return;
     // Keep the same microphone track, suppressing the speaker's own output.
     releaseRetry(s);
@@ -528,7 +530,7 @@ function bindRobot(button, status, notify, duck) {
         const deadline=setTimeout(()=>ctrl.abort(),6000);
         let answer;
         try{
-          answer=await Promise.race([localAnswer(question,lines,ctrl.signal),new Promise(resolve=>ctrl.signal.addEventListener('abort',()=>resolve(''),{once:true}))]);
+          answer=customAnswer||await Promise.race([localAnswer(question,lines,ctrl.signal),new Promise(resolve=>ctrl.signal.addEventListener('abort',()=>resolve(''),{once:true}))]);
         }finally{clearTimeout(deadline);s.thinking=null}
         if(active!==s)return;
         if(answer){

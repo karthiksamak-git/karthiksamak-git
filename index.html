@@ -9,14 +9,15 @@
 <link rel="stylesheet" href="./gravity/fonts.css">
 <link rel="modulepreload" href="./gravity/three.module.min.js">
 <link rel="stylesheet" href="./gravity/threeui/threeui.css">
-<link rel="stylesheet" href="./gravity/station.css?v=1">
-<script defer src="./gravity/feedback.js?v=1"></script>
+<link rel="stylesheet" href="./gravity/station.css?v=2">
+<script defer src="./gravity/visitor.js?v=1"></script>
+<script defer src="./gravity/feedback.js?v=2"></script>
 <script defer src="./gravity/gsap.min.js"></script>
 <script defer src="./gravity/universe.js?v=robo-1"></script>
 <script defer src="./gravity/sound.js?v=flight-1"></script>
 <script defer src="./gravity/vessel.js?v=1"></script>
 <script defer src="./gravity/passage.js?v=ascent1"></script>
-<script defer src="./gravity/robot.js?v=reply1"></script>
+<script defer src="./gravity/robot.js?v=reply2"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -457,7 +458,7 @@ body.paused #tabs{--peak:12px}
 .roleLine i{width:.5em;height:.5em;flex:none;box-shadow:0 0 15px #d9ff7352}
 
 </style>
-<link rel="stylesheet" href="./gravity/passage.css?v=ascent1">
+<link rel="stylesheet" href="./gravity/passage.css?v=ascent2">
 </head>
 <body data-active="home">
 <div id="arrival" hidden>
@@ -1156,6 +1157,38 @@ function split(el){
 function title(id,text){
  let a=text.trim().replace(/[.]$/,'').split(' '),word=a.pop();$(id).replaceChildren(a.length?a.join(' ')+' ':'',node('em',word),node('b','.'))
 }
+// Runtime content is public JSON. The private draft and publishing controls live elsewhere.
+const flags=cfg.motion;
+function decorate(selector,label){
+ if(!label)return;
+ const el=document.querySelector(selector),words=label.trim().replace(/[.]$/,'').split(/\s+/),last=words.pop();
+ el.replaceChildren(words.length?words.join(' ')+' ':'',node('em',last),node('b','.'))
+}
+function dock(id,label){
+ if(!label)return;
+ const link=document.querySelector('#tabs a[href="#'+id+'"]');
+ link.setAttribute('aria-label',label);link.querySelector('.dock-name').textContent=label
+}
+dock('home',site.homeLink);dock('meet',site.meetLink);
+document.querySelector('#tabs a[href="#meet"]').hidden=flags.showMeet===false;
+if(cfg.meet){
+ decorate('#meetTitle .inOrbit',cfg.meet.orbitTitle);
+ decorate('#meetTitle .inAtlas',cfg.meet.atlasTitle);
+ $('ignite').lastChild.textContent=cfg.meet.launchLabel;
+ $('returnFromSkills').lastChild.textContent=cfg.meet.returnLabel
+}
+decorate('#boothTitle',contact.boothTitle);
+if(contact.ratingTitle)$('logbook').querySelector('legend').textContent=contact.ratingTitle;
+if(contact.messageLabel)$('logbook').querySelector('label[for=feedbackNote]').textContent=contact.messageLabel;
+if(contact.prompt)$('feedbackNote').placeholder=contact.prompt;
+if(contact.guestbookTitle)$('guestbook').querySelector('h3').textContent=contact.guestbookTitle;
+for(const [id,key] of Object.entries({cloudLayer:'clouds',botCard:'showRobot',booth:'showBooth',guestbook:'showGuestbook',crowd:'showCrowd',sound:'sound'}))$(id).hidden=flags[key]===false;
+for(const s of sections){
+ const label=document.querySelector('#'+s.anchor+' .kicker');
+ if(label&&s.label)label.replaceChildren(node('i'),s.label);
+}
+if(typeof occasionalVisitor==='function')occasionalVisitor({visitors:flags.visitors!==false});
+
 arrival.stage(26,'Preparing the portfolio…');
 $('first').textContent=hero.first;$('last').textContent=hero.last;
 $('name').setAttribute('aria-label',hero.first+' '+hero.last);
@@ -1185,7 +1218,8 @@ $('copy').onclick=async()=>{
 };
 // The name's letter magnets stay intact. Only the role can break apart.
 const role=$('role'),shards=$('roleDust'),dust=shards.getContext('2d');
-const roles=[hero.role,'Full Stack Developer','ML Engineer','Android Developer','Generative AI Developer'];
+const roles=[hero.role,...(hero.otherRoles??'Full Stack Developer · ML Engineer · Android Developer · Generative AI Developer').split('·').map(r=>r.trim()).filter(Boolean)];
+$('allRoles').textContent=roles.join(', ');
 let currentRole=0,roleTimer=0,roleFrame=0,changing=false;
 function scheduleRole(){
  clearTimeout(roleTimer);
@@ -1242,9 +1276,10 @@ document.addEventListener('visibilitychange',()=>{if(changing&&document.hidden)s
 const hidden=new Set(sections.filter(s=>!s.visible).map(s=>s.anchor));
 for(const s of sections){
  if(s.anchor==='experience'){$('experience').hidden=!s.visible;$('expTitle').textContent=s.title;continue}
- const a=document.querySelector('#tabs a[href="#'+s.anchor+'"]');if(a){a.hidden=!s.visible;const name=s.anchor==='contact'?'Contact':site[s.anchor+'Link'];if(name){a.querySelector('.dock-name').textContent=name;a.setAttribute('aria-label',name)}}
+ const a=document.querySelector('#tabs a[href="#'+s.anchor+'"]');if(a){a.hidden=!s.visible;const name=site[s.anchor+'Link'];if(name){a.querySelector('.dock-name').textContent=name;a.setAttribute('aria-label',name)}}
  title(s.anchor+'Title',s.title)
 }
+if(hidden.has('work')&&flags.showMeet===false)$('discover').hidden=true;
 if(hidden.has('work')){$('discover').href='#meet';$('discover').firstElementChild.textContent='Meet Me Here'}
 all('.gravity').forEach(split);
 function motion(){
@@ -1260,8 +1295,8 @@ reduce.onchange=()=>{paused=reduce.matches||!m.play;motion();cosmos?.state();if(
 // Navigation also works if the browser cannot load the sound module.
 const playSound=typeof bindPortfolioSound==='function'?bindPortfolioSound($('sound'),notice):null;
 if(!playSound)$('sound').hidden=true;
-const robot=typeof bindRobot==='function'
- ? bindRobot($('bot'),$('botStatus'),notice,on=>playSound?.('duck',on)) : null;
+const robot=flags.showRobot!==false&&typeof bindRobot==='function'
+ ? bindRobot($('bot'),$('botStatus'),notice,on=>playSound?.('duck',on),cfg.robot?.answers) : null;
 
 // The CPU still appears immediately and stays visible if WebGL is unavailable.
 function sketch(){
@@ -1394,7 +1429,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const arc=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // Five rotating orbital planes. Perspective depth changes the apparent
 // size and paint order of each planet. Buttons stay in logical tab order.
-const rings=cfg.orbits,space=$('skillsScene'),paths=$('tracks'),paint=paths.getContext('2d');
+const rings=cfg.orbits.map(group=>Array.isArray(group)?group:[group.label,group.color,group.skills.map(s=>[s.name,s.icon,s.initials||undefined])]),space=$('skillsScene'),paths=$('tracks'),paint=paths.getContext('2d');
 const tip=$('skillName'),stage=$('globeBox'),groups=$('groups'),planets=$('planets');
 const slots=[],legend=[];
 let chosenRing=-1,hovered=null,picked=null,tabbed=null,insideEarth=false,iconsRequested=false;
@@ -1747,6 +1782,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeEarth(
 // Artwork numbers are stable across reordering and title edits.
 const coverCache=new Map(),indexByCover=new WeakMap();
 async function artworkFor(project){
+ if(safe(project.coverUrl))return {url:safe(project.coverUrl),width:1080,height:720};
  const n=project.artwork;
  if(!Number.isInteger(n)||n<0||n>13)return null;
  const k=Math.floor(n/4);
@@ -1886,6 +1922,7 @@ function backupPerson(i){
 // Walk cycle adapted from the supplied crowd hero. The illustrations are decorative.
 const people=["381d6479-f5b5-49ca-82f3-474c87c62996","9df39fca-20db-4273-bf7e-488d04a13321","3c8ee64a-67b3-4a2c-84d5-c665c725e7c5","3ccafa92-f479-4885-a6fb-0af92993b7f6","735686b6-9bd5-4ab1-9fe6-59c50b5e2eb0","3f775475-8920-4f55-b7c1-16bf192a0b1f","b56ceaf5-7fb3-40a2-bb1a-d41c547c71ca","4bd0452d-b321-4488-b57a-0c52dc73ceb1","5d3553c5-a46f-4238-bcb5-02ff60b0f907","6669baf9-e6d8-476b-abd4-e3d52517aee8","2a2fffcb-9e4e-4610-a2ec-c2c334e29001","742a5c0b-c77f-4ab3-96eb-dbca387f5ff8","da0b3073-d6fd-46d2-a1f6-747fbfedf2b1","d9738cd5-9685-47c4-9eab-e004c4d83776","706557e0-8408-4b07-bcab-2968cf4c493e","45a054f3-181d-4746-983d-12be5078e2f0","38ab3806-883c-4868-9198-a1db96941d06","6a165ed6-e6e5-4695-9aff-bd2cd51c4b1e","c5d7e55b-3899-4297-8632-a5f6a186ac05","25b3470e-e046-42f5-9b36-591d37e72d28"];
 function crowd(){
+ if(flags.showCrowd===false)return;
  const count=mobile.matches?8:16;
  if($('crowd').children.length===count)return;
  $('crowd').replaceChildren();
@@ -1954,7 +1991,7 @@ function activate(next){
  if(next==='work'&&!$('cards').children.length)cards();
  cosmos?.change(next);
  if(next==='meet')wakeEarth();
- if(next==='contact'){crowd();if(Date.now()-loaded>60000&&!$('refresh').disabled)notes()}
+ if(next==='contact'){crowd();if(flags.showGuestbook!==false&&Date.now()-loaded>60000&&!$('refresh').disabled)notes()}
  const headline=next==='meet'?$(passage&&!$('passage').hidden?'launchTitle':'meetTitle'):$(next).querySelector('h1,h2');
  if(headline&&location.hash)headline.focus({preventScroll:true});
  scrollTarget();
@@ -2198,9 +2235,21 @@ Promise.allSettled([cosmos?.ready,firstPlanet,document.fonts?.ready]).then(()=>{
 });
 
 }
-document.addEventListener('DOMContentLoaded',()=>{
- const release=JSON.parse(document.getElementById('portfolio-content').textContent);
- gravitySite(release.content)
+// Fetch the current edition once per visit. Keep the embedded version for offline use.
+const editionURL=new URL('./gravity/edition.json',document.baseURI);
+editionURL.searchParams.set('v',String(Math.floor(Date.now()/60000)));
+const editionController=new AbortController();
+const editionTimeout=setTimeout(()=>editionController.abort(),3200);
+const editionRequest=fetch(editionURL,{cache:'no-store',credentials:'omit',signal:editionController.signal})
+ .then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(editionTimeout));
+document.addEventListener('DOMContentLoaded',async()=>{
+ const embedded=JSON.parse(document.getElementById('portfolio-content').textContent);
+ const saved=await editionRequest;
+ const data=saved?.content;
+ if(data?.hero&&data.motion&&data.site&&data.design&&data.orbits?.length===5&&Array.isArray(data.projects)){
+  document.documentElement.dataset.edition=saved.revision;
+  gravitySite(data)
+ }else gravitySite(embedded.content)
 });
 </script>
 </body>

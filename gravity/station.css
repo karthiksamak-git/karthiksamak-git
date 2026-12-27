@@ -46,3 +46,32 @@
  #logbook fieldset{margin-bottom:18px}
 }
 @media(max-width:365px){#logbook .actions{gap:13px;font-size:14px}.bezel div{width:17%}.noScreen{font-size:12px}}
+
+/* Keep the compose controls clear of the fixed dock at common phone sizes. */
+#logbook :is(textarea,button,input){scroll-margin-block:calc(var(--bar) + 12px) 132px}
+@media(max-width:560px){
+ #boothTitle{margin-bottom:18px}
+ .station{gap:21px}
+ .monitor{min-width:0;width:min(100%,max(298px,41svh));margin-inline:auto}
+ #boothScreen{aspect-ratio:1.23}
+ #logbook fieldset{margin-bottom:12px}
+ #logbook legend{float:left;line-height:44px;font-size:clamp(15px,4.4vw,18px)}
+ .stars{margin:0;justify-content:end}
+ .stars label{width:clamp(29px,9.15vw,44px);height:44px}
+ #ratingLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .logEntry{margin:6px 0 14px}
+ #feedbackNote{min-height:72px;height:75px;padding:9px 13px 0;line-height:1.37}
+ #charCount{padding:1px 13px 8px}
+ #delivery{margin-top:8px;font-size:13px}
+}
+#voiceState[data-answer]{white-space:normal;max-width:min(86vw,370px);text-align:center;overflow-wrap:anywhere}
+
+@media(max-width:360px) and (max-height:745px){
+ #boothTitle{font-size:32px;margin-bottom:11px}
+ #booth .station{gap:11px}
+ #boothScreen{aspect-ratio:1.4}
+ .bezel{height:26px}
+ #logbook fieldset{margin-bottom:4px}
+ #logbook .logEntry{margin-bottom:10px}
+ #feedbackNote{height:62px;min-height:62px}
+}

@@ -1,0 +1,727 @@
+{
+  "revision": "launch-1",
+  "content": {
+    "orbits": [
+      {
+        "label": "Languages",
+        "color": "#dfef96",
+        "skills": [
+          {
+            "name": "Python",
+            "icon": "python",
+            "initials": ""
+          },
+          {
+            "name": "Java",
+            "icon": "java",
+            "initials": ""
+          },
+          {
+            "name": "Kotlin",
+            "icon": "kotlin",
+            "initials": ""
+          },
+          {
+            "name": "C",
+            "icon": "c",
+            "initials": ""
+          },
+          {
+            "name": "C++",
+            "icon": "cplusplus",
+            "initials": ""
+          },
+          {
+            "name": "JavaScript",
+            "icon": "javascript",
+            "initials": ""
+          },
+          {
+            "name": "SQL",
+            "icon": "",
+            "initials": "SQL"
+          },
+          {
+            "name": "HTML",
+            "icon": "html5",
+            "initials": ""
+          },
+          {
+            "name": "CSS",
+            "icon": "css3",
+            "initials": ""
+          }
+        ]
+      },
+      {
+        "label": "Web & mobile",
+        "color": "#95e3d4",
+        "skills": [
+          {
+            "name": "React",
+            "icon": "react",
+            "initials": ""
+          },
+          {
+            "name": "Node.js",
+            "icon": "nodejs",
+            "initials": ""
+          },
+          {
+            "name": "Express.js",
+            "icon": "express",
+            "initials": "Ex"
+          },
+          {
+            "name": "Spring Boot",
+            "icon": "spring",
+            "initials": ""
+          },
+          {
+            "name": "Spring Data JPA",
+            "icon": "",
+            "initials": "JPA"
+          },
+          {
+            "name": "Flask",
+            "icon": "flask",
+            "initials": ""
+          },
+          {
+            "name": "Android",
+            "icon": "android",
+            "initials": ""
+          },
+          {
+            "name": "Jetpack Compose",
+            "icon": "jetpackcompose",
+            "initials": "JC"
+          },
+          {
+            "name": "WordPress",
+            "icon": "wordpress",
+            "initials": ""
+          },
+          {
+            "name": "Chart.js",
+            "icon": "chartjs",
+            "initials": ""
+          },
+          {
+            "name": "REST APIs",
+            "icon": "",
+            "initials": "API"
+          },
+          {
+            "name": "Map APIs",
+            "icon": "",
+            "initials": "Map"
+          }
+        ]
+      },
+      {
+        "label": "AI & data",
+        "color": "#b5caff",
+        "skills": [
+          {
+            "name": "Machine learning",
+            "icon": "",
+            "initials": "ML"
+          },
+          {
+            "name": "NumPy",
+            "icon": "numpy",
+            "initials": ""
+          },
+          {
+            "name": "pandas",
+            "icon": "pandas",
+            "initials": "pd"
+          },
+          {
+            "name": "scikit-learn",
+            "icon": "scikitlearn",
+            "initials": "sk"
+          },
+          {
+            "name": "Natural language processing",
+            "icon": "",
+            "initials": "NLP"
+          },
+          {
+            "name": "Hugging Face Transformers",
+            "icon": "huggingface",
+            "initials": "HF"
+          },
+          {
+            "name": "LangChain",
+            "icon": "",
+            "initials": "LC"
+          },
+          {
+            "name": "Pinecone",
+            "icon": "",
+            "initials": "PC"
+          },
+          {
+            "name": "Groq",
+            "icon": "",
+            "initials": "Gq"
+          },
+          {
+            "name": "RAG pipelines",
+            "icon": "",
+            "initials": "RAG"
+          },
+          {
+            "name": "Generative AI & LLMs",
+            "icon": "",
+            "initials": "AI"
+          },
+          {
+            "name": "Google AI Studio",
+            "icon": "",
+            "initials": "✦"
+          },
+          {
+            "name": "PyTorch",
+            "icon": "pytorch",
+            "initials": "PT"
+          }
+        ]
+      },
+      {
+        "label": "Cloud & databases",
+        "color": "#d7bafb",
+        "skills": [
+          {
+            "name": "Amazon Web Services",
+            "icon": "amazonwebservices",
+            "initials": "AWS"
+          },
+          {
+            "name": "Google Cloud",
+            "icon": "googlecloud",
+            "initials": "GC"
+          },
+          {
+            "name": "Oracle Cloud",
+            "icon": "oracle",
+            "initials": "OCI"
+          },
+          {
+            "name": "MongoDB",
+            "icon": "mongodb",
+            "initials": "M"
+          },
+          {
+            "name": "MySQL",
+            "icon": "mysql",
+            "initials": "My"
+          },
+          {
+            "name": "H2 Database",
+            "icon": "",
+            "initials": "H2"
+          },
+          {
+            "name": "Firebase",
+            "icon": "firebase",
+            "initials": "F"
+          },
+          {
+            "name": "Salesforce administration",
+            "icon": "salesforce",
+            "initials": "SF"
+          },
+          {
+            "name": "Apex basics",
+            "icon": "",
+            "initials": "Ax"
+          },
+          {
+            "name": "Salesforce Flow",
+            "icon": "",
+            "initials": "Fl"
+          },
+          {
+            "name": "Lightning Web Components",
+            "icon": "",
+            "initials": "LWC"
+          },
+          {
+            "name": "Docker",
+            "icon": "docker",
+            "initials": "D"
+          },
+          {
+            "name": "Apache Kafka",
+            "icon": "apachekafka",
+            "initials": "K"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "postgresql",
+            "initials": "Pg"
+          },
+          {
+            "name": "SQLite",
+            "icon": "sqlite",
+            "initials": "Sq"
+          },
+          {
+            "name": "Prisma",
+            "icon": "prisma",
+            "initials": "Pr"
+          }
+        ]
+      },
+      {
+        "label": "Tools & concepts",
+        "color": "#f2c598",
+        "skills": [
+          {
+            "name": "Git",
+            "icon": "git",
+            "initials": ""
+          },
+          {
+            "name": "GitHub & GitHub API",
+            "icon": "github",
+            "initials": "GH"
+          },
+          {
+            "name": "Maven",
+            "icon": "maven",
+            "initials": "Mv"
+          },
+          {
+            "name": "Visual Studio Code",
+            "icon": "vscode",
+            "initials": "VS"
+          },
+          {
+            "name": "Blender",
+            "icon": "blender",
+            "initials": "Bl"
+          },
+          {
+            "name": "Adobe Photoshop",
+            "icon": "photoshop",
+            "initials": "Ps"
+          },
+          {
+            "name": "Unity",
+            "icon": "unity",
+            "initials": "U"
+          },
+          {
+            "name": "Pygame",
+            "icon": "",
+            "initials": "Py"
+          },
+          {
+            "name": "Excel",
+            "icon": "",
+            "initials": "X"
+          },
+          {
+            "name": "PowerPoint",
+            "icon": "",
+            "initials": "P"
+          },
+          {
+            "name": "Object-oriented programming",
+            "icon": "",
+            "initials": "OOP"
+          },
+          {
+            "name": "Data structures & algorithms",
+            "icon": "",
+            "initials": "DSA"
+          },
+          {
+            "name": "Database management systems",
+            "icon": "",
+            "initials": "DB"
+          },
+          {
+            "name": "Operating systems",
+            "icon": "",
+            "initials": "OS"
+          },
+          {
+            "name": "Microservices",
+            "icon": "",
+            "initials": "µS"
+          },
+          {
+            "name": "Testing & debugging",
+            "icon": "",
+            "initials": "✓"
+          },
+          {
+            "name": "Responsive UI design",
+            "icon": "",
+            "initials": "UI"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "typescript",
+            "initials": "TS"
+          },
+          {
+            "name": "Next.js",
+            "icon": "nextjs",
+            "initials": "N"
+          },
+          {
+            "name": "SciPy",
+            "icon": "",
+            "initials": "Sci"
+          },
+          {
+            "name": "WebAssembly",
+            "icon": "wasm",
+            "initials": "WA"
+          }
+        ]
+      }
+    ],
+    "site": {
+      "pageTitle": "Karthik Samak · Portfolio",
+      "description": "Karthik Samak, software developer in Bengaluru. Explore machine learning experiments, scientific computing and full-stack applications.",
+      "homeLink": "Home",
+      "workLink": "Work",
+      "meetLink": "Meet Me Here",
+      "aboutLink": "About",
+      "contactLink": "Contact",
+      "footer": "© Karthik Samak"
+    },
+    "hero": {
+      "first": "Karthik",
+      "last": "Samak",
+      "role": "Software developer",
+      "summary": "I build machine learning tools, scientific simulations and full-stack apps.",
+      "city": "Bengaluru, IN",
+      "timeZone": "Asia/Kolkata",
+      "timeLabel": "IST",
+      "primary": "Explore work",
+      "secondary": "GitHub",
+      "profileUrl": "https://github.com/karthiksamak-git",
+      "showClock": true,
+      "otherRoles": "Full Stack Developer · ML Engineer · Android Developer · Generative AI Developer"
+    },
+    "design": {
+      "background": "#08090a",
+      "text": "#f3f0e7",
+      "accent": "#d9ff73",
+      "muted": "#aaaeb1",
+      "surface": "#141618",
+      "font": "Space Grotesk",
+      "nameSize": 100,
+      "buttonRadius": 50,
+      "cardRadius": 18,
+      "columns": 2
+    },
+    "motion": {
+      "play": true,
+      "speed": 100,
+      "angle": 24,
+      "tilt": 19,
+      "clouds": true,
+      "visitors": true,
+      "sound": true,
+      "showRobot": true,
+      "showCrowd": true,
+      "showBooth": true,
+      "showGuestbook": true,
+      "showMeet": true
+    },
+    "sections": [
+      {
+        "anchor": "work",
+        "title": "Selected work",
+        "label": "Project archive",
+        "visible": true
+      },
+      {
+        "anchor": "about",
+        "title": "About me",
+        "label": "Behind the code",
+        "visible": true
+      },
+      {
+        "anchor": "experience",
+        "title": "Experience",
+        "label": "Experience",
+        "visible": true
+      },
+      {
+        "anchor": "contact",
+        "title": "Let’s build together",
+        "label": "Contact",
+        "visible": true
+      }
+    ],
+    "gallery": {
+      "initialCount": 14,
+      "filters": true,
+      "all": "All",
+      "show": "View all",
+      "noun": "projects",
+      "less": "Show fewer",
+      "source": "View source",
+      "demo": "Open demo"
+    },
+    "projects": [
+      {
+        "title": "Sketch classifier",
+        "category": "AI & ML",
+        "summary": "Draw an item of clothing and classify it on your device.",
+        "detail": "A residual network trained on Fashion-MNIST runs locally in the browser as a 1.87 MB ONNX model. The recorded run reached 87.85% accuracy on 2,000 held-out images. Hand-drawn sketches are a different test.",
+        "stack": "PyTorch · ONNX · WebAssembly",
+        "sourceUrl": "https://github.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework",
+        "demoUrl": "https://dl-train-framework.vercel.app/playground",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework/6fae05e191dc1000fd92d2de8478eb9c80c146d8/docs/screenshots/playground.png",
+        "artwork": 0,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "EventHub",
+        "category": "Web",
+        "summary": "From ticket selection to QR admission.",
+        "detail": "Organizers publish events, check UPI payments and track attendance. Attendees select tickets and present a QR code at the door.",
+        "stack": "React · Express · Node.js · MongoDB",
+        "sourceUrl": "https://github.com/karthiksamak-git/EventHub",
+        "demoUrl": "https://event-hub-84xa.vercel.app/events",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/EventHub/958aea4e938b0a36e31be9b439071c880d04ef29/docs/screenshots/02-events.jpg",
+        "artwork": 1,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Numerical playground",
+        "category": "Science",
+        "summary": "Explore differential equations through interactive plots.",
+        "detail": "Compare numerical methods for differential equations, integration and optimization. Python and C++ implementations are checked against analytical solutions and SciPy. The browser runs TypeScript versions.",
+        "stack": "Python · C++17 · SciPy · Next.js",
+        "sourceUrl": "https://github.com/karthiksamak-git/Scientific-Computing-Numerical-Simulation-Platform",
+        "demoUrl": "https://scientific-computing-numerical-simu.vercel.app/playground",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/Scientific-Computing-Numerical-Simulation-Platform/ec3987242211099811b10ef0a9e110c5ab7a4a26/figures/ode_lorenz_attractor.png",
+        "artwork": 2,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Text to SQL",
+        "category": "AI & ML",
+        "summary": "How much does fine-tuning improve a small language model?",
+        "detail": "On 200 held-out questions, SmolLM2 matched the reference query results on synthetic SQLite tables 19.5% of the time without examples, 45.5% with three examples and 77.5% after LoRA fine-tuning.",
+        "stack": "Python · SmolLM2 · LoRA · SQLite",
+        "sourceUrl": "https://github.com/karthiksamak-git/LLM-Fine-Tuning-Evaluation-Pipeline",
+        "demoUrl": "https://llm-finetune-eval.vercel.app/results",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/LLM-Fine-Tuning-Evaluation-Pipeline/035be91a56106aa0cee350e50738a04baa1fba6e/figures/metrics_comparison.png",
+        "artwork": 3,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "RenewalIQ",
+        "category": "Web",
+        "summary": "Understand what changed in a customer’s health score.",
+        "detail": "Salesforce account teams can see which signals moved a score on a 0–100 scale. Apex rules create follow-up tasks when renewal risk rises. The demo uses fictional accounts.",
+        "stack": "Salesforce · Apex · Lightning Web Components",
+        "sourceUrl": "https://github.com/karthiksamak-git/renewaliq-salesforce",
+        "demoUrl": "",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/renewaliq-salesforce/211d972099744ba89fb3ef685015aadcad6238f2/docs/screenshots/command-center.png",
+        "artwork": 4,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Grama Waste Tracker",
+        "category": "Mobile",
+        "summary": "Track village waste collection and report dumping sites.",
+        "detail": "Drivers share their location, residents follow a vehicle on the map and administrators review and resolve reports.",
+        "stack": "Kotlin · Jetpack Compose · Firebase · Google Maps",
+        "sourceUrl": "https://github.com/karthiksamak-git/GramaWasteTracker",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 5,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "CareerVerse",
+        "category": "Web",
+        "summary": "Connect skill assessments with interview practice.",
+        "detail": "Engineering students can use their assessment results to plan learning milestones, try coding exercises, explore jobs and practice mock interviews.",
+        "stack": "Next.js · Prisma · PostgreSQL · Groq",
+        "sourceUrl": "https://github.com/karthiksamak-git/jit23_team49",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 6,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Model benchmarking",
+        "category": "AI & ML",
+        "summary": "Compare accuracy, speed and model size across classifiers.",
+        "detail": "The pipeline keeps training and test splits consistent and records runs in MLflow. An RBF support vector machine achieved 93.78% mean accuracy in the recorded four-dataset comparison.",
+        "stack": "Python · Scikit-learn · MLflow",
+        "sourceUrl": "https://github.com/karthiksamak-git/ML-Model-Benchmarking-Evaluation-Framework",
+        "demoUrl": "",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/ML-Model-Benchmarking-Evaluation-Framework/1da3fbd1a4583e23867801adfdf52209bc9d9377/figures/leaderboard_ci.png",
+        "artwork": 7,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "GitSkill Insights",
+        "category": "Web",
+        "summary": "Turn repository metadata into readable developer reports.",
+        "detail": "A command-line tool and web interface summarize language use, repository activity and collaboration. Reports export to HTML, Markdown and JSON.",
+        "stack": "TypeScript · Node.js · Express · GitHub API",
+        "sourceUrl": "https://github.com/karthiksamak-git/gitskill-insights",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 8,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Medical reference chatbot",
+        "category": "AI & ML",
+        "summary": "Search passages in a medical reference collection.",
+        "detail": "A retrieval experiment that uses semantic search to find PDF passages and supplies them to a language model. Generated answers are unverified and the demo is unsuitable for clinical decisions.",
+        "stack": "Flask · LangChain · Pinecone · Groq",
+        "sourceUrl": "https://github.com/karthiksamak-git/END-TO-END-MEDICAL-CHATBOT-GEN-AI",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 9,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Indian logistics",
+        "category": "Web",
+        "summary": "Map routes and compare carrier activity across India.",
+        "detail": "A browser dashboard generates 50 sample shipments and calculates distances. Explore status, shipment values and carrier activity using simulated data.",
+        "stack": "JavaScript · HTML · CSS",
+        "sourceUrl": "https://github.com/karthiksamak-git/indian-logistics-dashboard",
+        "demoUrl": "",
+        "imageUrl": "https://raw.githubusercontent.com/karthiksamak-git/indian-logistics-dashboard/2d8fc419d40079e4670720f0c2b88893b7b2ee0b/screenshots/dashboard.png",
+        "artwork": 10,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Neon Pulse",
+        "category": "Games",
+        "summary": "An arcade shooter with independent movement and aim.",
+        "detail": "A desktop game where players dodge enemies and aim separately as the interval between spawns shrinks.",
+        "stack": "Python · Pygame",
+        "sourceUrl": "https://github.com/karthiksamak-git/neon-pulse",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 11,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Karthik Voice Bot",
+        "category": "AI & ML",
+        "summary": "Ask questions about my work by voice.",
+        "detail": "The browser handles speech recognition and playback. A Flask endpoint sends the transcript and profile context to Groq to generate a response.",
+        "stack": "Python · Flask · Groq · Web Speech API",
+        "sourceUrl": "https://github.com/karthiksamak-git/karthik-voice-bot",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 12,
+        "visible": true,
+        "coverUrl": ""
+      },
+      {
+        "title": "Lorenz experiment",
+        "category": "Science",
+        "summary": "Watch two nearly identical starting points diverge.",
+        "detail": "The Python experiment changes the initial x coordinate by one millionth and compares the trajectories. The solver integrates the trajectories with the fourth-order Runge–Kutta method.",
+        "stack": "Python · Numerical methods · Canvas",
+        "sourceUrl": "https://github.com/karthiksamak-git/karthiksamak-git/blob/main/lorenz.py",
+        "demoUrl": "",
+        "imageUrl": "",
+        "artwork": 13,
+        "visible": true,
+        "coverUrl": ""
+      }
+    ],
+    "about": {
+      "story": "I found my way into software without a grand plan. What kept me here was the chance to make an idea tangible, whether that’s a sketch a browser can recognize or a map that helps someone find a waste collection truck.",
+      "education": "I study Computer Science and Engineering at Jyothy Institute of Technology in Bengaluru, with a minor in AI. I work across Python, TypeScript, C++, Kotlin and Apex.",
+      "portraitUrl": "",
+      "credentialsTitle": "Credentials",
+      "credentials": "Oracle Cloud Infrastructure 2025 Generative AI Professional · AWS Academy Cloud Developing · Google Cloud Computing Foundations · NPTEL Programming in Java"
+    },
+    "jobs": [
+      {
+        "organization": "SURE Trust",
+        "role": "Salesforce virtual internship",
+        "visible": true
+      },
+      {
+        "organization": "MindMatrix",
+        "role": "Android & GenAI internship",
+        "visible": true
+      },
+      {
+        "organization": "Handshake AI",
+        "role": "Full-stack contract development",
+        "visible": true
+      },
+      {
+        "organization": "Vanillakart",
+        "role": "Web development internship",
+        "visible": true
+      }
+    ],
+    "contact": {
+      "email": "nskarthiksamak@gmail.com",
+      "copy": "Copy email",
+      "copied": "Copied ✓",
+      "boothTitle": "Feedback booth",
+      "ratingTitle": "How was the trip?",
+      "messageLabel": "Your message",
+      "prompt": "What stood out? What could be better?",
+      "guestbookTitle": "Guestbook"
+    },
+    "links": [
+      {
+        "label": "GitHub",
+        "linkUrl": "https://github.com/karthiksamak-git",
+        "visible": true
+      },
+      {
+        "label": "LinkedIn",
+        "linkUrl": "https://www.linkedin.com/in/karthik-samak/",
+        "visible": true
+      },
+      {
+        "label": "ORCID",
+        "linkUrl": "https://orcid.org/0009-0008-1883-1837",
+        "visible": true
+      }
+    ],
+    "meet": {
+      "orbitTitle": "My tech universe",
+      "atlasTitle": "Meet me here",
+      "launchLabel": "Ignite",
+      "returnLabel": "Fly back"
+    },
+    "robot": {
+      "answers": []
+    }
+  }
+}

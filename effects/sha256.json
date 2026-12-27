@@ -1,0 +1,17 @@
+{
+  "src/shaders/crt/CrtBackground.tsx": "20932f2655319c5fc6c6b3c29c890149beec7e4850edc414f909ab24a0c95031",
+  "src/shaders/crt/crtRenderer.ts": "a3eb536e9c50eeb31832e7d6d25021c1535137e8ead5eb1b864e5a27c340af03",
+  "src/shaders/crt/crtShaders.ts": "cf3a7c747d1cac495c705529954e2491ad885489ddd5110724f8f4b3553f1592",
+  "src/shaders/crt/crtScreens.ts": "e545922e0d3afa19b9d01840d0ea684c56d0799714f9cf77a4712921bfec7adb",
+  "src/shaders/threeui.css": "efe4447139f1358dd8e9be68edf6fa46cbefbd1de423a4d6c439ca61d2c8eccf",
+  "src/shaders/portal-field/PortalFieldCollection.tsx": "6ebff251f315e07d65205504b10a87dfa5b3cab8beb163af804fea137a7b2379",
+  "src/shaders/neuform-isolated/NeuformBatchEffects.tsx": "dc68c51bea26b922965de44b4fb8d6c432607508fb2b61e16ed60d245da1a69f",
+  "src/shaders/neuform-isolated/sources/portal-field.html": "f90e34f83d5179217c6f0928d633ec4a8201b00cfb980b374b5df76a9f167a6e",
+  "src/shaders/neuform-isolated/sources/flow-field.html": "78eaf8ce34317bb66c44b72069ff36c622987ef61d3e703e8ea5800e089eb0b2",
+  "src/shaders/neuform-isolated/NeuformIsolatedEffects.tsx": "fe9856234253bc3c1a13b3afb84f3d84644dfa6d578e7203bb3e1dd5eced1b75",
+  "src/shaders/neuform-isolated/sources/strata-cloud.html": "c5a8085b413d310fe1c9a2deb39bcd5d8ecf0d545a4462f576a1c9b9c49f34fc",
+  "src/shaders/bell-field/BellFieldBackground.tsx": "0dc1e82bc63c720662ed0559145b80b46429246bc0c83e7709b237ae93030452",
+  "src/shaders/bell-field/bellFieldShaders.ts": "a56c1f01fbb935744ed00b83a6812517aca142c88730dd044644feeb0d2a4b82",
+  "src/shaders/stream-convergence/StreamConvergenceBackground.tsx": "ba9d386b1e7c2a2a3389c61bda9a918bc84f8093292664d2ad851f7c286b80f9",
+  "src/shaders/stream-convergence/streamConvergenceShaders.ts": "6ec98ad1d80b1dfe3ca230f54d60d095697e48ab952862d3f71aeb655e0ca3e5"
+}

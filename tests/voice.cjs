@@ -124,7 +124,7 @@ async function run() {
   await page.waitForSelector('#contact:not([hidden])');
   assert.deepEqual(await page.evaluate(()=>testTracks.map(t=>t.readyState)),['ended','ended','ended']);
   console.log('Robot distinct start/stop chimes, click, Escape, navigation and track cleanup passed');
-  assert.deepEqual(said,[replies.start.hello,replies.start.hello,replies.profile.hobbies,replies.profile.projects,replies.profile.skills,replies.start.hear]);
+  assert.deepEqual(said,[replies.start.hello,replies.start.hello,replies.start.weather,replies.profile.hobbies,replies.profile.projects,replies.profile.skills,replies.start.hear]);
   assert.deepEqual(played,said,'real output should contain speech for every matched question');
   assert.deepEqual(errors,[]);
   console.log('Robot real English recognition, unrelated speech and follow-up checks passed');

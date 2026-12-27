@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory() as d:
     rate = 16000
     samples = array.array("h", [0]) * (rate * 68)
     for start, text in [(6, "hi"), (10, "hi"), (14, "What is the weather today?"),
-                        (19, "What are his hobbies?"), (41, "Tell me about his projects."),
+                        (22, "What are his hobbies?"), (41, "Tell me about his projects."),
                         (51, "What are his skills?"), (60, "Can you hear me?")]:
         path = str(Path(d) / (str(start) + ".wav"))
         subprocess.run(["flite", "-voice", "rms" if start == 6 else "slt", "-set", "duration_stretch=1.08",

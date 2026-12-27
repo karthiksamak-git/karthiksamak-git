@@ -19,8 +19,10 @@ module.exports=[
  ['Tell me about your education','profile.study'],
  ['Do you have any work experience?','profile.experience'],
  ['Where can I contact you?','profile.contact'],
- ['What is the weather today?',''],
- ['Tell me a joke',''],
+ ['What is the weather today?','start.weather'],
+ ['Tell me a joke','start.joke'],
+ ['Explain your projects','profile.projects'],
+ ['What is machine learning?','explain.ml'],
  ['How much does a car cost?',''],
  ['Who is the president?','']
 ];

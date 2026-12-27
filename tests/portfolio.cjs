@@ -100,9 +100,11 @@ async function checkRobot(page) {
   ['hi','start.hello'],['high','start.hello'],['can you hear me','start.hear'],['What are his hobbies?','profile.hobbies'],['What certificates does he have?','profile.certs'],
   ['Where did he study?','profile.study'],['What programming languages does he know?','profile.skills'],
   ['What languages does he speak?','profile.languages'],['What internships has he done?','profile.intern'],
-  ['His phone number?',''],['What is the weather?',''],
-  ['Tell me about Paris',''],['What is Java?',''],['Play a song',''],['Help me write code',''],
-  ['Who is Karthik Samak?','profile.bio'],['Goodbye','']
+  ['His phone number?','start.private'],['What is the weather?','start.weather'],
+  ['Explain your projects','profile.projects'],['What is your degree?','details.degree'],['What is machine learning?','explain.ml'],
+  ['How many skills are in this galaxy?','details.galaxy'],['Tell me a joke','start.joke'],['Which college did you study at?','profile.study'],
+  ['Tell me about Paris',''],['What is Java?','explain.java'],['Play a song',''],['Help me write code',''],
+  ['Who is Karthik Samak?','profile.bio'],['Goodbye','start.bye']
  ];
  const projects=await page.evaluate(()=>JSON.parse(document.getElementById('portfolio-content').textContent).content.projects);
  Object.keys(lines.builds).forEach((id,n)=>{
@@ -112,6 +114,9 @@ async function checkRobot(page) {
   const m={};
   return qs.map(([q])=>robotAnswer(q,m));
  },questions),questions.map(([,key])=>key));
+ assert.equal(await page.evaluate(()=>computedAnswer("what is six times four")),'The answer is 24.');
+ assert.equal(await page.evaluate(()=>computedAnswer("eight divided by zero")),'Division by zero is undefined.');
+ assert.ok(!await page.evaluate(()=>bindRobot.toString().includes('Try “')));
  console.log('Robot answers for all projects, follow-ups and profile passed');
  // Denied or revoked permission must never start the engine or speak.
  await page.evaluate(()=>{
@@ -217,7 +222,8 @@ async function run(){
     await buttons.nth(2).tap();
     await page.waitForSelector('#meet:not([hidden])');
     await page.waitForTimeout(950);
-    await page.locator('#launchCopy .skillsJump').click();
+    await page.locator('#ignite').click();
+    await page.waitForSelector('#passage',{state:'hidden',timeout:14000});
     await page.waitForTimeout(900);
     await page.locator('#world').tap();
     await verifyGlobe();
@@ -251,7 +257,8 @@ async function run(){
     }
     await page.mouse.move(10,180);await page.waitForTimeout(460);
     assert.deepEqual(await box(page),before,'dock should return to rest');
-    await page.locator('#launchCopy .skillsJump').click();
+    await page.locator('#ignite').click();
+    await page.waitForSelector('#passage',{state:'hidden',timeout:14000});
     await page.waitForTimeout(900);
     await page.locator('#world').click();
     await page.waitForSelector('#meet.atlasMode');
@@ -275,7 +282,7 @@ async function run(){
     assert.equal(await page.locator('#work .tile').count(),14)
    }
    const flights=await page.evaluate(()=>mix.flights);
-   assert.equal(flights,touch?2:1,'one sweep per change of section');
+   assert.equal(flights,touch?3:2,'one rocket and one sweep per change of section');
    await toggleAudio();
    await page.waitForFunction(()=>mix.contexts[0].state==='closed');
    assert.equal(await sound.getAttribute('aria-pressed'),'false');

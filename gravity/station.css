@@ -1,0 +1,48 @@
+/* The original planet draws an opaque black background. Screen it onto the sky. */
+#cloudLayer{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.15s}
+#cloudLayer[data-on]{opacity:.72}
+#cloudLayer[data-on]~#universe{mix-blend-mode:screen}
+#cloudLayer:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,4,5,.32),transparent 65%),linear-gradient(0deg,#050607b0,transparent 42%)}
+.mount,.shader-frame{height:100%;width:100%;overflow:hidden}
+#booth{max-width:1060px;margin:clamp(42px,5.3vw,78px) auto clamp(52px,7vw,92px);scroll-margin-top:var(--bar);outline:none}
+#boothTitle{font:600 clamp(44px,6vw,82px)/1.06 var(--display);letter-spacing:-.072em;margin-bottom:clamp(28px,3vw,44px)}
+#boothTitle em{font-size:1.05em;letter-spacing:-.035em}
+#boothTitle b{color:var(--acid)}
+.station{display:grid;grid-template-columns:1.16fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
+.monitor{position:relative;isolation:isolate;background:linear-gradient(130deg,#383b3c,#1b1d1d 38%,#141616 76%,#212323);box-shadow:inset 0 1.5px 1px #ffffff4c,0 8px 0 -4px #121414,0 18px 34px #0009,inset 0 -2px 2px #0009;border:1px solid #353737;padding:clamp(11px,1.3vw,19px);padding-bottom:0;border-radius:clamp(21px,3vw,36px)}
+#boothScreen{position:relative;aspect-ratio:1.14;overflow:hidden;background:#060e09;box-shadow:0 0 0 3px #070a08,0 2px 3px 3px #ffffff42,0 -3px 4px 4px #0006;border-radius:6% / 8%}
+#boothScreen .mount{position:absolute;inset:0}
+.noScreen{padding:10%;font:500 clamp(14px,1.5vw,19px)/1.55 ui-monospace,monospace;color:#e4ffda;overflow-wrap:anywhere}
+.noScreen span{color:#b5e4c4}.noScreen p{margin-top:1.3em}
+#boothScreen[data-on] .noScreen{display:none}
+.bezel{display:flex;align-items:center;justify-content:space-between;gap:18px;height:42px;padding:2px 8px 0;font:10px/1 monospace;letter-spacing:.11em;color:#bec0bb;text-transform:uppercase}
+.bezel i{display:inline-block;border-radius:50%;width:6px;height:6px;background:var(--acid);box-shadow:0 0 7px #d9ff7399;vertical-align:1px;margin-right:9px}
+.bezel div{width:26%;height:10px;background:repeating-linear-gradient(110deg,#070808 0 3px,#fafafa20 3px 4px,transparent 4px 7px)}
+#logbook{min-width:0}
+#logbook fieldset{border:0;padding:0;margin:0 0 1.4rem;min-width:0}
+#logbook legend,#logbook>label{font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.045em;padding:0}
+.stars{display:flex;align-items:center;margin:4px 0 0 -6px}
+.stars label{width:clamp(39px,3.6vw,48px);height:46px;position:relative;display:grid;place-items:center;cursor:pointer}
+.stars input{position:absolute;inset:0;opacity:0;margin:0;cursor:inherit;height:100%;width:100%}
+.stars svg{height:72%;width:72%;fill:transparent;stroke:#b4b7b1;stroke-width:1.35;stroke-linejoin:round;transition:fill .14s,transform .2s;pointer-events:none}
+.stars input:focus-visible+svg{outline:2px solid var(--acid);outline-offset:4px;border-radius:3px}
+.stars label.lit svg{fill:var(--acid);stroke:var(--acid)}
+.stars label:hover svg{transform:scale(1.1) rotate(6deg)}
+#ratingLabel{margin-left:10px;color:var(--acid);font:13px/1 monospace;white-space:nowrap}
+.logEntry{margin:11px 0 22px;border-radius:16px;background:#101313eb;border:1px solid #ffffff35;transition:border-color .2s}
+.logEntry:focus-within{border-color:var(--acid)}
+#feedbackNote{display:block;font:16px/1.5 var(--display);color:var(--ink);border:0;outline:0;width:100%;padding:14px 16px 0;resize:vertical;min-height:100px;max-height:250px;background:none}
+#feedbackNote::placeholder{color:#a3a7a4}
+#charCount{display:block;text-align:right;padding:6px 15px 11px;font:12px/1.5 monospace;color:var(--muted)}
+#logbook .actions{justify-content:flex-start;gap:clamp(15px,2vw,26px);margin:0}
+#delivery{font-size:14px;color:var(--muted);margin-top:14px;min-height:22px}
+#guestbook{border-top:1px solid var(--edge);padding-top:44px;max-width:1060px}
+@media(max-width:800px){
+ #booth{max-width:530px}
+ .station{grid-template-columns:minmax(0,1fr);gap:35px}
+ #boothTitle{font-size:clamp(38px,9.5vw,60px)}
+ #boothScreen{aspect-ratio:1.14}
+ .bezel{height:34px;font-size:9px}
+ #logbook fieldset{margin-bottom:18px}
+}
+@media(max-width:365px){#logbook .actions{gap:13px;font-size:14px}.bezel div{width:17%}.noScreen{font-size:12px}}

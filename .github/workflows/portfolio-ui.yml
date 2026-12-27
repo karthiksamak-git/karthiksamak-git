@@ -7,6 +7,9 @@ on:
       - 'gravity/**'
       - 'tests/portfolio.cjs'
       - 'tests/flight.cjs'
+      - 'tests/effects.cjs'
+      - 'tests/greetings.cjs'
+      - 'effects/**'
       - 'tests/voice.cjs'
       - 'tests/phrases.cjs'
       - 'tests/voice_input.py'
@@ -58,8 +61,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Fly to parallel Earth and back on desktop and mobile
+      - name: Fly to skill orbits and back on desktop and mobile
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
           python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
-          FLIGHT_PREVIEW=1 NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/flight.cjs
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/flight.cjs
+
+  visuals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the delivered ThreeUI effects in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/effects.cjs

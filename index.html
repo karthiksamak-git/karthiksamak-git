@@ -8,12 +8,15 @@
 <title>Karthik Samak · Portfolio</title>
 <link rel="stylesheet" href="./gravity/fonts.css">
 <link rel="modulepreload" href="./gravity/three.module.min.js">
+<link rel="stylesheet" href="./gravity/threeui/threeui.css">
+<link rel="stylesheet" href="./gravity/station.css?v=1">
+<script defer src="./gravity/feedback.js?v=1"></script>
 <script defer src="./gravity/gsap.min.js"></script>
 <script defer src="./gravity/universe.js?v=robo-1"></script>
 <script defer src="./gravity/sound.js?v=flight-1"></script>
 <script defer src="./gravity/vessel.js?v=1"></script>
-<script defer src="./gravity/passage.js?v=3"></script>
-<script defer src="./gravity/robot.js?v=hear-4"></script>
+<script defer src="./gravity/passage.js?v=ascent1"></script>
+<script defer src="./gravity/robot.js?v=reply1"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -454,7 +457,7 @@ body.paused #tabs{--peak:12px}
 .roleLine i{width:.5em;height:.5em;flex:none;box-shadow:0 0 15px #d9ff7352}
 
 </style>
-<link rel="stylesheet" href="./gravity/passage.css?v=4">
+<link rel="stylesheet" href="./gravity/passage.css?v=ascent1">
 </head>
 <body data-active="home">
 <div id="arrival" hidden>
@@ -675,6 +678,7 @@ const arrival=(()=>{
 </script>
 <main id="main">
 <section id="home" class="pane home" aria-label="Home">
+<div id="cloudLayer" aria-hidden="true" inert><div class="mount"></div></div>
 <div id="universe"><canvas id="still"></canvas><canvas id="planet" aria-hidden="true"></canvas></div>
 <div class="intro">
 <div class="label kicker roleLine"><i></i><span class="roleBox"><button type="button" id="role" data-shatter title="Next role" aria-describedby="allRoles"></button><canvas id="roleDust" aria-hidden="true"></canvas></span><span id="allRoles" class="srOnly">Software Developer, Full Stack Developer, ML Engineer, Android Developer, Generative AI Developer</span></div>
@@ -694,37 +698,17 @@ const arrival=(()=>{
 </section>
 <section id="meet" class="pane" aria-label="Meet me here" hidden>
  <div id="passage">
-  <div class="vista" aria-hidden="true">
-   <img id="nearEarth" data-file="horizon.webp" alt="" decoding="async">
-   <img id="farEarth" data-file="studio.webp" alt="" decoding="async">
-  </div>
   <canvas id="starLane" aria-hidden="true"></canvas>
   <div id="orbiter" aria-hidden="true">
-   <canvas id="ship3d"></canvas>
+   <canvas id="ship3d" hidden></canvas>
    <canvas id="shipFrames"></canvas>
   </div>
-  <button type="button" id="shipHit" tabindex="-1" aria-label="Launch the spacecraft"></button>
-  <div id="launchCopy" class="passageCopy">
-   <div class="label kicker"><i></i>Parallel universe</div>
-   <h2 id="launchTitle" tabindex="-1">Find me on<br><em>another Earth</em><b>.</b></h2>
-   <div class="passageActions">
-    <button type="button" class="cta ignite" id="ignite"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M15.5 12C17 7 13.4 3.6 10 2c.8 6.6-5.7 7.5-5.7 13A7.7 7.7 0 0 0 20 15c0-2.8-1.4-5.2-2.3-6.2L15.5 12Z"/><path d="M9 20c-1.8-3.2 1.8-5 2.9-7.1 1.6 2.6 4.4 4.2 2.8 7.1"/></svg>Ignite rocket</button>
-    <button type="button" class="skillsJump quiet">My skills <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-   </div>
-  </div>
-  <div id="arrivalCopy" class="passageCopy" hidden>
-   <div class="label kicker"><i></i>Parallel Earth</div>
-   <h2 tabindex="-1" id="destinationTitle">Hey, I’m<br><em>Karthik</em><b>.</b></h2>
-   <div class="earthTime"><span>Bengaluru</span><time id="parallelTime"></time></div>
-   <div class="passageActions">
-    <button type="button" class="skillsJump cta">My skills <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-    <button type="button" class="returnTrip quiet"><svg aria-hidden="true"><use href="#arrow"/></svg>Fly back</button>
-   </div>
-  </div>
-  <button type="button" id="skipTrip" hidden>Skip flight <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5 9 7-9 7V5Zm13 0v14"/></svg></button>
+  <button type="button" id="shipHit" tabindex="-1" aria-label="Ignite rocket"></button>
+  <h2 class="srOnly" id="launchTitle" tabindex="-1">Meet me here</h2>
+  <button type="button" class="cta ignite" id="ignite"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M15.5 12C17 7 13.4 3.6 10 2c.8 6.6-5.7 7.5-5.7 13A7.7 7.7 0 0 0 20 15c0-2.8-1.4-5.2-2.3-6.2L15.5 12Z"/><path d="M9 20c-1.8-3.2 1.8-5 2.9-7.1 1.6 2.6 4.4 4.2 2.8 7.1"/></svg>Ignite</button>
   <div id="journeyNote" class="srOnly" role="status"></div>
  </div>
- <div id="constellation" aria-labelledby="meetTitle">
+ <div id="constellation" aria-labelledby="meetTitle" hidden>
  <div class="meetCopy">
   <div class="meetHeading">
    <div class="label kicker"><i></i><span id="skillCount" class="inOrbit"></span><time id="cityTime" class="inAtlas"></time></div>
@@ -792,10 +776,29 @@ const arrival=(()=>{
 <div class="actions"><a class="cta magnet" id="mail"><span></span><svg><use href="#out"/></svg></a><button class="quiet" id="copy">Copy email</button></div>
 <div class="socials" id="socials"></div></div>
 <div class="crowd" id="crowd" aria-hidden="true"></div>
+<section id="booth" aria-labelledby="boothTitle" tabindex="-1">
+ <h3 id="boothTitle">Feedback <em>booth</em><b>.</b></h3>
+ <div class="station">
+  <div class="monitor" aria-hidden="true">
+   <div id="boothScreen"><div class="mount"></div><div class="noScreen"><span>To Karthik Samak</span><p id="paper"></p></div></div>
+   <div class="bezel"><span><i></i>Bengaluru</span><div></div><span>12.97° N</span></div>
+  </div>
+  <form id="logbook">
+   <fieldset><legend>How was the trip?</legend>
+    <div class="stars"><label><input type="radio" name="stars" value="1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><output id="ratingLabel"></output></div>
+   </fieldset>
+   <label for="feedbackNote">Your message</label>
+   <div class="logEntry"><textarea id="feedbackNote" maxlength="140" rows="3" required placeholder="What stood out? What could be better?"></textarea>
+   <span id="charCount" aria-hidden="true">0 / 140</span></div>
+   <div class="actions"><button type="submit" class="cta">Open email <svg><use href="#out"/></svg></button><button type="button" class="quiet" id="copyDraft">Copy note</button></div>
+   <p id="delivery" role="status">Review and send in your email app.</p>
+  </form>
+ </div>
+</section>
 <div id="guestbook" tabindex="-1"><div class="guestTitle"><h3>Guestbook</h3><button class="round" id="refresh" title="Refresh comments" aria-label="Refresh comments">↻</button></div>
 <p id="guestStatus" role="status"></p><div id="notes"></div>
 <a class="outline" href="https://github.com/karthiksamak-git/karthiksamak-git/issues/1#issuecomment-new" target="_blank" rel="noopener noreferrer">Comment on GitHub <svg><use href="#out"/></svg></a></div>
-<footer><span id="credit"></span><a href="./gravity/credits.html?v=gravity5" target="_blank" rel="noopener">Credits</a><a href="#home">Home</a></footer></section>
+<footer><span id="credit"></span><a href="./gravity/credits.html?v=station1" target="_blank" rel="noopener">Credits</a><a href="#home">Home</a></footer></section>
 </main>
 <dialog id="project" aria-labelledby="projectName"><div class="dialogtop"><span id="projectType" class="label"></span><button class="round" id="close" aria-label="Close project">×</button></div>
 <h3 id="projectName"></h3><div id="capture" hidden></div><p id="detail"></p><div id="stack"></div>
@@ -1160,7 +1163,7 @@ $('role').textContent=hero.role;
 $('summary').textContent=hero.summary;$('location').textContent=hero.city;
 $('time').hidden=!hero.showClock;
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:hero.timeZone,hour:'2-digit',minute:'2-digit',second:'2-digit'});
-function updateTime(){$('parallelTime').textContent=$('cityTime').textContent=$('time').textContent=fmt.format(new Date())+' '+hero.timeLabel}
+function updateTime(){$('cityTime').textContent=$('time').textContent=fmt.format(new Date())+' '+hero.timeLabel}
 updateTime();setInterval(updateTime,1000);
 $('discover').firstElementChild.textContent=hero.primary;
 link($('profile'),hero.profileUrl,hero.secondary);
@@ -1932,11 +1935,11 @@ function mark(){
 
 function route(){
  const raw=location.hash.slice(1).toLowerCase();
- const dest=raw==='lab'||raw==='parallel'?'meet':raw==='guestbook'?'contact':raw==='experience'?'about':raw;
+ const dest=['lab','parallel','tech-universe'].includes(raw)?'meet':['guestbook','booth'].includes(raw)?'contact':raw==='experience'?'about':raw;
  return nav.some(a=>a.hash==='#'+dest&&!a.hidden)?dest:'home'
 }
 function scrollTarget(){
- const target=['#guestbook','#experience'].includes(location.hash)?document.querySelector(location.hash):null;
+ const target=['#guestbook','#booth','#experience'].includes(location.hash)?document.querySelector(location.hash):null;
  if(target&&target.getClientRects().length){target.scrollIntoView({block:'start',behavior:'instant'});target.focus({preventScroll:true})}
  else window.scrollTo(0,0)
 }
@@ -1952,7 +1955,7 @@ function activate(next){
  cosmos?.change(next);
  if(next==='meet')wakeEarth();
  if(next==='contact'){crowd();if(Date.now()-loaded>60000&&!$('refresh').disabled)notes()}
- const headline=next==='meet'?$(passage?$('meet').classList.contains('parallel')?'destinationTitle':'launchTitle':'meetTitle'):$(next).querySelector('h1,h2');
+ const headline=next==='meet'?$(passage&&!$('passage').hidden?'launchTitle':'meetTitle'):$(next).querySelector('h1,h2');
  if(headline&&location.hash)headline.focus({preventScroll:true});
  scrollTarget();
 }
@@ -2058,7 +2061,7 @@ function endTrip(){
 }
 function launchForeground(f){
  const el=f.fresh;
- const visual={home:'universe',work:'crystal',meet:'passage',about:'botCard',contact:'crowd'}[f.to];
+ const visual={home:'universe',work:'crystal',meet:$('passage').hidden?'globeBox':'passage',about:'botCard',contact:'crowd'}[f.to];
  const image=$(visual);
  const duration=f.duration*.59;
  if(image)f.layers.push(image.animate([
@@ -2180,12 +2183,12 @@ try{
 try{
  passage=mountPassage({
   three, paused:()=>paused||reduce.matches, play:(...args)=>playSound?.(...args),
-  skillsView:visible=>{orbitVisible=visible;if(visible)wakeEarth()},
+  skillsView:visible=>{orbitVisible=visible;if(visible){cosmos?.resize?.();wakeEarth()}},
   closeAtlas:()=>{if(insideEarth)exploreEarth(false)}
  })
 }catch(err){
  // The skills and globe must still be usable if a flight resource is unavailable.
- $('passage').hidden=true;orbitVisible=true;console.warn('Flight unavailable',err)
+ $('passage').hidden=true;$('constellation').hidden=false;orbitVisible=true;console.warn('Flight unavailable',err)
 }
 navigate();
 arrival.stage(64,'Preparing the universe…');

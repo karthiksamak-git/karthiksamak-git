@@ -3,15 +3,23 @@ function occasionalVisitor(options) {
   if (!options.visitors || !Element.prototype.animate) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const between = (low, high) => low + Math.random() * (high - low);
+  const { visitorMinSeconds: min, visitorMaxSeconds: max } = options;
+  const configured = Number.isSafeInteger(min) && Number.isSafeInteger(max) &&
+    min >= 1 && max <= 86400 && min <= max;
   let timer = 0, generation = 0, guest = null, lastSide = '', lastScroll = -5000;
   let mouseX = -500, mouseY = -500;
   const available = () => !document.hidden && !reduced.matches &&
     document.getElementById('arrival').hidden && !document.body.matches('.paused,.inFlight') &&
     !document.querySelector('dialog[open],#bot[aria-pressed="true"],textarea:focus,input:focus,[contenteditable]:focus') &&
     performance.now() - lastScroll > 1600;
-  function schedule(min = 45, max = 110) {
+  // Older editions have shorter waits on arrival and after an interrupted visit.
+  // Once set in the editor, the same range applies to every countdown.
+  function schedule(low = 45, high = 110) {
     clearTimeout(timer);
-    if (!document.hidden && !reduced.matches) timer = setTimeout(visit, between(min, max) * 1000);
+    timer = 0;
+    if (document.hidden || reduced.matches) return;
+    const wait = configured ? between(min, max) : between(low, high);
+    timer = setTimeout(visit, wait * 1000);
   }
   function decide() {
     const w = innerWidth, h = innerHeight;
@@ -63,7 +71,7 @@ function occasionalVisitor(options) {
     const face = new Image();
     face.src = './gravity/watch.webp?v=1';
     face.alt = '';
-    try { await face.decode(); } catch { schedule(); return; }
+    try { await face.decode(); } catch { if (stamp === generation) schedule(); return; }
     if (stamp !== generation) return;
     if (!available()) { schedule(14, 31); return; }
     const spot = decide();
@@ -117,7 +125,7 @@ function occasionalVisitor(options) {
   addEventListener('pointerdown',interrupt,{passive:true});
   addEventListener('keydown',interrupt);
   addEventListener('scroll',()=>{lastScroll=performance.now();if(guest)retreat()},{passive:true});
-  addEventListener('hashchange',restart);
+  addEventListener('hashchange',interrupt); // Keep the current countdown across sections.
   addEventListener('resize',()=>retreat(true));
   addEventListener('pagehide',suspend);
   addEventListener('pageshow',e=>{if(e.persisted)restart()});

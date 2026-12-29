@@ -9,7 +9,7 @@ function occasionalVisitor(options) {
     document.getElementById('arrival').hidden && !document.body.matches('.paused,.inFlight') &&
     !document.querySelector('dialog[open],#bot[aria-pressed="true"],textarea:focus,input:focus,[contenteditable]:focus') &&
     performance.now() - lastScroll > 1600;
-  function schedule(min = 61, max = 154) {
+  function schedule(min = 45, max = 110) {
     clearTimeout(timer);
     if (!document.hidden && !reduced.matches) timer = setTimeout(visit, between(min, max) * 1000);
   }

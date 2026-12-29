@@ -9,11 +9,11 @@
 <link rel="stylesheet" href="./gravity/fonts.css">
 <link rel="modulepreload" href="./gravity/three.module.min.js">
 <link rel="stylesheet" href="./gravity/threeui/threeui.css">
-<link rel="stylesheet" href="./gravity/station.css?v=2">
-<script defer src="./gravity/visitor.js?v=1"></script>
-<script defer src="./gravity/feedback.js?v=2"></script>
+<link rel="stylesheet" href="./gravity/station.css?v=signal1">
+<script defer src="./gravity/visitor.js?v=signal1"></script>
+<script defer src="./gravity/feedback.js?v=signal1"></script>
 <script defer src="./gravity/gsap.min.js"></script>
-<script defer src="./gravity/universe.js?v=robo-1"></script>
+<script defer src="./gravity/universe.js?v=signal1"></script>
 <script defer src="./gravity/sound.js?v=flight-1"></script>
 <script defer src="./gravity/vessel.js?v=1"></script>
 <script defer src="./gravity/passage.js?v=ascent1"></script>
@@ -784,15 +784,16 @@ const arrival=(()=>{
    <div id="boothScreen"><div class="mount"></div><div class="noScreen"><span>To Karthik Samak</span><p id="paper"></p></div></div>
    <div class="bezel"><span><i></i>Bengaluru</span><div></div><span>12.97° N</span></div>
   </div>
-  <form id="logbook">
+  <form id="logbook" method="post" autocomplete="off">
+   <input type="text" hidden tabindex="-1" aria-hidden="true" name="website" autocomplete="off">
    <fieldset><legend>How was the trip?</legend>
-    <div class="stars"><label><input type="radio" name="stars" value="1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><output id="ratingLabel"></output></div>
+    <div class="stars"><label><input type="radio" required name="stars" value="1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><output id="ratingLabel"></output></div>
    </fieldset>
    <label for="feedbackNote">Your message</label>
    <div class="logEntry"><textarea id="feedbackNote" maxlength="140" rows="3" required placeholder="What stood out? What could be better?"></textarea>
    <span id="charCount" aria-hidden="true">0 / 140</span></div>
-   <div class="actions"><button type="submit" class="cta">Open email <svg><use href="#out"/></svg></button><button type="button" class="quiet" id="copyDraft">Copy note</button></div>
-   <p id="delivery" role="status">Review and send in your email app.</p>
+   <div class="actions"><button type="submit" class="cta" id="sendNote" disabled><span>Send feedback</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 15 22l-4-9-9-4 20-7ZM11 13 22 2"/></svg></button><button type="button" class="quiet" id="copyDraft">Copy note</button></div>
+   <p id="delivery" role="status">Your rating and message go privately to Karthik.</p>
   </form>
  </div>
 </section>
@@ -1302,7 +1303,7 @@ const robot=flags.showRobot!==false&&typeof bindRobot==='function'
 function sketch(){
  const canvas=$('still'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight;
  if(!w||!h||$('planet').classList.contains('active'))return;
- const res=Math.min(1.5,devicePixelRatio);canvas.dataset.drawn="true";canvas.width=w*res;canvas.height=h*res;ctx.setTransform(res,0,0,res,0,0);
+ const res=Math.min(2,Math.max(1.25,devicePixelRatio));canvas.dataset.drawn="true";canvas.width=w*res;canvas.height=h*res;ctx.setTransform(res,0,0,res,0,0);
  let seed=2387;const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
  ctx.fillStyle=d.background;ctx.fillRect(0,0,w,h);ctx.fillStyle=d.text;
  for(let i=0;i<1200;i++){ctx.globalAlpha=rand()**3*.8;ctx.fillRect(rand()*w,rand()*h,1,1)}
@@ -1333,7 +1334,7 @@ function sketch(){
  }
  ctx.fillStyle=d.background;ctx.globalAlpha=.5;ctx.fillRect(-r,.18*r,r*2,.12*r);
  ctx.restore();ctx.fillStyle=d.text;
- for(let i=0;i<22000;i++){let x=rand()*2-1,y=rand()*2-1;if(x*x+y*y<1){ctx.fillStyle=rand()>.52?d.text:d.background;ctx.globalAlpha=rand()*.25;ctx.fillRect(x*r,y*r,1,1)}}
+ for(let i=0;i<22000;i++){let x=rand()*2-1,y=rand()*2-1;if(x*x+y*y<1){ctx.fillStyle=rand()>.52?d.text:d.background;ctx.globalAlpha=rand()*.045;ctx.fillRect(x*r,y*r,.65,.65)}}
  ctx.fillStyle=d.text;rings(true);ctx.globalAlpha=1
 }
 let three,cosmos,firstPlanet,passage,orbitVisible=false;

@@ -1766,7 +1766,11 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
     let dpr = 1
     let cssW = 1
     let cssH = 1
+    let slowFrames = 0
+    let sampled = 0
+    const sky = document.getElementById("cloudLayer")
     const resize = () => {
+      slowFrames = sampled = 0
       if (!canvas.clientWidth || !canvas.clientHeight) return
       const mobile = innerWidth < 800
       paramsRef.current.center = mobile ? [.5,.315] : [.712,.492]
@@ -1895,8 +1899,6 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
     document.addEventListener("visibilitychange", onVisibility)
 
     let last = performance.now()
-    let slowFrames = 0
-    let sampled = 0
     const frame = (now) => {
       raf = 0
       if (!running()) return
@@ -1932,15 +1934,15 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
 
       // Drop the decorative second WebGL context on a slow machine.
       // Keep the full resolution of the interactive belt.
-      if (sampled < 135 && raw > 0) {
+      // Ignore the intro, resizes, context restoration and inactive tabs.
+      // Only sample sustained load while both layers are actually visible.
+      if (!sky?.dataset.on || sky.hidden || document.getElementById('arrival')?.hidden === false) {
+        slowFrames = sampled = 0
+      } else if (sampled < 192 && raw > 0) {
         sampled++
         if (raw > 36) slowFrames++
-        if (sampled % 45 === 0) {
-          if (slowFrames >= 30) {
-            const sky = document.getElementById('cloudLayer')
-            if (sky) sky.hidden = true
-            sampled = 135
-          }
+        if (sampled % 64 === 0) {
+          if (slowFrames >= 44) sky.hidden = true
           slowFrames = 0
         }
       }

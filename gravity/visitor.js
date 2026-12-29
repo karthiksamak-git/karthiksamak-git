@@ -27,7 +27,7 @@ function occasionalVisitor(options) {
       if (!top && h < 370) continue;
       for (let tryNo = 0; tryNo < 10; tryNo++) {
         const pos = Math.round(top ? between(w * .24,w * .76) - size/2 : between(88, h - size - 110));
-        const reach = Math.round(size * (top ? .615 : between(.545,.625)));
+        const reach = Math.round(size * (top ? .765 : between(.545,.625)));
         const x = top ? pos : sign === 1 ? 0 : w - reach;
         const y = top ? 0 : pos;
         const right = x + (top ? size : reach), bottom = y + (top ? reach : size);
@@ -75,7 +75,7 @@ function occasionalVisitor(options) {
     box.inert = true;
     box.setAttribute('aria-hidden','true');
     Object.assign(box.style, {
-      position:'fixed', zIndex:'6', pointerEvents:'none', width:size+'px', height:size+'px',
+      position:'fixed', zIndex:'9', pointerEvents:'none', width:size+'px', height:size+'px',
       left: top ? pos+'px' : sign === 1 ? -size+'px' : '100%',
       top: top ? -size+'px' : pos+'px', willChange:'transform', contain:'layout style'
     });

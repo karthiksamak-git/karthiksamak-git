@@ -732,9 +732,10 @@ void main() {
   vec3 t2 = cross(d, t1);
   float e = 0.0024;
   vec4 s0 = surf(d);
-  float h1 = surf(normalize(d + t1 * e)).r;
-  float h2 = surf(normalize(d + t2 * e)).r;
-  vec3 g = ((h1 - s0.r) * t1 + (h2 - s0.r) * t2) / e;
+  // Symmetric samples keep the bright and dark rims of craters balanced.
+  float h1 = surf(normalize(d + t1 * e)).r - surf(normalize(d - t1 * e)).r;
+  float h2 = surf(normalize(d + t2 * e)).r - surf(normalize(d - t2 * e)).r;
+  vec3 g = (h1 * t1 + h2 * t2) / (2.0 * e);
   mat3 M = uRot;
   vec3 n = normalize(M * normalize(d - uRelief * g));
   vec3 ng = normalize(M * d);
@@ -759,7 +760,8 @@ void main() {
     }
   }
   float albedo = s0.g;
-  float lum = albedo * (1.45 * lit * shade + 0.012);
+  float earthlight = 0.012 + 0.028 * pow(1.0 - min(coso,1.0), 3.0);
+  float lum = albedo * (1.45 * lit * shade + earthlight);
   gl_FragColor = vec4(vec3(lum), 1.0);
 }
 `
@@ -1051,8 +1053,9 @@ function glyphPoints(el, origin, budget) {
   return out
 }
 const FOV = 28
-const BAKE_W = 1024
-const BAKE_H = 512
+// Fine crater relief, baked only once.
+const BAKE_W = Math.min(innerWidth, innerHeight) < 650 ? 1536 : 2048
+const BAKE_H = BAKE_W / 2
 
 // What the scene needs rebuilt when it changes (everything else is a uniform).
 function buildKey(p) {
@@ -1658,14 +1661,11 @@ function buildScene(renderer, P, paramsRef) {
     return { x: c.x, y: c.y, r: free.pick.s * 1.25 * c.ppu }
   }
 
-  const render = ({ time, width, height, dpr, par, quality, tiltOffset }) => {
+  const render = ({ time, width, height, dpr, par, tiltOffset }) => {
     if (!width || !height) return;
     const p = paramsRef.current
-    // Scene buffer: capped at 1.5x, below the canvas on dense screens.
-    const sceneScale = (Math.min(dpr, 1.5) / dpr) * quality
-    const sw = Math.max(1, Math.round(width * sceneScale))
-    const sh = Math.max(1, Math.round(height * sceneScale))
-    if (sceneTarget.width !== sw || sceneTarget.height !== sh) sceneTarget.setSize(sw, sh)
+    // Keep the offscreen pass at the canvas resolution, including on HiDPI.
+    if (sceneTarget.width !== width || sceneTarget.height !== height) sceneTarget.setSize(width, height)
 
     // Light from lightAngle on screen, a little in front.
     const la = (p.lightAngle * Math.PI) / 180
@@ -1684,8 +1684,8 @@ function buildScene(renderer, P, paramsRef) {
     planet.updateMatrixWorld(true)
     planetMat.uniforms.uRot.value.setFromMatrix4(planet.matrixWorld)
     for (const m of hazeMats) m.uniforms.uHaze.value = p.haze
-    if (starMat) starMat.uniforms.uDpr.value = dpr * sceneScale
-    pxU.value = sh / (2 * Math.tan((FOV * Math.PI) / 360))
+    if (starMat) starMat.uniforms.uDpr.value = dpr
+    pxU.value = height / (2 * Math.tan((FOV * Math.PI) / 360))
     if (free) {
       free.mesh.setMatrixAt(0, tmpM.compose(free.pos, free.quat, free.scale))
       free.mesh.instanceMatrix.needsUpdate = true
@@ -1745,9 +1745,9 @@ function buildScene(renderer, P, paramsRef) {
 const mobile = innerWidth<800, paramsRef={current:sanitize({...BELT_PLANET_DEFAULTS,
   background:settings.design.background,ink:settings.design.text,
   roll:settings.motion.angle, tilt:Math.max(3,Math.abs(settings.motion.tilt)), spin:.72, speed:.87*settings.motion.speed/100,
-  rocks:mobile?1900:4050, rockSize:1.05,dust:mobile?.43:1, haze:.7,
-  lightFront:.39,lightAngle:137,craters:1.12,relief:1.2,stipple:"dither",
-  grain:.65,levels:5,stars:1.1,exposure:1.13
+  rocks:mobile?1900:4050, rockSize:1.05,dust:mobile?.38:.76, haze:.43,
+  lightFront:.36,lightAngle:137,craters:1.12,relief:1.18,stipple:"none",
+  grain:0,stars:1.04,exposure:1.08
 })};
 const interactive=true, shatter=true, renderScale=1, repaintRef={};
 
@@ -1761,7 +1761,6 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
     const still = false
 
     // ---- sizing, from the element rather than the window -----------------------
-    let quality = .93
     let width = 1
     let height = 1
     let dpr = 1
@@ -1774,7 +1773,10 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       paramsRef.current.size = mobile ? Math.min(1.18,innerHeight/innerWidth*.73) : Math.min(1.24,innerWidth/innerHeight*.735)
       cssW = Math.max(1, canvas.clientWidth)
       cssH = Math.max(1, canvas.clientHeight)
-      dpr = Math.min(window.devicePixelRatio || 1, 1.65) * Math.max(0.25, renderScale)
+      // Supersample standard displays and respect density up to a bounded GPU budget.
+      const preferred = Math.max(1.35, Math.min(window.devicePixelRatio || 1, 2.5))
+      const budget = Math.sqrt((mobile ? 2200000 : 4150000) / (cssW * cssH))
+      dpr = Math.min(preferred, Math.max(1, budget), renderer.capabilities.maxTextureSize / Math.max(cssW, cssH)) * renderScale
       width = Math.max(1, Math.floor(canvas.clientWidth * dpr))
       height = Math.max(1, Math.floor(canvas.clientHeight * dpr))
       renderer.setSize(width, height, false)
@@ -1795,7 +1797,7 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
     let overRole = false
 
     const draw = () => {
-      built.render({ time: time, width, height, dpr, par, quality, tiltOffset })
+      built.render({ time: time, width, height, dpr, par, tiltOffset })
     }
     repaintRef.current = () => {
       if (still) draw()
@@ -1928,12 +1930,17 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       const goal = target && !idle ? target : idleDrift(clock)
       par = [approach(par[0], goal[0], dt, 1.8), approach(par[1], goal[1], dt, 1.8)]
 
-      // Adaptive resolution: a run of long frames lowers the scene buffer, once.
-      if (sampled < 300 && raw < 250) {
+      // Drop the decorative second WebGL context on a slow machine.
+      // Keep the full resolution of the interactive belt.
+      if (sampled < 135 && raw > 0) {
         sampled++
-        if (raw > 26) slowFrames++
-        if (sampled % 60 === 0) {
-          if (slowFrames > 30 && quality > 0.55) quality *= 0.8
+        if (raw > 36) slowFrames++
+        if (sampled % 45 === 0) {
+          if (slowFrames >= 30) {
+            const sky = document.getElementById('cloudLayer')
+            if (sky) sky.hidden = true
+            sampled = 135
+          }
           slowFrames = 0
         }
       }
@@ -1953,6 +1960,7 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       observer.disconnect()
       io.disconnect()
       document.removeEventListener("visibilitychange", onVisibility)
+      window.removeEventListener("sceneResume",wake)
       root.removeEventListener("pointermove", onMove)
       root.removeEventListener("pointerleave", onLeave)
       root.removeEventListener("pointerdown", onDown)

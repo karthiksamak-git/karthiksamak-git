@@ -1,6 +1,8 @@
 /* The original planet draws an opaque black background. Screen it onto the sky. */
 #cloudLayer{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.15s}
-#cloudLayer[data-on]{opacity:.72}
+#cloudLayer[data-on]{opacity:.32;mask-image:radial-gradient(ellipse 43% 58% at 71% 49%,transparent 33%,#000 93%)}
+#cloudLayer[hidden]{display:none!important}
+@media(max-width:800px){#cloudLayer[data-on]{mask-image:radial-gradient(ellipse 54% 36% at 50% 29%,transparent 28%,#000 97%)}}
 #cloudLayer[data-on]~#universe{mix-blend-mode:screen}
 #cloudLayer:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,4,5,.32),transparent 65%),linear-gradient(0deg,#050607b0,transparent 42%)}
 .mount,.shader-frame{height:100%;width:100%;overflow:hidden}
@@ -75,3 +77,15 @@
  #logbook .logEntry{margin-bottom:10px}
  #feedbackNote{height:62px;min-height:62px}
 }
+
+#logbook .actions {flex-wrap:wrap;row-gap:8px}
+#sendNote svg {width:18px;height:18px;fill:none}
+#sendNote:disabled {cursor:default;opacity:.74}
+#sendNote[data-sent] {opacity:1}
+#delivery[data-state=error] {color:#ffb796}
+#delivery[data-state=ok] {color:var(--acid)}
+#logbook[aria-busy=true] .logEntry {opacity:.75}
+#logbook[aria-busy=true] #sendNote svg {animation:sendingNote .82s ease-in-out infinite alternate}
+@keyframes sendingNote {to{transform:translate(3px,-3px)}}
+@media(prefers-reduced-motion:reduce){#logbook[aria-busy=true] #sendNote svg{animation:none}}
+@media(max-width:420px){#logbook .actions{gap:12px}#sendNote{font-size:14px;padding-inline:17px}#copyDraft{font-size:14px}}

@@ -4,7 +4,7 @@ const {chromium}=require('playwright-core');
 const root=process.argv[2]||'http://127.0.0.1:8000/index.html';
 const site=new URL(root);
 async function check(browser,width,height,scale){
- const touch=width<800,errors=[],requested=[];
+ const touch=width<800,errors=[],requested=[],posts=[];
  const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:scale});
  page.setDefaultTimeout(30000);
  page.on('pageerror',e=>errors.push(e.message));
@@ -13,6 +13,11 @@ async function check(browser,width,height,scale){
    const u=new URL(r.request().url());
    if(u.pathname.includes('/threeui/'))requested.push(u.pathname);
    if(u.origin===site.origin||u.protocol==='data:')return r.continue();
+   if(u.hostname==='api-v2.appdeploy.ai' && u.pathname.endsWith('/api/feedback')){
+     const body=JSON.parse(r.request().postData());
+     posts.push(body);
+     return r.fulfill({headers:{'Access-Control-Allow-Origin':site.origin},status:posts.length===1?503:200,json:{received:posts.length>1}});
+   }
    if(u.host==='api.github.com')return r.fulfill({json:[]});
    return r.abort();
  });
@@ -29,6 +34,9 @@ async function check(browser,width,height,scale){
    await page.goto(root+'#home');
    await page.waitForSelector('#arrival',{state:'hidden'});
    await page.waitForSelector('#cloudLayer[data-on] iframe');
+   await page.waitForSelector('#planet.active');
+   const pixels=await page.locator('#planet').evaluate(e=>[e.width,e.height,e.clientWidth,e.clientHeight]);
+   assert(pixels[0]>=pixels[2] && pixels[1]>=pixels[3],'Undersized canvas '+pixels);
    const cloud=()=>page.frameLocator('#cloudLayer iframe').locator('canvas[data-threeui-role="background"]');
    await cloud().waitFor();
    const start=await cloud().evaluate(c=>[c.width,c.height,c.toDataURL().length]);
@@ -72,6 +80,20 @@ async function check(browser,width,height,scale){
    await page.waitForSelector('#boothScreen canvas',{state:'detached'});
    assert.ok(await page.locator('#paper').isVisible());
    assert.equal(await input.inputValue(),'Great launch & orbit!');
+   await page.locator('#sendNote').click();
+   await page.locator('#delivery[data-state="error"]').waitFor();
+   assert.equal(await input.inputValue(),'Great launch & orbit!');
+   assert.equal(posts.length,1);
+   assert.equal(posts[0].stars,4);
+   assert.equal(posts[0].message,'Great launch & orbit!');
+   assert.match(posts[0].requestId,/^[a-f0-9]{32}$/);
+   await page.locator('#sendNote').click();
+   await page.locator('#delivery[data-state="ok"]').waitFor();
+   assert.equal(posts.length,2);
+   assert.deepEqual(posts[0],posts[1]);
+   assert.equal(await input.inputValue(),'');
+   assert.equal(await page.locator('input[name=stars]:checked').count(),0);
+   assert.equal(new URL(page.url()).hash,'#booth');
    await page.goto(root+'#home');
    await page.waitForSelector('#home:not([hidden])');
    assert.equal(await page.locator('#cloudLayer iframe').count(),0);

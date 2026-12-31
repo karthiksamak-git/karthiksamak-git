@@ -132,7 +132,30 @@ function portfolioInstruments(ctx) {
     [1,1.5,2].forEach((k,i)=>note(flight, peak + i * .117, f * k, .048, .09, length * .34));
   }
 
-  return { phrase, hover, travel, cancelFlight, rocket,
+  // Short filtered mechanical taps share the user's sound switch with the dock.
+  let lastTap = -1;
+  function typeKey(kind) {
+    const t = ctx.currentTime;
+    if (kind === 'post') {
+      note(output, t, 740, .10, .004, .08, 510);
+      note(output, t + .055, 1090, .08, .003, .13, 900);
+      return;
+    }
+    if (t - lastTap < .033) return;
+    lastTap = t;
+    const tap = ctx.createBufferSource(), band = ctx.createBiquadFilter(), gain = ctx.createGain();
+    band.type = 'bandpass';
+    band.frequency.value = (kind === 'erase' ? 780 : 1750) + Math.random() * 400;
+    band.Q.value = 1.1;
+    tap.buffer = air;
+    tap.connect(band); band.connect(gain); gain.connect(output);
+    gain.gain.setValueAtTime(.19, t);
+    gain.gain.exponentialRampToValueAtTime(.0001, t + .042);
+    tap.start(t, Math.random() * .8, .045);
+    note(output, t, kind === 'erase' ? 220 : 390, .045, .001, .023, 760);
+  }
+
+  return { phrase, hover, travel, cancelFlight, rocket, typeKey,
     duck(on) { output.gain.setTargetAtTime(on ? .072 : .54, ctx.currentTime, .07) },
     fade() { output.gain.setTargetAtTime(0, ctx.currentTime, .009) }
   };

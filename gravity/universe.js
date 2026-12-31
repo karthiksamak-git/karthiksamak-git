@@ -1341,6 +1341,41 @@ function buildScene(renderer, P, paramsRef) {
   const tanHalf = Math.tan((FOV * Math.PI) / 360)
   const omega = (r) => ORBIT_K * Math.pow(r, -1.5)
 
+  // On the first Home view, one real asteroid flies into its own orbit.
+  // Its original phase, spin and material stay intact. Squared offsets
+  // give zero velocity relative to the orbit when it reaches the belt.
+  const reducedArrival = matchMedia('(prefers-reduced-motion: reduce)')
+  const loader = document.getElementById('arrival')
+  let arrivalAge = 0
+  let inbound = null
+  if (!reducedArrival.matches && !document.body.classList.contains('paused')) {
+    let closest = Infinity
+    const goalAngle = -1.06 + (Math.random() - .5) * .22
+    for (const k of pickables) {
+      const turn = k.ph + omega(k.r) * (18 + P.speed * 3) - goalAngle
+      const score = Math.abs(k.s - .075) * 12 + Math.abs(k.r - 1.93) * .52 +
+        Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) + Math.abs(k.y) * .35
+      if (score < closest) { closest = score; inbound = k }
+    }
+    if (inbound) inbound.attr.setW(inbound.i, 0)
+  }
+  function arrive(dt) {
+    const k = inbound
+    if (!k || loader?.hidden === false || document.body.dataset.active !== 'home') return
+    arrivalAge += Math.max(0, dt)
+    const remaining = reducedArrival.matches ? 0 : Math.max(0, 1 - arrivalAge / 2.85)
+    const drift = remaining * remaining
+    if (!remaining) {
+      k.attr.setXYZW(k.i, k.r, k.ph, k.y, k.s)
+      inbound = null
+    } else {
+      // The existing shader supplies the angular speed at each radius.
+      k.attr.setXYZW(k.i, k.r + .92 * drift, k.ph,
+        k.y + 3.95 * drift, k.s * (1 + .48 * drift))
+    }
+    k.attr.needsUpdate = true
+  }
+
   /** World point under a CSS point, on the plane through `through` that faces the camera. */
   const planeHit = (x, y, w, h, through, out) => {
     camera.getWorldDirection(fwd)
@@ -1396,7 +1431,7 @@ function buildScene(renderer, P, paramsRef) {
     let bestScore = Infinity
     const at = new THREE.Vector3()
     for (const k of pickables) {
-      if (k.attr.getW(k.i) < k.s * 0.99) continue
+      if (k === inbound || k.attr.getW(k.i) < k.s * 0.99) continue
       const a = k.ph + t * omega(k.r)
       at.set(Math.cos(a) * k.r, k.y, -Math.sin(a) * k.r).applyMatrix4(belt.matrixWorld)
       const c = toScreen(at, w, h)
@@ -1583,6 +1618,7 @@ function buildScene(renderer, P, paramsRef) {
   }
 
   const step = (dt, w, h) => {
+    if (inbound) arrive(dt)
     const t = shared.uTime.value
     if (free) {
       free.age += dt

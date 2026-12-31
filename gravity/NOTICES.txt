@@ -15,7 +15,7 @@ The illustrated crowd uses the earlier portfolio’s Open Peeps (https://www.ope
 
 Maps
 ----
-City map and data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright), under the Open Database License. The browser applies a monochrome treatment to the standard map tiles.
+The city view projects public landmark coordinates relative to the Bengaluru pin. Positions were checked against the respective Wikipedia articles. The external street map opens on OpenStreetMap (https://www.openstreetmap.org/copyright).
 
 Earth uses Blue Marble Next Generation (https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/), May 2004, courtesy of Reto Stöckli (NASA/GSFC). The image comes from NASA WorldWind (https://github.com/NASAWorldWind/WebWorldWind/blob/develop/images/BMNG_world.topo.bathy.200405.3.2048x1024.jpg). Lighting, atmospheric effects and the Bengaluru marker are added in the browser. NASA media guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/) apply. NASA does not endorse this portfolio.
 

@@ -21,7 +21,7 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends flite
           npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
           python3 tests/voice_input.py "$RUNNER_TEMP/questions.wav"
-          curl -fsSL "https://karthiksamak-git.github.io/karthiksamak-git/index.html?v=605ad18d" -o "$RUNNER_TEMP/portfolio.html"
+          curl -fsSL "https://karthiksamak-git.github.io/karthiksamak-git/index.html?v=8625c83b" -o "$RUNNER_TEMP/portfolio.html"
           grep -F 'robot.js?v=reply2' "$RUNNER_TEMP/portfolio.html" >/dev/null
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/voice.cjs "$RUNNER_TEMP/questions.wav" --live
 
@@ -35,11 +35,17 @@ jobs:
       - name: Compare the Pages release with the tested site
         run: |
           url='https://karthiksamak-git.github.io/karthiksamak-git'
-          for file in gravity/threeui/BellFieldBackground-EQZVJ66X.js gravity/threeui/BoothDisplay-LSX6QMBJ.js gravity/threeui/HomeSky-LLBMQCWB.js gravity/threeui/NOTICE.txt gravity/threeui/NeuformBatchEffects-34DESJBT.js gravity/threeui/NeuformIsolatedEffects-QNDN24TY.js gravity/threeui/StreamConvergenceBackground-YY654MCB.js gravity/threeui/chunk-UYNRH3XT.js gravity/threeui/scene.js gravity/threeui/threeui.css index.html gravity/credits.html gravity/feedback.js gravity/station.css gravity/passage.css gravity/passage.js gravity/robot.js gravity/robot-replies.json gravity/voice/start.json gravity/voice/details.json gravity/voice/explain.json gravity/edition.json gravity/visitor.js gravity/vessel.js gravity/orbit/ship.webp gravity/orbit/angles.webp; do
-            curl --fail --silent --show-error --retry 3 "$url/$file?v=605ad18d" -o "$RUNNER_TEMP/flight.check"
-            cmp "$RUNNER_TEMP/flight.check" "$file"
+          for file in gravity/threeui/BellFieldBackground-EQZVJ66X.js gravity/threeui/BoothDisplay-LSX6QMBJ.js gravity/threeui/HomeSky-LLBMQCWB.js gravity/threeui/NOTICE.txt gravity/threeui/NeuformBatchEffects-34DESJBT.js gravity/threeui/NeuformIsolatedEffects-QNDN24TY.js gravity/threeui/StreamConvergenceBackground-YY654MCB.js gravity/threeui/chunk-UYNRH3XT.js gravity/threeui/scene.js gravity/threeui/threeui.css index.html gravity/NOTICES.txt gravity/feedback.js gravity/station.css gravity/passage.css gravity/passage.js gravity/robot.js gravity/robot-replies.json gravity/voice/start.json gravity/voice/details.json gravity/voice/explain.json gravity/edition.json gravity/visitor.js gravity/vessel.js gravity/orbit/ship.webp gravity/orbit/angles.webp; do
+            curl --fail --silent --show-error --retry 3 "$url/$file?v=8625c83b" -o "$RUNNER_TEMP/flight.check"
+            # The editor publishes the live edition directly to the Pages branch.
+            expected="$file"
+            if [ "$file" = gravity/edition.json ]; then
+              expected="$RUNNER_TEMP/edition.json"
+              curl -fsSL --retry 3 "https://raw.githubusercontent.com/karthiksamak-git/karthiksamak-git/gh-pages/$file" -o "$expected"
+            fi
+            cmp "$RUNNER_TEMP/flight.check" "$expected"
           done
-          echo 'Live version 605ad18d matched the tested site'
+          echo 'Live version 8625c83b matched the tested site'
           npm install --prefix "$RUNNER_TEMP/ui" --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/flight.cjs "$url/index.html?v=605ad18d"
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/effects.cjs "$url/index.html?v=605ad18d"
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/flight.cjs "$url/index.html?v=8625c83b"
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/effects.cjs "$url/index.html?v=8625c83b"

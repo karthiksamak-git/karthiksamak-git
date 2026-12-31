@@ -168,6 +168,10 @@ async function run(){
    await page.waitForSelector('#meet:not([hidden])');
    assert.equal(await page.locator('#home .orbit-links,#home a[href="#guestbook"],#home a[href="#meet"]').count(),0);
    assert.equal(await page.locator('#tabs a[href="#meet"],#contact #guestbook').count(),2);
+   assert.equal(await page.locator('a[href*="credits.html"]').count(),0);
+   assert.deepEqual(await page.locator('#contact footer a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['#home']);
+   assert.equal(fs.existsSync('gravity/credits.html'),false);
+   assert.match(fs.readFileSync('gravity/NOTICES.txt','utf8'),/Permission is hereby granted/);
    const sound=page.locator('#sound');
    assert.equal(await page.locator('#bar button').count(),1);
    assert.equal(await page.locator('#motion,#soundlabel').count(),0);

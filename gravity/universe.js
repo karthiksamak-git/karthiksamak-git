@@ -1,6 +1,6 @@
 'use strict';
 
-/* Third-party notices and visual credits are in gravity/credits.html. */
+/* Third-party notices are in gravity/NOTICES.txt. */
 
 /*
 MIT License
@@ -136,7 +136,7 @@ function makeAtlas(T,land,refresh){
  }
  return {group,place}
 }
-// Adapted from Mario Carrillo's WebGLBlobs for Codrops. MIT, see credits.html.
+// Adapted from Mario Carrillo's WebGLBlobs for Codrops. MIT, see NOTICES.txt.
 // Use continuous normal-space waves to displace a seamless, polished mesh.
 function makeBloom(T){
  const time={value:0};

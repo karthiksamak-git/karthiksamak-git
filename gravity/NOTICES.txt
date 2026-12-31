@@ -1,32 +1,35 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Credits · Karthik Samak</title>
-<link rel="stylesheet" href="./fonts.css">
-<style>
-*{box-sizing:border-box}body{margin:auto;background:#08090a;color:#f3f0e7;max-width:860px;padding:clamp(22px,6vw,70px);font:17px/1.6 Space,Arial,sans-serif}
-a{color:#d9ff73;text-underline-offset:4px}a:hover{color:white}h1{font:italic 400 clamp(66px,8vw,112px)/1 Instrument,Georgia,serif;margin:58px 0 20px}
-h2{font-size:24px;letter-spacing:-.04em;margin-top:42px}p{color:#c2c4c8}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Plex,monospace}
-details{margin:14px 0;padding:19px 0;border-top:1px solid #ffffff2e}summary{cursor:pointer;color:#f3f0e7}
-</style>
-</head>
-<body>
-<a href="../index.html#home">← Karthik Samak</a>
-<h1>Credits</h1>
-<p>Original portfolio scenes include the articulated robot, orbital intro, city zoom and synthesized ambient soundtrack. Project covers are AI-generated illustrations. Original project screenshots appear separately when available.</p>
-<h2>Models and scenes</h2>
-<p>The interactive rings, orbital motion and collision effects build on <a href="https://21st.dev/@kedhareswer/components/asteroid-belt-planet">Asteroid Belt Planet</a> by Kedhareswer Naidu (MIT). The adaptation uses a monochrome stippled surface and responsive framing.</p>
-<p>The metallic form in Work adapts the sphere displacement and color technique from <a href="https://github.com/codrops/WebGLBlobs">WebGLBlobs</a> by Mario Carrillo for Codrops (MIT).</p>
-<p>The illustrated crowd uses the earlier portfolio’s <a href="https://www.openpeeps.com/">Open Peeps</a> figures by Pablo Stanley, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
-<h2>Maps</h2>
-<p>City map and data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database License. The browser applies a monochrome treatment to the standard map tiles.</p>
-<p>Earth uses <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">Blue Marble Next Generation</a>, May 2004, courtesy of Reto Stöckli (NASA/GSFC). The image comes from <a href="https://github.com/NASAWorldWind/WebWorldWind/blob/develop/images/BMNG_world.topo.bathy.200405.3.2048x1024.jpg">NASA WorldWind</a>. Lighting, atmospheric effects and the Bengaluru marker are added in the browser. <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA media guidelines</a> apply. NASA does not endorse this portfolio.</p>
-<p>The intro and map fallback use public-domain land data from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>.</p>
-<h2>Skill orbits</h2>
-<p>The orbit projection and controls were built for this portfolio. The technology icons come from <a href="https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6">Devicon</a> by konpa and contributors. Marks identify the technologies used and belong to their respective owners. No endorsement is implied.</p>
-<details><summary>Devicon license</summary><pre>The MIT License (MIT)
+Karthik Samak portfolio
+Third-party notices and licenses
+
+Original portfolio scenes include the articulated robot, orbital intro, city zoom and synthesized ambient soundtrack. Project covers are AI-generated illustrations. Original project screenshots appear separately when available.
+
+
+Models and scenes
+-----------------
+The interactive rings, orbital motion and collision effects build on Asteroid Belt Planet (https://21st.dev/@kedhareswer/components/asteroid-belt-planet) by Kedhareswer Naidu (MIT). The adaptation uses a monochrome stippled surface and responsive framing.
+
+The metallic form in Work adapts the sphere displacement and color technique from WebGLBlobs (https://github.com/codrops/WebGLBlobs) by Mario Carrillo for Codrops (MIT).
+
+The illustrated crowd uses the earlier portfolio’s Open Peeps (https://www.openpeeps.com/) figures by Pablo Stanley, released under CC0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+
+Maps
+----
+City map and data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright), under the Open Database License. The browser applies a monochrome treatment to the standard map tiles.
+
+Earth uses Blue Marble Next Generation (https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/), May 2004, courtesy of Reto Stöckli (NASA/GSFC). The image comes from NASA WorldWind (https://github.com/NASAWorldWind/WebWorldWind/blob/develop/images/BMNG_world.topo.bathy.200405.3.2048x1024.jpg). Lighting, atmospheric effects and the Bengaluru marker are added in the browser. NASA media guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/) apply. NASA does not endorse this portfolio.
+
+The intro and map fallback use public-domain land data from Natural Earth (https://www.naturalearthdata.com/about/terms-of-use/).
+
+
+Skill orbits
+------------
+The orbit projection and controls were built for this portfolio. The technology icons come from Devicon (https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6) by konpa and contributors. Marks identify the technologies used and belong to their respective owners. No endorsement is implied.
+
+
+Devicon license
+
+The MIT License (MIT)
 
 Copyright (c) 2015 konpa
 
@@ -46,12 +49,21 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-</pre></details>
-<h2>Motion and typography</h2>
-<p><a href="https://threejs.org/">Three.js r170</a> (MIT) and <a href="https://gsap.com/standard-license/">GSAP 3.13</a> (standard no-charge license) retain their original notices in the bundled files. GSAP is copyright GreenSock, 2025.</p>
-<p>Space Grotesk, IBM Plex Mono and Instrument Serif are provided under the SIL Open Font License 1.1. Credits to the Space Grotesk Project Authors, IBM Corp. and Instrument Serif Project Authors. Copyright, reserved names and license texts are included in <a href="./fonts.css">fonts.css</a>.</p>
-<p>The transitions take visual inspiration from <a href="https://techinz.dev/">Galaxy Portfolio</a> by Vladyslav Shtatskyi. Its code and scenes are not included.</p>
-<details><summary>MIT notices for the adapted effects</summary><pre>MIT License
+
+
+
+Motion and typography
+---------------------
+Three.js r170 (https://threejs.org/) (MIT) and GSAP 3.13 (https://gsap.com/standard-license/) (standard no-charge license) retain their original notices in the bundled files. GSAP is copyright GreenSock, 2025.
+
+Space Grotesk, IBM Plex Mono and Instrument Serif are provided under the SIL Open Font License 1.1. Credits to the Space Grotesk Project Authors, IBM Corp. and Instrument Serif Project Authors. Copyright, reserved names and license texts are included in fonts.css (./fonts.css).
+
+The transitions take visual inspiration from Galaxy Portfolio (https://techinz.dev/) by Vladyslav Shtatskyi. Its code and scenes are not included.
+
+
+MIT notices for the adapted effects
+
+MIT License
 
 Copyright (c) 2009 - 2020 [Codrops](https://tympanus.net/codrops)
 Copyright (c) 2026 Kedhareswer Naidu (Asteroid Belt Planet)
@@ -73,8 +85,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-</pre></details>
-<details><summary>Three.js license</summary><pre>The MIT License
+
+
+
+Three.js license
+
+The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -95,10 +111,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-</pre></details>
-<h2>Sound and voice</h2>
-<p>Audio Lines by <a href="https://github.com/Avijit07x/animateicons">Avijit Dey, AnimateIcons</a>, based on <a href="https://lucide.dev/icons/audio-lines">Lucide</a>. Adapted to inline SVG and CSS.</p>
-<details><summary>AnimateIcons and Lucide licenses</summary><pre>MIT License
+
+
+
+Sound and voice
+---------------
+Audio Lines by Avijit Dey, AnimateIcons (https://github.com/Avijit07x/animateicons), based on Lucide (https://lucide.dev/icons/audio-lines). Adapted to inline SVG and CSS.
+
+
+AnimateIcons and Lucide licenses
+
+MIT License
 
 Copyright (c) 2025 Avijit Dey
 
@@ -162,10 +185,16 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.</pre></details>
-<p>The robot’s recorded replies use <a href="https://github.com/festvox/flite">CMU Flite</a> with the male RMS voice, custom pitch and modulation. The two chimes are synthesized on the device.</p>
-<p>After microphone permission, <a href="https://github.com/ccoreilly/vosk-browser">Vosk Browser</a> runs the <a href="https://alphacephei.com/vosk/models">small English model</a> on your device. Only the model and site assets are cached. The site doesn’t upload or save microphone audio or transcripts. <a href="./listen/NOTICES.txt">Licenses and notices</a></p>
-<details><summary>CMU Flite license</summary><pre>                  Language Technologies Institute
+SOFTWARE.
+
+The robot’s recorded replies use CMU Flite (https://github.com/festvox/flite) with the male RMS voice, custom pitch and modulation. The two chimes are synthesized on the device.
+
+After microphone permission, Vosk Browser (https://github.com/ccoreilly/vosk-browser) runs the small English model (https://alphacephei.com/vosk/models) on your device. Only the model and site assets are cached. The site doesn’t upload or save microphone audio or transcripts. Licenses and notices (./listen/NOTICES.txt)
+
+
+CMU Flite license
+
+                  Language Technologies Institute
                      Carnegie Mellon University
                       Copyright (c) 1999-2017
                         All Rights Reserved.
@@ -192,7 +221,6 @@ SOFTWARE.</pre></details>
   WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN
   AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
   ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-  THIS SOFTWARE.</pre></details>
-<p>Cloud Field and CRT by <a href="https://threeui.com/">ThreeUI</a>, Meng To. Local integration with a custom feedback log. <a href="threeui/NOTICE.txt">MIT license and React notices</a>.</p>
-</body>
-</html>
+  THIS SOFTWARE.
+
+Cloud Field and CRT by ThreeUI (https://threeui.com/), Meng To. Local integration with a custom feedback log. MIT license and React notices (threeui/NOTICE.txt).

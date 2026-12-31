@@ -256,7 +256,7 @@ html,body{min-width:0}
 
 #notes article,#guestbook{position:relative}
 footer{gap:16px;flex-wrap:wrap}
-#credit{margin-right:auto}
+#footerText{margin-right:auto}
 @media (min-width:801px) and (max-width:1150px){#crystal{left:34%;opacity:.43}.filters{max-width:45vw}.side #bot{height:310px}}
 @media (max-height:760px) and (min-width:801px){.side{position:static}}
 @media(max-width:800px){
@@ -538,7 +538,7 @@ const arrival=(()=>{
 <a href="#home" class="identity magnet" aria-label="Karthik Samak home"><svg><use href="#orbit"/></svg></a>
 
 <button type="button" class="sound" id="sound" aria-label="Music and sound effects" aria-pressed="false">
- <!-- Audio Lines by Avijit Dey (AnimateIcons / Lucide). Notices in gravity/credits.html. -->
+ <!-- Audio Lines by Avijit Dey (AnimateIcons / Lucide). Notices in gravity/NOTICES.txt. -->
  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
   <path d="M2 10v3" style="--bar-index:0"/>
   <path d="M6 6v11" style="--bar-index:1"/>
@@ -800,7 +800,7 @@ const arrival=(()=>{
 <div id="guestbook" tabindex="-1"><div class="guestTitle"><h3>Guestbook</h3><button class="round" id="refresh" title="Refresh comments" aria-label="Refresh comments">↻</button></div>
 <p id="guestStatus" role="status"></p><div id="notes"></div>
 <a class="outline" href="https://github.com/karthiksamak-git/karthiksamak-git/issues/1#issuecomment-new" target="_blank" rel="noopener noreferrer">Comment on GitHub <svg><use href="#out"/></svg></a></div>
-<footer><span id="credit"></span><a href="./gravity/credits.html?v=station1" target="_blank" rel="noopener">Credits</a><a href="#home">Home</a></footer></section>
+<footer><span id="footerText"></span><a href="#home">Home</a></footer></section>
 </main>
 <dialog id="project" aria-labelledby="projectName"><div class="dialogtop"><span id="projectType" class="label"></span><button class="round" id="close" aria-label="Close project">×</button></div>
 <h3 id="projectName"></h3><div id="capture" hidden></div><p id="detail"></p><div id="stack"></div>
@@ -1216,7 +1216,7 @@ for(const l of cfg.links.filter(x=>x.visible&&safe(x.linkUrl))){
  const a=node('a',l.label);a.href=safe(l.linkUrl);a.rel='noopener noreferrer';a.target='_blank';a.append(svg('out'));$('socials').append(a)
 }
 $('mail').href='mailto:'+contact.email;$('mail').firstElementChild.textContent=contact.email;
-$('credit').textContent=site.footer;$('copy').textContent=contact.copy;
+$('footerText').textContent=site.footer;$('copy').textContent=contact.copy;
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(contact.email);notice(contact.copied)}
  catch{const r=document.createRange();r.selectNodeContents($('mail').firstElementChild);getSelection().removeAllRanges();getSelection().addRange(r);notice('Email selected')}

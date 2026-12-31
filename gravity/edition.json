@@ -1,5 +1,5 @@
 {
-  "revision": "edit-mybem5io",
+  "revision": "edit-mybethi6",
   "content": {
     "orbits": [
       {
@@ -431,8 +431,8 @@
       "tilt": 19,
       "clouds": true,
       "visitors": true,
-      "visitorMinSeconds": 1,
-      "visitorMaxSeconds": 5,
+      "visitorMinSeconds": 20,
+      "visitorMaxSeconds": 50,
       "sound": true,
       "showRobot": true,
       "showCrowd": true,

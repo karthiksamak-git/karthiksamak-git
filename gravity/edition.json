@@ -1,5 +1,5 @@
 {
-  "revision": "edit-mybekeej",
+  "revision": "edit-mybem5io",
   "content": {
     "orbits": [
       {
@@ -431,8 +431,8 @@
       "tilt": 19,
       "clouds": true,
       "visitors": true,
-      "visitorMinSeconds": 5,
-      "visitorMaxSeconds": 20,
+      "visitorMinSeconds": 1,
+      "visitorMaxSeconds": 5,
       "sound": true,
       "showRobot": true,
       "showCrowd": true,

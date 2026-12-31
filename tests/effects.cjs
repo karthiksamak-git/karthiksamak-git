@@ -5,6 +5,7 @@ const root=process.argv[2]||'http://127.0.0.1:8000/index.html';
 const site=new URL(root);
 async function check(browser,width,height,scale){
  const touch=width<800,errors=[],requested=[],posts=[];
+ let saved=null;
  const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:scale});
  page.setDefaultTimeout(30000);
  page.on('pageerror',e=>errors.push(e.message));
@@ -13,10 +14,19 @@ async function check(browser,width,height,scale){
    const u=new URL(r.request().url());
    if(u.pathname.includes('/threeui/'))requested.push(u.pathname);
    if(u.origin===site.origin||u.protocol==='data:')return r.continue();
-   if(u.hostname==='api-v2.appdeploy.ai' && u.pathname.endsWith('/api/feedback')){
+   if(u.hostname==='api-v2.appdeploy.ai' && u.pathname.endsWith('/api/board')){
      const body=JSON.parse(r.request().postData());
+     const reply=(json,status=200)=>r.fulfill({headers:{'Access-Control-Allow-Origin':site.origin},status,json});
+     if(body.action==='list')return reply({messages:saved?[saved]:[],before:null,counts:[0,0,0,saved?1:0,0]});
+     if(body.action==='withdraw'){
+       if(!saved||body.number!==saved.number||body.requestId!==posts[1].requestId)return reply({},403);
+       saved=null;return reply({removed:body.number});
+     }
+     if(body.action!=='publish'||body.visibility!=='public')return reply({},422);
      posts.push(body);
-     return r.fulfill({headers:{'Access-Control-Allow-Origin':site.origin},status:posts.length===1?503:200,json:{received:posts.length>1}});
+     if(posts.length===1)return reply({},503);
+     saved={number:1,message:body.message,stars:body.stars,sentAt:new Date().toISOString()};
+     return reply({received:true,number:saved.number,sentAt:saved.sentAt});
    }
    if(u.host==='api.github.com')return r.fulfill({json:[]});
    return r.abort();
@@ -62,7 +72,8 @@ async function check(browser,width,height,scale){
    assert.ok(await page.locator('#guestbook').isVisible());
    const dimensions=await page.locator('#boothScreen canvas').evaluate(c=>[c.width,c.clientWidth,innerWidth,document.documentElement.scrollWidth]);
    assert.ok(dimensions[0]>=dimensions[1]-1 && dimensions[0]<=1920&&dimensions[3]<=dimensions[2]+1,'CRT size '+dimensions);
-   const input=page.locator('#feedbackNote');
+   const input=page.locator('#boothScreen #feedbackNote');
+   await page.locator('#wallRows .emptyWall').waitFor();
    await input.fill('   ');
    await page.locator('#logbook button[type=submit]').click();
    assert.equal(await input.evaluate(e=>e.validity.valid),false);
@@ -86,14 +97,20 @@ async function check(browser,width,height,scale){
    assert.equal(posts.length,1);
    assert.equal(posts[0].stars,4);
    assert.equal(posts[0].message,'Great launch & orbit!');
-   assert.match(posts[0].requestId,/^[a-f0-9]{32}$/);
-   await page.locator('#sendNote').click();
+   assert.match(posts[0].requestId,/^[a-f0-9]{64}$/);
+   await input.press('Enter');
    await page.locator('#delivery[data-state="ok"]').waitFor();
    assert.equal(posts.length,2);
    assert.deepEqual(posts[0],posts[1]);
    assert.equal(await input.inputValue(),'');
    assert.equal(await page.locator('input[name=stars]:checked').count(),0);
    assert.equal(new URL(page.url()).hash,'#booth');
+   await page.locator('#wallRows .removePost').waitFor();
+   assert.equal(await page.locator('#wallRows article p').innerText(),posts[0].message);
+   await page.locator('#undoPost').click();
+   await page.locator('#wallRows .emptyWall').waitFor();
+   assert.equal(saved,null);
+   assert.equal(await input.inputValue(),posts[0].message);
    await page.goto(root+'#home');
    await page.waitForSelector('#home:not([hidden])');
    assert.equal(await page.locator('#cloudLayer iframe').count(),0);

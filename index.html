@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="./gravity/fonts.css">
 <link rel="modulepreload" href="./gravity/three.module.min.js">
 <link rel="stylesheet" href="./gravity/threeui/threeui.css">
-<link rel="stylesheet" href="./gravity/station.css?v=signal2">
+<link rel="stylesheet" href="./gravity/station.css?v=booth4">
 <script defer src="./gravity/visitor.js?v=range1"></script>
-<script defer src="./gravity/feedback.js?v=signal1"></script>
+<script defer src="./gravity/feedback.js?v=booth4"></script>
 <script defer src="./gravity/gsap.min.js"></script>
-<script defer src="./gravity/universe.js?v=signal1"></script>
-<script defer src="./gravity/sound.js?v=flight-1"></script>
+<script defer src="./gravity/universe.js?v=arrival2"></script>
+<script defer src="./gravity/sound.js?v=booth4"></script>
 <script defer src="./gravity/vessel.js?v=1"></script>
 <script defer src="./gravity/passage.js?v=ascent1"></script>
 <script defer src="./gravity/robot.js?v=reply2"></script>
@@ -81,7 +81,7 @@ h1 b,h2 b{font:inherit;color:var(--acid);letter-spacing:0}
 .quiet svg,.socials svg{width:15px;height:15px}
 .actions svg,.outline svg,.socials svg{transition:transform .32s}
 .cta:hover svg,.quiet:hover svg,.socials a:hover svg{transform:translateX(4px)}
-.quiet:hover,.socials a:hover,footer a:hover,.row button:hover{color:var(--acid)}
+.quiet:hover,.socials a:hover,.row button:hover{color:var(--acid)}
 .horizon{position:absolute;bottom:32px;left:var(--side);right:var(--side);color:var(--muted)}
 .location{gap:12px}.location i{width:6px;height:6px;background:var(--muted);box-shadow:none}
 .location time{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -255,8 +255,8 @@ html,body{min-width:0}
 #hand{transition:transform .22s}
 
 #notes article,#guestbook{position:relative}
-footer{gap:16px;flex-wrap:wrap}
-#footerText{margin-right:auto}
+#contact footer{justify-content:center;text-align:center;overflow-wrap:anywhere}
+#contact footer,#footerText{scroll-margin-bottom:calc(123px + env(safe-area-inset-bottom))}
 @media (min-width:801px) and (max-width:1150px){#crystal{left:34%;opacity:.43}.filters{max-width:45vw}.side #bot{height:310px}}
 @media (max-height:760px) and (min-width:801px){.side{position:static}}
 @media(max-width:800px){
@@ -299,11 +299,9 @@ html:has(#arrival:not([hidden]):not(.depart)){overflow:hidden}
 #globeFrame:has(#city.loaded) #world{cursor:pointer}
 #city{position:absolute;inset:0;overflow:hidden;z-index:2;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s;background:#161718}
 #city.loaded{opacity:1}
-#city>div{position:absolute;inset:0;filter:grayscale(1) invert(1) contrast(.91) sepia(.1);overflow:hidden}
-#city img{position:absolute;width:256px;height:256px;max-width:none}
+#city.loaded.compact + #beacon span{display:none}
+#city canvas{display:block;width:100%;height:100%}
 #city:after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px #f3f0e742,inset 0 0 52px 4px #08090ab5}
-#attribution,#mapStatus{position:absolute;bottom:-27px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--ink)}
-#attribution{text-decoration:underline;text-underline-offset:3px}
 #beacon{width:44px;height:44px;position:absolute;left:calc(50% - 22px);top:calc(50% - 22px);z-index:3;display:grid;place-items:center;color:var(--acid)}
 #beacon:after,#beacon:before{content:'';position:absolute;border-radius:50%;border:1.5px solid currentColor;width:10px;height:10px}
 #beacon:before{box-shadow:0 0 0 4px #08090a9c,0 0 17px #d9ff7344;background:currentColor}
@@ -452,6 +450,22 @@ body.paused #tabs *,body.paused #tabs :before,body.paused #tabs :after{transitio
 body.paused #tabs{--peak:12px}
 @media(prefers-reduced-motion:reduce){#tabs{--peak:12px}}
 @media(max-width:305px){body.paused #tabs{--peak:6px}}
+/* Leave both the message and the Send button reachable on short screens. */
+@media(min-width:540px) and (max-height:620px){
+ body:is([data-active=home],[data-active=contact]) #tabs{
+  top:calc(12px + env(safe-area-inset-top));bottom:auto;--tile:36px;--floor:11px;--peak:7px;--gap:12px;--pad:6px
+ }
+ body:is([data-active=home],[data-active=contact]) #tabs .dock-name{top:calc(100% + 6px);bottom:auto;height:max-content}
+ body[data-active=contact] #contact{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+ #contact footer,#footerText{scroll-margin-bottom:calc(44px + env(safe-area-inset-bottom))}
+}
+@media(min-width:801px) and (max-height:620px){
+ #home{min-height:442px;padding:76px 0 58px}
+ #home .horizon{bottom:16px}
+ #home .intro{margin-top:0}
+ #home h1{font-size:calc(clamp(58px,13.2vh,82px)*var(--zoom,1));margin:14px 0 18px -.056em}
+ #home #summary{font-size:16px}
+}
 #cursor.overDock{visibility:hidden}
 .roleLine{font-family:Plex,monospace;font-size:clamp(22px,2.36vw,44px);line-height:1.3;font-weight:600;letter-spacing:.036em;gap:.61em}
 @media(max-width:800px){.roleLine{font-size:clamp(13px,5.28vw,28px);letter-spacing:.026em;gap:.55em}}
@@ -733,13 +747,11 @@ const arrival=(()=>{
   </div>
   <div id="globeFrame">
    <canvas id="world" role="button" tabindex="0" aria-label="Open the Bengaluru globe"></canvas>
-   <div id="city" aria-hidden="true" hidden></div>
+   <div id="city" hidden><canvas role="img" aria-label="Bengaluru landmarks"></canvas></div>
    <button type="button" id="beacon" aria-label="Zoom to Bengaluru city center"><span>Bengaluru</span></button>
   </div>
 
   <output id="skillName" hidden></output>
-  <span id="mapStatus" role="status"></span>
-  <a id="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap contributors</a>
  </div>
  </div>
 </section>
@@ -779,28 +791,56 @@ const arrival=(()=>{
 <div class="crowd" id="crowd" aria-hidden="true"></div>
 <section id="booth" aria-labelledby="boothTitle" tabindex="-1">
  <h3 id="boothTitle">Feedback <em>booth</em><b>.</b></h3>
- <div class="station">
-  <div class="monitor" aria-hidden="true">
-   <div id="boothScreen"><div class="mount"></div><div class="noScreen"><span>To Karthik Samak</span><p id="paper"></p></div></div>
-   <div class="bezel"><span><i></i>Bengaluru</span><div></div><span>12.97° N</span></div>
-  </div>
-  <form id="logbook" method="post" autocomplete="off">
-   <input type="text" hidden tabindex="-1" aria-hidden="true" name="website" autocomplete="off">
-   <fieldset><legend>How was the trip?</legend>
+ <div class="station monitor">
+  <div id="boothScreen">
+   <form id="logbook" method="post" autocomplete="off" novalidate>
+    <input type="text" hidden tabindex="-1" aria-hidden="true" name="website" autocomplete="off">
+    <div class="signalArt" aria-hidden="true">
+     <div class="mount"></div>
+     <div id="paper">
+      <svg viewBox="0 0 176 74" fill="none" stroke="currentColor" stroke-width="1.5">
+       <defs><clipPath id="disk"><circle cx="88" cy="36" r="27"/></clipPath></defs>
+       <g transform="rotate(-18 88 36)">
+        <ellipse cx="88" cy="36" rx="63" ry="11" opacity=".4"/>
+        <circle cx="88" cy="36" r="27" fill="#062019"/>
+        <path d="M49 16H123 M49 20H123 M49 26H123 M49 29H123 M49 39H123 M49 46H123 M49 50H123 M49 53H123 M49 59H123" clip-path="url(#disk)" opacity=".45"/>
+        <path d="M61 26C10 29 9 48 88 48S166 29 115 26 M24 39C34 57 142 57 152 39"/>
+       </g>
+       <path d="M34 13v10m-5-5h10m98 32v8m-4-4h8M9 42h3m124-32h3M47 65h3" stroke-linecap="round"/>
+      </svg>
+     </div>
+    </div>
+    <fieldset><legend>How was the trip?</legend>
     <div class="stars"><label><input type="radio" required name="stars" value="1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><label><input type="radio" name="stars" value="5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 8.5 22 9.5 17 14.5 18.2 22 12 18.4 5.8 22 7 14.5 2 9.5 9 8.5Z"/></svg></label><output id="ratingLabel"></output></div>
    </fieldset>
-   <label for="feedbackNote">Your message</label>
-   <div class="logEntry"><textarea id="feedbackNote" maxlength="140" rows="3" required placeholder="What stood out? What could be better?"></textarea>
-   <span id="charCount" aria-hidden="true">0 / 140</span></div>
-   <div class="actions"><button type="submit" class="cta" id="sendNote" disabled><span>Send feedback</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 15 22l-4-9-9-4 20-7ZM11 13 22 2"/></svg></button><button type="button" class="quiet" id="copyDraft">Copy note</button></div>
-   <p id="delivery" role="status">Your rating and message go privately to Karthik.</p>
-  </form>
+    <div class="transmit">
+     <div class="composeLabel"><label for="feedbackNote">Your message</label><span id="charCount">0 / 140</span></div>
+     <div class="promptLine"><span aria-hidden="true">›</span><textarea id="feedbackNote" rows="3" maxlength="140" enterkeyhint="send" aria-describedby="postPrivacy delivery" required placeholder="What stood out? What could be better?"></textarea></div>
+    </div>
+    <div class="postActions">
+     <button type="submit" id="sendNote" disabled><span>Post feedback</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 15 22l-4-9-9-4 20-7ZM11 13 22 2"/></svg></button>
+     <button type="button" id="copyDraft" title="Copy note" aria-label="Copy note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button>
+    </div>
+    <p id="postPrivacy">Public &amp; anonymous<span class="keyHint"> · Enter to post</span></p>
+    <div class="deliveryLine"><span id="delivery" role="status"></span><button type="button" id="undoPost" hidden>Undo</button></div>
+   </form>
+   <section id="wall" aria-labelledby="wallHeading">
+    <div class="wallTop"><h4 id="wallHeading">Public feedback</h4>
+     <button type="button" id="reloadWall" title="Refresh feedback" aria-label="Refresh public feedback"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
+    </div>
+    <div id="wallStats"></div>
+    <div id="wallRows" aria-busy="false"></div>
+    <div class="wallPager" hidden><button type="button" id="wallNewer">← Newer</button><button type="button" id="wallOlder">Older →</button></div>
+    <div id="wallState" role="status"></div>
+   </section>
+  </div>
+  <div class="bezel" aria-hidden="true"><span><i></i>Bengaluru</span><div></div><span>12.97° N</span></div>
  </div>
 </section>
 <div id="guestbook" tabindex="-1"><div class="guestTitle"><h3>Guestbook</h3><button class="round" id="refresh" title="Refresh comments" aria-label="Refresh comments">↻</button></div>
 <p id="guestStatus" role="status"></p><div id="notes"></div>
 <a class="outline" href="https://github.com/karthiksamak-git/karthiksamak-git/issues/1#issuecomment-new" target="_blank" rel="noopener noreferrer">Comment on GitHub <svg><use href="#out"/></svg></a></div>
-<footer><span id="footerText"></span><a href="#home">Home</a></footer></section>
+<footer><span id="footerText"></span></footer></section>
 </main>
 <dialog id="project" aria-labelledby="projectName"><div class="dialogtop"><span id="projectType" class="label"></span><button class="round" id="close" aria-label="Close project">×</button></div>
 <h3 id="projectName"></h3><div id="capture" hidden></div><p id="detail"></p><div id="stack"></div>
@@ -1300,6 +1340,7 @@ reduce.onchange=()=>{paused=reduce.matches||!m.play;motion();cosmos?.state();if(
 // Navigation also works if the browser cannot load the sound module.
 const playSound=typeof bindPortfolioSound==='function'?bindPortfolioSound($('sound'),notice):null;
 if(!playSound)$('sound').hidden=true;
+$('logbook').addEventListener('boothsound',e=>playSound?.('typeKey',e.detail));
 const robot=flags.showRobot!==false&&typeof bindRobot==='function'
  ? bindRobot($('bot'),$('botStatus'),notice,on=>playSound?.('duck',on),cfg.robot?.answers) : null;
 
@@ -1419,16 +1460,16 @@ function earthTexture(c,w,h,r,spin,tilt,t,force){
  c.drawImage(chart.out,-r,-r,2*r,2*r);
  return true
 }
-// Public city center. Sphere, map tiles, pin, coordinate text and external link
+// Public city center. Sphere, landmarks, pin, coordinate text and external link
 // all derive from this one location. No device position is requested.
 const pin={lat:12.9716,lon:77.5946};
 const longitude=pin.lon*rad,latitude=pin.lat*rad;
 const globe=$('world'),con=globe.getContext('2d'),frame=$('globeFrame'),beacon=$('beacon');
-const city=$('city'),attrib=$('attribution'),status=$('mapStatus');
+const city=$('city');
 $('coords').textContent=pin.lat.toFixed(4)+'° N  ·  '+pin.lon.toFixed(4)+'° E';
 $('mapLink').href='https://www.openstreetmap.org/?mlat='+pin.lat+'&mlon='+pin.lon+'#map=15/'+pin.lat+'/'+pin.lon;
 let attractor,earthFrame=0,spin=longitude,tilt=latitude,earthLast=0,earthTime=0,globeUntil=0;
-let level=0,target=0,zoom=1,mapKey='',loadedKey='',generation=0,delayTiles;
+let level=0,target=0,zoom=1,mapKey='';
 const touches=new Map();
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const arc=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -1586,9 +1627,7 @@ function exploreEarth(show){
  if(!show){
   const leavingCity=!city.hidden&&city.classList.contains('loaded');
   touches.clear();target=level=0;spin=longitude;tilt=latitude;globeUntil=earthTime+1.3;updateZoom();
-  // Late map responses must never cover the small Earth on return.
-  ++generation;clearTimeout(delayTiles);mapKey='';city.hidden=true;
-  city.classList.remove('loaded');attrib.hidden=true;status.textContent='';
+  mapKey='';city.hidden=true;city.classList.remove('loaded');
   beacon.setAttribute('aria-label','Zoom to Bengaluru city center');
   if(leavingCity&&!paused)frame.animate([{filter:'brightness(.66)',opacity:.62},{filter:'none',opacity:1}],{duration:330,easing:'ease-out'});
   if(document.activeElement===beacon||document.activeElement===$('backGalaxy'))globe.focus({preventScroll:true})
@@ -1604,45 +1643,85 @@ function fitWorld(){
  const res=Math.min(1.85,devicePixelRatio),w=Math.round(globe.clientWidth*res),h=Math.round(globe.clientHeight*res);
  if(w!==globe.width||h!==globe.height){globe.width=w;globe.height=h;con.setTransform(res,0,0,res,0,0)}
 }
-// Only fetch visible tiles for a settled close view. Browser HTTP caching is left intact.
+// Local azimuth and ground distances around the public pin. Zooming and
+// resizing redraw the same positions, independent of a map tile service.
+const landmarks=[
+ ['Vidhana Soudha',12.9796,77.5906],['MG Road Metro',12.975536,77.60683],
+ ['Kanteerava',12.9688194,77.5913083],['Lalbagh',12.950771,77.584236],
+ ['Cubbon Park',12.975,77.59333],['Bengaluru Palace',12.9987,77.592],
+ ['Bengaluru Fort',12.962875,77.575956],['Ulsoor Lake',12.981472,77.619214],
+ ['KSR Bengaluru',12.97833,77.56944],['UB City',12.97175,77.595833],
+ ['Chinnaswamy Stadium',12.97889,77.59944],["St. Mark’s",12.976028,77.600153],
+ ['Science Museum',12.9751,77.5964]
+].map(([name,lat,lon])=>[name,(lon-pin.lon)*111320*Math.cos(latitude),(pin.lat-lat)*110630]);
 function cityLayer(w,h){
- const z=level>=2.38?Math.min(15,12+Math.floor(level-2.38+.001)):0;
- const key=z?[w,h,z].join(':'):'';
+ const scale=Math.min(2,devicePixelRatio||1);
+ const step=level>=2.38?Math.round((level-2.38)*60):-1;
+ const key=step<0?'':[w,h,step,scale].join(':');
  if(key===mapKey)return;
- mapKey=key;const id=++generation;clearTimeout(delayTiles);
- if(!key){
-  city.hidden=true;city.classList.remove('loaded');attrib.hidden=true;status.textContent='';
-  return
+ mapKey=key;
+ city.hidden=!key;city.classList.toggle('loaded',!!key);
+ if(!key)return;
+ const map=city.firstElementChild,g=map.getContext('2d');
+ const radius=Math.min(w,h)/2,compact=w<495;
+ city.classList.toggle('compact',compact);
+ const range=compact?3600*Math.pow(2,-step/85):5400*Math.pow(2,-step/76);
+ const pixels=radius/range;
+ const unit=range>3000?1000:range>1500?500:250;
+ map.width=Math.round(w*scale);map.height=Math.round(h*scale);
+ g.setTransform(scale,0,0,scale,map.width/2,map.height/2);
+ const disk=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,tau)};
+ const line=(x,y,X,Y)=>{g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()};
+ const tint=g.createRadialGradient(0,0,0,0,0,radius);
+ tint.addColorStop(0,'#1d2b29');tint.addColorStop(.68,'#0b131a');tint.addColorStop(1,'#070a10');
+ g.fillStyle=tint;g.fillRect(-radius,-radius,w,h);
+ g.fillStyle='#cfe5d826';
+ const gap=unit*pixels/(radius>215?5:3);
+ for(let x=0;x<radius;x+=gap)for(let y=0;y<radius;y+=gap){
+  g.fillRect(x,y,1,1);g.fillRect(-x,y,1,1);g.fillRect(x,-y,1,1);g.fillRect(-x,-y,1,1)
  }
- city.hidden=false;
- if(key===loadedKey){city.classList.add('loaded');attrib.hidden=false;status.textContent='';return}
- if(attrib.hidden)status.textContent='Loading Bengaluru…';
- delayTiles=setTimeout(()=>{
-  if(id!==generation||active!=='meet'){if(id===generation)mapKey='';return}
-  const n=2**z;
-  const cx=(pin.lon+180)/360*n*256,cy=(1-Math.asinh(Math.tan(latitude))/Math.PI)/2*n*256;
-  const left=Math.round(cx-w/2),top=Math.round(cy-h/2),layer=node('div');
-  const tiles=[];
-  for(let y=Math.floor(top/256);y*256<top+h;y++){
-   for(let x=Math.floor(left/256);x*256<left+w;x++){
-    const dx=x*256-left,dy=y*256-top;
-    if(Math.hypot(clamp(w/2,dx,dx+256)-w/2,clamp(h/2,dy,dy+256)-h/2)>w/2+1)continue;
-    const img=node('img');img.alt='';img.width=img.height=256;
-    img.style.left=dx+'px';img.style.top=dy+'px';
-    img.referrerPolicy='strict-origin-when-cross-origin';
-    tiles.push(new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject}));
-    img.src='https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';layer.append(img)
-   }
+ for(let m=unit;m<range;m+=unit){
+  g.strokeStyle=m%(2*unit)?'#a3d6cc26':'#9cc5c440';
+  disk(0,0,m*pixels);g.stroke()
+ }
+ const edge=radius-5;
+ for(let i=0;i<120;i++){
+  const a=tau*i/120,x=Math.cos(a),y=Math.sin(a),r=edge-(i%10?4:11);
+  g.strokeStyle=i%10?'#d7ead537':'#e5f5d57a';line(x*r,y*r,x*edge,y*edge)
+ }
+ g.setLineDash([2,6]);g.strokeStyle='#d0e8db35';
+ line(0,-edge+28,0,edge-36);line(-edge+13,0,edge-13,0);g.setLineDash([]);
+ g.textAlign='center';g.textBaseline='middle';
+ g.font='bold 11px monospace';g.fillStyle='#dcff83';g.fillText('N',0,-edge+21);
+ g.fillStyle='#bdcfcc';g.font='11px monospace';
+ const bar=unit*pixels/2;
+ g.fillText(unit===1000?'1 km':unit+' m',0,edge-34);
+ g.strokeStyle='#bdcfcc';line(-bar,edge-23,bar,edge-23);
+ for(const x of [-bar,bar])line(x,edge-26,x,edge-20);
+ // Reserve room for the pin and label, north and scale. Test the full
+ // rectangle of every place name against the circular glass and other text.
+ const taken=[compact?[-12,-12,12,12]:[-57,-60,57,16],[-18,-radius,18,-edge+32],[-bar-8,edge-47,bar+8,edge]];
+ const blocked=([l,t,r,b])=>taken.some(([x,y,X,Y])=>l<=X&&r>=x&&t<=Y&&b>=y);
+ const labels=[];
+ g.font='500 '+clamp(w/38,11,14)+'px Space, Arial, sans-serif';
+ for(const [name,east,south] of landmarks){
+  const x=east*pixels,y=south*pixels;
+  if(Math.hypot(x,y)>edge-15||blocked([x-6,y-6,x+6,y+6]))continue;
+  const half=g.measureText(name).width/2+4;
+  const side=x<0?-1:1,up=y<0?-1:1;
+  const inset=clamp(x,-edge+half+22,edge-half-22)-x;
+  for(const [dx,dy] of [[side*(half+8),0],[inset,20*up],[inset,-20*up],[-side*(half+8),0],[-side*half*.5,20*up],[-side*half*.5,-20*up]]){
+   const cx=x+dx,cy=y+dy;
+   const box=[cx-half,cy-11,cx+half,cy+11];
+   if(blocked(box)||Math.hypot(Math.abs(cx)+half,Math.abs(cy)+11)>edge-13)continue;
+   taken.push(box,[x-7,y-7,x+7,y+7]);labels.push(name);
+   g.shadowColor='#baffd0';g.shadowBlur=6;g.fillStyle='#d6f3e4';disk(x,y,2.6);g.fill();
+   g.shadowBlur=0;g.strokeStyle='#b3e7cc70';disk(x,y,5.6);g.stroke();
+   g.strokeStyle='#0c161a';g.lineWidth=3;g.strokeText(name,cx,cy);g.lineWidth=1;g.fillText(name,cx,cy);
+   break
   }
-  Promise.all(tiles).then(()=>{
-   if(id!==generation)return;
-   loadedKey=key;city.replaceChildren(layer);city.classList.add('loaded');
-   attrib.hidden=false;status.textContent=''
-  }).catch(()=>{
-   if(id!==generation)return;
-   if(attrib.hidden)status.textContent='Map unavailable. Open Bengaluru, India ↗'
-  })
- },160)
+ }
+ map.setAttribute('aria-label','Bengaluru city center.'+(labels.length?' Nearby landmarks include '+labels.join(', ')+'.':''));
 }
 function drawWorld(force=false){
  const w=globe.clientWidth,h=globe.clientHeight,R=Math.min(w,h)*.425*zoom;

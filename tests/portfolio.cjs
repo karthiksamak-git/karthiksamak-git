@@ -153,11 +153,10 @@ async function run(){
    const page=await browser.newPage({viewport:{width,height:820},hasTouch:touch,isMobile:touch,reducedMotion:'no-preference'});
    page.on('pageerror',e=>{console.log('Page error',e.message);errors.push(e.message)});
    page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Shader Error'))errors.push(m.text().slice(0,300))});
-   // Keep third-party illustrations, comments and street tiles outside the test.
+   // Keep third-party illustrations and comments outside the test.
    await page.route('**/*',r=>{
     const u=new URL(r.request().url());
     if(u.hostname==='127.0.0.1'||u.protocol==='data:')return r.continue();
-    if(u.hostname==='tile.openstreetmap.org')return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"></svg>'});
     if(u.hostname==='api.github.com')return r.fulfill({json:[]});
     return r.abort()
    });
@@ -169,7 +168,8 @@ async function run(){
    assert.equal(await page.locator('#home .orbit-links,#home a[href="#guestbook"],#home a[href="#meet"]').count(),0);
    assert.equal(await page.locator('#tabs a[href="#meet"],#contact #guestbook').count(),2);
    assert.equal(await page.locator('a[href*="credits.html"]').count(),0);
-   assert.deepEqual(await page.locator('#contact footer a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['#home']);
+   assert.equal(await page.locator('#contact footer a').count(),0);
+   assert.equal((await page.locator('#footerText').textContent()).trim(),'© Karthik Samak');
    assert.equal(fs.existsSync('gravity/credits.html'),false);
    assert.match(fs.readFileSync('gravity/NOTICES.txt','utf8'),/Permission is hereby granted/);
    const sound=page.locator('#sound');
@@ -200,6 +200,8 @@ async function run(){
     await page.waitForTimeout(950);
     await page.locator('#world').press('Enter');
     await page.waitForSelector('#city.loaded',{timeout:9000});
+    assert.equal(await page.locator('#attribution,#city img').count(),0);
+    assert.ok(await page.locator('#city canvas').evaluate(c=>c.width>=c.clientWidth-1&&c.getAttribute('aria-label').includes('Bengaluru')));
     const pin=await page.locator('#beacon').boundingBox(),globe=await page.locator('#globeFrame').boundingBox();
     assert.ok(Math.abs(pin.x+pin.width/2-globe.x-globe.width/2)<2 && Math.abs(pin.y+pin.height/2-globe.y-globe.height/2)<2,'pin must stay centered');
     assert.match(await page.locator('#mapLink').getAttribute('href'),/12\.9716.*77\.5946/);

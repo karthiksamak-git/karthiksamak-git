@@ -114,6 +114,8 @@ async function checkRobot(page) {
   const m={};
   return qs.map(([q])=>robotAnswer(q,m));
  },questions),questions.map(([,key])=>key));
+ assert.equal(await page.evaluate(()=>needsDetail('Which of his projects use machine learning?', 'profile.projects')),true);
+ assert.equal(await page.evaluate(()=>needsDetail('What are his hobbies?', 'profile.hobbies')),false);
  assert.equal(await page.evaluate(()=>computedAnswer("what is six times four")),'The answer is 24.');
  assert.equal(await page.evaluate(()=>computedAnswer("eight divided by zero")),'Division by zero is undefined.');
  assert.ok(!await page.evaluate(()=>bindRobot.toString().includes('Try “')));

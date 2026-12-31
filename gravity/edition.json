@@ -1,5 +1,5 @@
 {
-  "revision": "edit-my7mf0j6",
+  "revision": "edit-mybei394",
   "content": {
     "orbits": [
       {
@@ -431,6 +431,8 @@
       "tilt": 19,
       "clouds": true,
       "visitors": true,
+      "visitorMinSeconds": 20,
+      "visitorMaxSeconds": 110,
       "sound": true,
       "showRobot": true,
       "showCrowd": true,

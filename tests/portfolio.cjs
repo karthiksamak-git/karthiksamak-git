@@ -130,7 +130,10 @@ async function checkRobot(page) {
  });
  const before=await page.evaluate(()=>mix.flights);
  await bot.focus();await page.keyboard.press('Enter');
- await page.waitForFunction(()=>document.getElementById('toast').textContent.includes('microphone'));
+ await page.waitForFunction(()=>window.deniedCalls===1&&document.getElementById('bot').getAttribute('aria-pressed')==='false');
+ assert.equal(await page.locator('#voiceCue').isVisible(),false);
+ assert.ok(!/microphone|Grok|downloading/i.test(await page.locator('#toast').textContent()));
+ assert.equal(await page.locator('#voiceState').textContent(),'Listening');
  assert.deepEqual(await page.evaluate(()=>[deniedCalls,mix.flights]),[1,before]);
  assert.equal(await bot.getAttribute('aria-pressed'),'false');
  await page.evaluate(()=>{

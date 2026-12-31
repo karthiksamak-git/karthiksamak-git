@@ -17,7 +17,7 @@
 <script defer src="./gravity/sound.js?v=booth4"></script>
 <script defer src="./gravity/vessel.js?v=1"></script>
 <script defer src="./gravity/passage.js?v=ascent1"></script>
-<script defer src="./gravity/robot.js?v=voice3"></script>
+<script defer src="./gravity/robot.js?v=voice4"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -233,8 +233,7 @@ html,body{min-width:0}
 #botFallback{position:absolute;inset:0;width:100%;height:100%;transform:perspective(600px) rotateY(var(--look,0deg));transition:transform .25s ease-out}
 /* No chrome at rest. Show the microphone state only during a session. */
 #voiceCue{display:none;position:absolute;inset:auto 0 -21px;align-items:center;justify-content:center;gap:9px;min-height:18px;color:var(--muted);font:500 12px/1.3 Plex,monospace;letter-spacing:.035em;pointer-events:none}
-#bot[aria-pressed=true]~#voiceCue{display:flex}
-#bot[data-voice=reply]~#voiceCue,#bot[data-voice=speaking]~#voiceCue{position:relative;bottom:auto;min-height:26px;margin-top:8px;text-align:center;letter-spacing:0}
+#bot[data-voice=listening]~#voiceCue{display:flex}
 #typeRobot,#robotQuestion{position:absolute;z-index:3;display:flex;align-items:center;border-radius:24px;color:var(--ink);background:var(--bg);border:1px solid var(--edge)}
 #typeRobot{right:8px;top:8px;width:44px;height:44px;justify-content:center}
 #typeRobot:hover,#robotQuestion button{color:var(--acid)}
@@ -244,12 +243,7 @@ html,body{min-width:0}
 #robotQuestion button{width:44px;height:44px;display:grid;place-items:center}
 #robotQuestion button svg{width:19px;height:19px}
 #botCard:has(#robotQuestion:not([hidden])){margin-bottom:46px}
-#botCard:has(#robotQuestion:not([hidden])) #voiceCue{position:relative;inset:auto;margin-top:10px;white-space:normal;text-align:center;line-height:1.45;font-size:14px}
-#bot[data-voice=speaking]~#voiceCue #voiceState{overflow-wrap:anywhere;white-space:normal;max-width:100%}
-#bot:is([data-voice=reply],[data-voice=speaking])~#voiceCue .levels{flex:none}
 #typeRobot[hidden],#robotQuestion[hidden]{display:none}
-#bot[data-voice=typing]~#voiceCue .levels{display:none}
-#bot[data-voice=typing]~#voiceCue{text-align:center;white-space:normal;top:calc(100% + 7px);bottom:auto}
 @media (max-width:800px),(pointer:coarse){
  body:has(#robotQuestion input:focus) #tabs{visibility:hidden}
  #robotQuestion input{scroll-margin-top:calc(var(--bar) + 14px);scroll-margin-bottom:115px}
@@ -801,11 +795,11 @@ const arrival=(()=>{
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M9 15.5h6"/></svg>
  </button>
  <form id="robotQuestion" autocomplete="off" hidden>
-  <input aria-label="Question for the robot" placeholder="Type a question" maxlength="280" enterkeyhint="send" required>
+  <input aria-label="Question for the robot" maxlength="280" enterkeyhint="send" required>
   <button type="submit" aria-label="Send question"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
  </form>
  <span id="botStatus" class="srOnly" role="status"></span>
- <span id="voiceCue" aria-hidden="true"><span class="levels"><i></i><i></i><i></i><i></i><i></i></span><span id="voiceState"></span></span>
+ <span id="voiceCue" aria-hidden="true"><span class="levels"><i></i><i></i><i></i><i></i><i></i></span><span id="voiceState">Listening</span></span>
 </div></div>
 <div class="story"><p id="story"></p><p id="education"></p>
 <div id="experience"><h3 id="expTitle">Experience</h3><div id="jobs"></div>

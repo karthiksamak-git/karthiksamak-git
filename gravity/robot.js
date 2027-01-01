@@ -55,18 +55,55 @@ const robotProfile = [
 ];
 
 // Interpret common speech recognizer spellings and natural follow-ups.
+function normalizeIdentity(value) {
+  return value.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ')
+    .replace(/\b(kaa?rth?i[ck]k?|car ?tick|car ?thick|car ?tech|kartick|car ?thik|car ?take|car ?t[ie]c|card ?trick|car ?tic|karthick|karthika|karthicks|kartiks)\b/g, m=>m.endsWith('s')?'karthiks':'karthik')
+    .replace(/\bkarthik (?:sam ak|some ack|some mac|sum ack|sam mac|sum ac|some muck|samick|suma[kc]|summit|some make|saman|summer|some mark|sumac|sam ache|some act|sam act|sammak|somme ack)\b/g,'karthik samak')
+    .replace(/\b(whats|what s)\b/g,'what is').replace(/\b(whos|who s)\b/g,'who is')
+    .trim().replace(/^(?:(?:um|uh|okay|ok|hey there|well|please|actually|so|now|and) )+/,'')
+    .replace(/ (?:please|thanks|thank you|in short|in detail|briefly|in brief|for me)$/,'');
+}
+// This portfolio is different from the individual projects in Work.
+// Navigation, project technologies and Karthik's skills are still public.
+function siteBuildQuestion(q) {
+  const target=/\b(?:web ?site|web ?page|site|portfolio|this web app|this web application|this page|your page|this app|this platform|this interface|this web|your site|your website|your tech stack|your technology stack|your architecture|your source code|these animations|this animation|the animations|the rocket animation|the planet animation|this design|this robot|this voice bot|this voice assistant|your internals|this bot|your code|this assistant|your model|your backend|this 3d scene)\b/.test(q);
+  if(/^(?:who (?:built|made|created|designed|developed|coded|owns) (?:this|the|your) (?:web ?site|site|page|portfolio)|whose portfolio is this)$/.test(q))return false;
+  if(/\b(?:which|what) projects? (?:does|did|has|have|can)\b/.test(q) && !/\b(?:this site|this website|this portfolio|the website)\b/.test(q))return false;
+  const build=/\b(?:built|build|made|make|making|coded?|coding|programmed|designed?|develop(?:ed|ment)?|created?|creating|implement(?:ed|ation)?|under the hood|behind the scenes|powered|powers?|works?|working|runs?|using|used?|uses|stack|tech|technolog\w*|tools?|software|frameworks?|librar\w*|languages?|scripts?|servers?|source|repo(?:sitory)?|architecture|backend|back end|front end|frontend|host(?:ed|ing)?|deploy\w*|model|prompt|ai|engine|api|plugins?|assets?|clone|recreate|render\w*|three js|web ?gl|react|html|css|java ?script|groq|grok|appdeploy|github pages)\b/.test(q);
+  if(target && build){
+    if(/\b(?:where (?:can|do) i (?:find|see|view)|show (?:me )?(?:his|karthiks)|tell me about (?:his|karthiks))\b/.test(q) && /\b(?:projects?|skills?|work|experience)\b/.test(q) && !/\b(?:source|code|behind|stack|built with|hosted)\b/.test(q))return false;
+    return true;
+  }
+  return /\b(?:how (?:were you (?:built|made|created|trained)|are you (?:built|made|trained|powered)|do you work|did (?:you|he|karthik) (?:make|build|code) this|was this (?:made|built|coded))|(?:what|which) (?:stack|model|api|engine|framework|ai|technology|technologies) (?:do you use|are you|powers you)|show me (?:your|this) (?:source )?code|(?:are you|do you use) (?:groq|grok|chatgpt|an llm))\b/.test(q);
+}
+function revealsSiteBuild(answer) {
+  return /\b(?:github pages|appdeploy|groq|grok|vosk|flite|openai|chatgpt)\b/i.test(answer) ||
+    (/\b(?:this|the|my|his|your|karthik.s|our) (?:web ?site|portfolio|web ?page|site|page|assistant|robot|bot|animation|interface)\b/i.test(answer) &&
+      /\b(?:built|written|built on|developed|made|runs?|uses?|using|powered|hosted|stack|implemented|rendered|coded|created|framework|code|backend|frontend|deploy\w*|webgl|three\.?js|javascript|react|html|css)\b/i.test(answer));
+}
+function ownerIntent(q) {
+  const clean=q.replace(/^(?:hi|hello|hey)(?: there)?(?: robot| bot| robo)? /,'')
+    .replace(/^(?:(?:can|could|would|will) you |please )+/,'')
+    .replace(/^(?:do you|did you) know (?:about )?/,'')
+    .replace(/^(?:give me|share) (?:a |an )?(?:short |brief )?(?:introduction|summary|bio|information|details|profile) (?:of|on|about|for|to) /,'about ');
+  if(/^(?:who (?:are you(?: exactly)?|is this|am i (?:speaking|talking) (?:with|to))|what (?:are you|is your (?:name|role|purpose|identity|job))|introduce (?:your ?self|you)|who is (?:this|the|karthiks|karthik samaks) (?:robot|assistant|bot)|(?:tell me|talk) (?:a little |something |more )?about (?:your ?self|you|the robot|this robot)|describe yourself|are you (?:a |the |an )?(?:karthik(?: samak)?s (?:robot|bot|assistant|voice assistant|robot assistant)|karthik(?: samak)?|robot|bot|assistant|ai|human)|whose (?:assistant|robot|bot) are you|who(?:m)? (?:do you (?:represent|work for|assist)|are you assisting)|who (?:is your (?:owner|boss)|do you belong to))$/.test(clean))return 'start.who';
+  if(/^(?:whose portfolio is this|who (?:built|made|created|designed|developed|coded|owns) (?:this|the|your) (?:web ?site|site|page|portfolio))$/.test(clean))return 'profile.name';
+  if(/^(?:(?:who (?:is|s|exactly is|is exactly)|what is|what about|what (?:do you know|can you tell me|can you say|do you think) about|(?:tell|say|explain|talk|share|tell me|tell us|talk to me) (?:a little |something |more |a bit |everything |some information )?(?:about|on)|introduce|about|describe|explain|tell me who is|tell me|information about|details about) )?(?:(?:n s|ns) )?karthik(?: samak| sam| some| sum up| samuel| sumuk| samak s)?(?: in short| in brief| briefly| in detail)?$/.test(clean))return 'profile.bio';
+  return '';
+}
+
+function portfolioReply(q) {
+  if(siteBuildQuestion(q))return 'details.boundary';
+  return ownerIntent(q);
+}
+
 function normalizeSpeech(heard) {
- return String(heard || '').toLowerCase()
-   .replace(/c\+\+/g,'c plus plus').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ')
-   .replace(/\b(ka?rth?i[ck]k?|car ?tick|car ?thick|car ?tech|kartick|car ?thik|car ?take|car ?t[ie]c)\b/g,'karthik')
+ return normalizeIdentity(String(heard || '').replace(/c\+\+/gi,'c plus plus'))
    .replace(/\b(even ?hub|events hub|event have|event help)\b/g,'event hub')
    .replace(/\b(career worse|career was|career vs)\b/g,'career verse')
    .replace(/\b(grandma|grammar|gramma)\b(?= (waste|project|app))/g,'grama')
    .replace(/\bsequel\b/g,'sql').replace(/\b(tell me|what are|know about) (his|your) scales\b/g,'$1 $2 skills')
-   .replace(/\b(hobbys|hobbes|hobby s|hobbies s)\b/g,'hobbies')
-   .replace(/\b(whats|what s)\b/g,'what is').replace(/\b(whos|who s)\b/g,'who is')
-   .trim().replace(/^(?:(?:um|uh|okay|ok|hey there|well|please|actually|so|now|and) )+/,'')
-   .replace(/ (?:please|thanks|thank you|in short|in detail|briefly|in brief|for me)$/,'')
+   .replace(/\b(hobbys|hobbes|hobby s|hobbies s)\b/g,'hobbies');
 }
 const explanations=[
  ['ai',/^(?:a i|ai|artificial intelligence|generative ai)$/],
@@ -83,8 +120,10 @@ function robotAnswer(heard, memory = {}) {
   let q=normalizeSpeech(heard);
   if (!q || q.length>320) return '';
   if (/\b(?:otp|passcode|personal number|mobile number|pin code|aadhaar|bank details|credit card|access token|social security|api key)\b/.test(q))return 'start.private';
-  if (/^(?:tell me )?(?:something|a little|a few words|everything|more|a bit) about (?:him|yourself|karthik(?: samak)?)$/.test(q) ||
-      /^(?:introduce|describe|who is|who s|what do you know about|what can you tell me about|give me an introduction to) (?:yourself|him|the developer|(?:n s )?karthik(?: \w+){0,2})$/.test(q))return 'profile.bio';
+  const priority=portfolioReply(q);
+  if(priority){memory.project='';return priority}
+  if (/^(?:tell me )?(?:something|a little|a few words|everything|more|a bit) about (?:him|karthik(?: samak)?)$/.test(q) ||
+      /^(?:introduce|describe|who is|who s|what do you know about|what can you tell me about|give me an introduction to) (?:him|the developer|(?:n s )?karthik(?: samak)?)$/.test(q))return 'profile.bio';
   if (/^(?:what|which) (?:are|were) (?:the )?(?:things|apps?|products?|applications) (?:that )?(?:he|you|karthik) (?:has |have )?(?:made|created|built|developed)/.test(q))return 'profile.projects';
   if (/^(?:can you |would you |please )?(?:tell me|say|give me|share|explain|walk me through|talk about|talk to me about) (?:a little |something |more |a bit )?(?:about )?(?:karthik s |karthiks |karthik |his |your )?(?:projects?|projects? list|previous projects|repo(?:s|sitories)?|apps?|portfolio)$/.test(q))return 'profile.projects';
   if (/\b(?:in his free time|in your free time|interested in outside work|outside of programming|when he is not coding)\b/.test(q))return 'profile.hobbies';
@@ -108,8 +147,8 @@ function robotAnswer(heard, memory = {}) {
   if (/\b(live scores?|sports? scores?|stock price|latest news|current news|today s news)\b/.test(q))return 'start.live';
   if (/\bjokes?\b/.test(q))return 'start.joke';
   if (/^what (are you doing|is going on|is up)|^are you still listening/.test(q))return 'start.yes';
-  if (/^(how (does this|do you) (robot )?work|how do you (hear|understand|answer|recognize|respond)|how were you built)/.test(q))return 'details.robot';
-  if (/^(what (do you know|can you answer)|what kind of questions|how can you help)/.test(q))return 'details.what';
+  if (/^how do you (hear|understand|answer|recognize|respond)\b/.test(q))return 'details.boundary';
+  if (/^(what (do you know|can you answer)|what kind of questions( can you answer)?|how can you help( me)?)$/.test(q))return 'details.what';
   if (/\b(capital (city )?of|india s capital)/.test(q)){
     if (/\bindia\b/.test(q))return 'explain.capital';
     if (/\bkarnataka\b/.test(q))return 'explain.karnataka';
@@ -122,11 +161,10 @@ function robotAnswer(heard, memory = {}) {
   if (/\b(tech universe|skill orbits?|how many skills|how many technologies)\b/.test(q))return 'details.galaxy';
   if (/\b(this rocket|ignite|launch|meet me here|fly back)\b/.test(q))return 'details.rocket';
   if (/\b(globe|map pin|city center|earth marker)\b/.test(q))return 'details.map';
-  if (!/^who /.test(q)&&/\b(website|portfolio|site)\b/.test(q)&&/\b(made|built|designed|developed|created|tech stack|build|made of|hosting|hosted|used)\b/.test(q)&&!q.includes('project'))return 'details.webstack';
   if (/\b(why|what inspired|what drives|what motivates)\b.*\b(coding|programming|developer|development|software|karthik|computers)\b/.test(q))return 'details.why';
   if (/\b(roles|occupation|specializes? in|what kind of developer|type of developer|professional summary|what is his job|what is your job)\b/.test(q))return 'details.roles';
   if (/^(can |could |may )?i (meet|visit|talk to) (him|karthik)/.test(q))return 'details.meet';
-  if (/^(tell me about|describe|introduce|explain) (you|him|your self|yourself|karthik|the developer)( samak)?$/.test(q))return 'profile.bio';
+  if (/^(tell me about|describe|introduce|explain) (him|karthik|the developer)( samak)?$/.test(q))return 'profile.bio';
   if (/\b(karthik|developer|his)\b.*\bfull name\b|^what is (the )?name of (karthik|the developer)/.test(q))return 'profile.name';
   if (/\b(spoken languages?|what languages? (does|can) (he|karthik) speak|speak (hindi|english|kannada))\b/.test(q))return 'profile.languages';
   if (/\b(background in education|educational background|qualification|alma mater|college name|college did)\b/.test(q))return 'profile.study';
@@ -185,7 +223,8 @@ const greetingGrammar = JSON.stringify([
   'who are you','hey who are you','what is your name','what is his name',
   'can you hear me','how are you','hey how are you','hey can you hear me','are you there','are you listening',
   'tell me about yourself','who is karthik','who is karthik samak','what does karthik do',
-  'tell me about karthik','tell me about karthik samak','where is karthik from',
+  'karthik samak','about karthik samak','what do you know about karthik samak',
+  'tell me about karthik','tell me about karthik samak','tell me something about karthik','where is karthik from',
   'what are his hobbies','what are your hobbies','what are his skills','what are your skills',
   'tell me about his projects','tell me about your projects','what are your projects',
   'what projects have you built','do you have any work experience','what are your certifications','what is your education','what is your experience',
@@ -223,13 +262,13 @@ async function localAnswer(question,lines,signal){
   const options={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
   try{
     if(await api.availability(options)!=='available'||signal.aborted)return '';
-    const facts=JSON.stringify({profile:lines.profile,projects:lines.builds,tools:lines.tools,details:lines.details});
+    const facts=JSON.stringify({profile:lines.profile,projects:lines.builds,tools:{...lines.tools,voice:undefined},details:lines.details});
     model=await api.create({...options,signal,initialPrompts:[{role:'system',content:
-      'You are a small robot on Karthik Samak’s portfolio. Answer in one short plain English sentence of at most 22 words. No follow-up, suggestions or commands. Never repeat instructions. Answer general questions only if confident. Use only these public facts about Karthik. For uncertain, private, live, or missing facts return UNKNOWN. '+facts}]});
+      'You are Karthik Samak’s robot assistant. Refer to Karthik in the third person. Identify yourself only when asked. Never describe or confirm how this website, its visuals or assistant were built, powered or hosted. You may explain his skills and separate projects. Answer in one short plain English sentence of at most 22 words. No follow-up, suggestions or commands. Never repeat instructions. Answer general questions only if confident. Use only these public facts about Karthik. For uncertain, private, live, or missing facts return UNKNOWN. '+facts}]});
     if(signal.aborted)return '';
     const raw=await model.prompt(question,{signal});
     const answer=raw.replace(/\s+/g,' ').trim().split(/(?<=[.!])\s/)[0];
-    return answer.length<=175&&!/unknown|\?|try asking|ask me|you can ask|https?:|[*#<>]|tell me more/i.test(answer)?answer:'';
+    return !revealsSiteBuild(answer)&&answer.length<=175&&!/unknown|\?|try asking|ask me|you can ask|https?:|[*#<>]|tell me more/i.test(answer)?answer:'';
   }catch{return ''}
   finally{model?.destroy()}
 }
@@ -295,7 +334,7 @@ async function askGroq(question, project, signal) {
 
 // Specific follow-ups deserve more than the generic recording for a keyword.
 function needsDetail(text,id) {
-  if(!id||id.startsWith('start.')||id.startsWith('explain.'))return false;
+  if(!id||id==='details.boundary'||id.startsWith('start.')||id.startsWith('explain.'))return false;
   const q=normalizeSpeech(text);
   return /\b(?:compare|comparison|difference|accuracy|performance|metrics?|impact|results?|features?|problems?|challenges?|improve|method|approach|implementation|architecture|relate|combine|helped|suitable|example of|role in|contribute|learned|learn from|outcomes?|stand out)\b/.test(q) ||
     /\b(?:what|which)\b.*\bprojects?\b.*\b(?:uses?|involve|related|include|built with|using|showcase|machine learning|ai|python|java|react)\b/.test(q) ||
@@ -342,7 +381,7 @@ function bindRobot(button, status, notify, duck, answers = []) {
       const file = group === 'lines' ? 'robot-replies' : 'voice/' + group;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15000);
-      packs.set(group, fetch(url(file + '.json?v=reply1'), {
+      packs.set(group, fetch(url(file + '.json?v=reply6'), {
         credentials:'omit', signal:controller.signal
       }).then(r => {
         if (!r.ok) throw Error('Voice pack');
@@ -439,8 +478,12 @@ function bindRobot(button, status, notify, duck, answers = []) {
     show('listening');
   }
 
-  function missed(s,text) {
-    if(active===s && s.rec && !s.busy)reply(s,text?'start.unknown':'start.unclear',text);
+  // An empty transcript is not a question. Keep the same live input and
+  // decoder in place. Only real, intelligible words may suspend listening.
+  function askFromSpeech(s,text) {
+    if(active!==s||!s.rec||s.busy||!text||!/[a-z0-9]/i.test(text))return;
+    if(/^(?:\[unk\]|(?:um+|uh+|hmm+|ah+|the|a|i|and|you|to|it|of|is|in|oh))$/i.test(text))return;
+    reply(s,'start.unknown',text);
   }
 
   function releaseRetry(s) {
@@ -450,66 +493,123 @@ function bindRobot(button, status, notify, duck, answers = []) {
     retry?.remove();
   }
 
-  // Re-decode a missed short utterance with the limited vocabulary. Require a
-  // complete phrase, never a partial or a guess for an unrelated question.
-  function retryShort(s, frames, text) {
-    const rec = s.rec;
-    if (!frames.length || text.split(' ').length > 9 || /weather|news|joke|president|price|password|phone|private/.test(text)) return missed(s,text);
-    releaseRetry(s);
-    const retry = s.retry = new s.model.KaldiRecognizer(16000, greetingGrammar);
-    const finish = result => {
-      if (s !== active || s.retry !== retry || s.rec !== rec) return;
-      releaseRetry(s);
-      const phrase = result?.text?.trim();
-      const words = result?.result || [];
-      const clear = !words.length || words.reduce((sum,w) => sum + w.conf, 0) / words.length >= .55;
-      const id = clear && shortPhrases.has(phrase) ? robotAnswer(phrase, s.memory) : '';
-      if (id) reply(s, id);
-      else missed(s,text);
+  function confidenceOf(result) {
+    const words=result?.result || [];
+    return words.length ? words.reduce((sum,w)=>sum+(w.conf??0),0)/words.length : 1;
+  }
+
+  // Preserve the existing recordings, user-supplied replies and follow-ups.
+  // Return false if there is no answer yet, without touching the active mic.
+  function routeSpeech(s, result, voiced, allowQuestion=true) {
+    const text=result?.text?.trim() || '';
+    if(!text || /\[unk\]/i.test(text))return false;
+    const confidence=confidenceOf(result);
+    const direct=confidence>=.27&&portfolioReply(normalizeSpeech(text));
+    if(direct){s.memory.project='';reply(s,direct);return true}
+    const custom=confidence>=.42 && answers.find(a=>normalizeSpeech(a.question)===normalizeSpeech(text));
+    if(custom){reply(s,'start.unknown',text,custom.answer);return true}
+    const greeting=clippedGreeting(result,voiced);
+    const id=greeting ? robotAnswer('hi',s.memory)
+      : confidence>=.27 ? robotAnswer(text,s.memory) : '';
+    if(id){
+      reply(s,id,allowQuestion&&confidence>=.42&&needsDetail(text,id)?text:'');
+      return true;
+    }
+    // Retry a possible mistranscribed name against the known phrases first.
+    if(/^(?:who is|tell me about|what do you know about|about) (?:car|card|cart|kart|karthik|kar|carr|katie|carl|karate)\b/i.test(text))return false;
+    if(allowQuestion&&confidence>=.42&&text.includes(' ')){
+      askFromSpeech(s,text);
+      return true;
+    }
+    return false;
+  }
+
+  // A fresh local pass can recover quiet words. Never send samples to a
+  // provider. Transient noises, timeouts and undecodable input stay silent.
+  function recoverSpeech(s,frames,result,voiced) {
+    const rec=s.rec;
+    const text=result?.text?.trim() || '';
+    const fallback=()=>{if(confidenceOf(result)>=.42)askFromSpeech(s,text)};
+    if(!frames.length||text.split(' ').length>9||/weather|news|joke|president|price|password|phone|private/.test(text))return fallback();
+    const audio=new Float32Array(3200+frames.reduce((n,f)=>n+f.length,0));
+    let peak=0,at=1600;
+    for(const frame of frames){audio.set(frame,at);at+=frame.length}
+    for(const x of audio)peak=Math.max(peak,Math.abs(x));
+    if(peak<.0009)return fallback();
+    const gain=Math.max(1,Math.min(24,.75/peak));
+    if(gain>1)for(let i=0;i<audio.length;i++)audio[i]*=gain;
+    const attempt=limited=>{
+      if(s!==active||s.busy||s.rec!==rec)return;
+      let retry;
+      try{
+        retry=s.retry=new s.model.KaldiRecognizer(16000,limited?greetingGrammar:undefined);
+      }catch{return fallback()}
+      const finish=decoded=>{
+        if(s!==active||s.retry!==retry||s.rec!==rec)return;
+        releaseRetry(s);
+        const phrase=decoded?.text?.trim()||'';
+        if(limited){
+          if(shortPhrases.has(phrase)&&confidenceOf(decoded)>=.55){
+            const id=robotAnswer(phrase,s.memory);
+            if(id){reply(s,id);return}
+          }
+          return fallback();
+        }
+        if(phrase&&confidenceOf(decoded)>=.5&&routeSpeech(s,decoded,voiced))return;
+        attempt(true);
+      };
+      try{
+        retry.on('result',e=>finish(e.result));
+        retry.on('error',()=>finish());
+        s.retryTimer=setTimeout(()=>finish(),1800);
+        retry.setWords(true);
+        retry.acceptWaveformFloat(audio.slice(),16000);
+        if(s.retry===retry)retry.retrieveFinalResult();
+      }catch{finish()}
     };
-    retry.on('result', e => finish(e.result));
-    retry.on('error', () => finish());
-    s.retryTimer = setTimeout(() => finish(), 2500);
-    retry.setWords(true);
-    // Pad clipped word boundaries and lift a quiet syllable without clipping.
-    const audio = new Float32Array(3200 + frames.reduce((size, f) => size + f.length, 0));
-    let peak = 0, at = 1600;
-    for (const frame of frames) { audio.set(frame, at); at += frame.length }
-    for (const x of audio) peak = Math.max(peak, Math.abs(x));
-    if (peak < .002) return finish();
-    const gain = Math.min(10, .75 / peak);
-    if (gain > 1) for (let i = 0; i < audio.length; i++) audio[i] *= gain;
-    retry.acceptWaveformFloat(audio,16000);
-    retry.retrieveFinalResult();
+    // The narrow phrase list helps clipped greetings. Longer speech gets
+    // another open-vocabulary attempt first, including unscripted questions.
+    attempt(!!text || voiced<5600);
+  }
+
+  function finalize(s,rec) {
+    if(active!==s||s.rec!==rec||s.finalizing||s.busy)return;
+    s.finalizing=true;
+    clearTimeout(s.partialTimer);
+    rec.retrieveFinalResult();
   }
 
   function processFrame(s, samples) {
-    // Retain the original frame for energy measurement and the short-word retry
-    // even when the worker takes ownership of the submitted buffer.
-    s.rec.acceptWaveformFloat(samples.slice(), 16000);
-    // Keep a bounded rolling window in RAM, cleared on every result and stop.
+    // Measure in 10 ms windows, independent of the worklet or legacy frame size.
+    // A click in one 80 ms buffer is no longer enough to trigger a voice retry.
     s.recent.push(samples);
-    while (s.recent.length > 54) s.recent.shift();
-    let energy = 0;
-    for (const x of samples) energy += x*x;
-    const rms = Math.sqrt(energy / samples.length);
-    s.floor = Math.max(.00025, Math.min(.012, s.floor * .97 + .03 * Math.min(rms, s.floor * 2)));
-    if (rms > Math.max(.001, s.floor * 2.6)) {
-      s.voiced += samples.length;
-      s.quiet = 0;
-    } else if (s.voiced) {
-      s.quiet += samples.length;
-      // A single "hi" can finish before there is even a partial transcript.
-      if (s.voiced >= 1000 && s.quiet >= 12800 && !s.finalizing) {
-        s.finalizing = true;
-        clearTimeout(s.partialTimer);
-        s.rec.retrieveFinalResult();
-      }
+    while(s.recent.length>66)s.recent.shift();
+    for(let i=0;i<samples.length;i+=160){
+      const end=Math.min(samples.length,i+160);
+      let energy=0;
+      for(let j=i;j<end;j++)energy+=samples[j]*samples[j];
+      const rms=Math.sqrt(energy/(end-i));
+      const loud=rms>Math.max(.00055,s.floor*2.5);
+      if(!loud)s.floor=Math.max(.00018,Math.min(.012,s.floor*.98+.02*rms));
+      if(loud){
+        s.voiced+=end-i;
+        s.quiet=0;
+        if(s.retry&&s.voiced>=1600)releaseRetry(s);
+      }else if(s.voiced)s.quiet+=end-i;
+    }
+    s.rec.acceptWaveformFloat(samples.slice(),16000);
+    if(s.quiet>=14400){
+      if(s.voiced>=1600||s.partial)finalize(s,s.rec);
+      else {s.voiced=0;s.quiet=0}
     }
   }
 
   function listen(s) {
-    if (active !== s) return;
+    if(active!==s)return;
+    clearTurn(s);
+    s.finalizing=false;
+    s.voiced=s.quiet=0;
+    s.recent=[];
     let rec;
     try {
       rec = s.rec = new s.model.KaldiRecognizer(16000);
@@ -518,39 +618,31 @@ function bindRobot(button, status, notify, duck, answers = []) {
     rec.on('error', () => {
       if (s.rec === rec) fail(s);
     });
-    // Vosk can hold a complete phrase as a partial in a noisy room. Ask for
-    // its final text after the words have settled, even without total silence.
     rec.on('partialresult', ({result}) => {
-      if (active !== s || s.rec !== rec) return;
+      if (active !== s || s.rec !== rec || s.finalizing) return;
       const part = result?.partial?.trim() || '';
       if (part === s.partial) return;
       s.partial = part;
       clearTimeout(s.partialTimer);
       if (!part) return;
-      s.partialTimer = setTimeout(() => {
-        if (active === s && s.rec === rec && s.partial === part) rec.retrieveFinalResult();
-      }, 1900);
+      releaseRetry(s);
+      s.partialTimer=setTimeout(()=>finalize(s,rec),1900);
     });
     rec.on('result', ({result}) => {
       if (active !== s || s.rec !== rec) return;
-      const text = result?.text?.trim() || s.partial;
-      const hasVoice = s.voiced >= 1000;
-      const greeting = clippedGreeting(result, s.voiced);
-      const frames = s.recent;
-      s.recent = [];
-      s.quiet = s.voiced = 0;
-      s.finalizing = false;
+      const text=result?.text?.trim() || '';
+      const partial=s.partial || '', voiced=s.voiced, frames=s.recent;
+      s.recent=[];
+      s.quiet=s.voiced=0;
+      s.finalizing=false;
       clearTurn(s);
-      if (!text && !hasVoice) return;
-      const words = result?.result || [];
-      const confidence = words.length ? words.reduce((sum,w) => sum + w.conf, 0) / words.length : 1;
-      const custom=text && confidence>=.42 && answers.find(a=>normalizeSpeech(a.question)===normalizeSpeech(text));
-      if(custom){reply(s,'start.unknown',text,custom.answer);return}
-      const id = greeting ? robotAnswer('hi', s.memory)
-        : text && confidence >= .27 ? robotAnswer(text, s.memory) : '';
-      if (id) reply(s,id,confidence>=.42&&needsDetail(text,id)?text:'');
-      else if(text && confidence>=.42 && text.includes(' ')) missed(s,text);
-      else retryShort(s, frames, text);
+      if(!text&&!partial&&voiced<1600)return;
+      releaseRetry(s);
+      if(routeSpeech(s,result,voiced))return;
+      // A known phrase that was stable before an empty final can be answered
+      // locally. Unconfirmed partial text never enters the question API.
+      if(!text&&partial&&voiced>=1600&&routeSpeech(s,{text:partial},voiced,false))return;
+      recoverSpeech(s,frames,result,voiced);
     });
     s.busy = false;
     if (s.announced) s.tap.port?.postMessage(true);
@@ -589,6 +681,10 @@ function bindRobot(button, status, notify, duck, answers = []) {
   }
   async function reply(s, id, question='',customAnswer='') {
     if(active!==s||s.busy||(!s.rec&&!s.textOnly))return;
+    const priority=question&&portfolioReply(normalizeSpeech(question));
+    if(priority||(customAnswer&&revealsSiteBuild(customAnswer))){
+      id=priority||'details.boundary';question=customAnswer='';s.memory.project='';
+    }
     // Keep the same microphone track, suppressing the speaker's own output.
     releaseRetry(s);
     s.busy = true;
@@ -598,7 +694,7 @@ function bindRobot(button, status, notify, duck, answers = []) {
     s.tap?.port?.postMessage(false);
     s.rec?.remove();
     s.rec = null;
-    const [group, key] = id.split('.');
+    let [group, key] = id.split('.');
     function resume() {
       if (s !== active) return;
       clearTimeout(s.guard);
@@ -651,7 +747,9 @@ function bindRobot(button, status, notify, duck, answers = []) {
         try{
           const remote=await askGroq(question,s.memory.project||'',ctrl.signal);
           if(active!==s)return;
-          if(remote?.answer){
+          if(remote?.answer && revealsSiteBuild(remote.answer)){
+            id='details.boundary';group='details';key='boundary';
+          } else if(remote?.answer){
             console.info('Robot response: '+(remote.audio?'voice':'local synthesis'));
             if(remote.audio){
               try{await speakClip(remote.audio,remote.answer,true);return}
@@ -801,7 +899,7 @@ function bindRobot(button, status, notify, duck, answers = []) {
     try {window.speechSynthesis?.getVoices()} catch {}
     const s = active = {
       ctx, memory:{}, pending:[], recent:[], frames:0, lastSound:performance.now(),
-      floor:.0006, voiced:0, quiet:0
+      floor:.00032, voiced:0, quiet:0, partial:'', finalizing:false
     };
     button.setAttribute('aria-pressed','true');
     button.setAttribute('aria-label','Stop listening');
@@ -854,7 +952,7 @@ function bindRobot(button, status, notify, duck, answers = []) {
     const s=active,text=field.value.trim();
     if(!s?.textOnly||s.busy||!text)return;
     field.value='';field.blur();s.ctx.resume().catch(()=>{});
-    const custom=answers.find(a=>normalizeSpeech(a.question)===normalizeSpeech(text));
+    const custom=!portfolioReply(normalizeSpeech(text))&&answers.find(a=>normalizeSpeech(a.question)===normalizeSpeech(text));
     const id=robotAnswer(text,s.memory);
     reply(s,id||'start.unknown',!id||needsDetail(text,id)?text:'',custom?.answer||'');
   });

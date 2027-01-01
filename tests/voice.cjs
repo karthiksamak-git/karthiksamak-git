@@ -21,8 +21,10 @@ async function run() {
    const url=new URL(response.url());
    if (/\/gravity\/(robot|mic\.|listen\/|voice\/)/.test(url.pathname)) console.log('Live asset',response.status(),url.pathname,response.headers()['content-type']||'',response.headers()['content-encoding']||'');
   });
+  let unrecognizedRequests=0;
   await page.route('**/*',r=>{
    const url=new URL(r.request().url());
+   if(url.pathname.endsWith('/api/voice'))unrecognizedRequests++;
    if(url.origin===new URL(base).origin || url.protocol==='data:' || url.protocol==='blob:')return r.continue();
    if(url.hostname==='api.github.com')return r.fulfill({json:[]});
    return r.abort();
@@ -108,8 +110,10 @@ async function run() {
   await page.waitForTimeout(Math.max(0,39500-(Date.now()-t0)));
   assert.equal(await button.getAttribute('aria-pressed'),'true','silence must not time out');
   assert.equal(await page.evaluate(()=>testTracks[0].readyState),'live');
-  console.log('Robot stayed active through silence');
-  await page.waitForTimeout(25500);
+  assert.deepEqual(await page.evaluate(()=>spoken),[replies.start.hello,replies.start.hello,replies.start.weather,replies.profile.hobbies]);
+  assert.equal(await button.getAttribute('data-voice'),'listening');
+  console.log('Robot stayed active through silence, tone, clicks and background noise');
+  await page.waitForTimeout(37000);
   const said=await page.evaluate(()=>spoken);
   const played=await page.evaluate(()=>audible);
   console.log('Robot audible greetings',played.filter(x=>x===replies.start.hello).length);
@@ -128,7 +132,9 @@ async function run() {
   await page.waitForSelector('#contact:not([hidden])');
   assert.deepEqual(await page.evaluate(()=>testTracks.map(t=>t.readyState)),['ended','ended','ended']);
   console.log('Robot distinct start/stop chimes, click, Escape, navigation and track cleanup passed');
-  assert.deepEqual(said,[replies.start.hello,replies.start.hello,replies.start.weather,replies.profile.hobbies,replies.profile.projects,replies.profile.skills,replies.start.hear]);
+  assert.deepEqual(said,[replies.start.hello,replies.start.hello,replies.start.weather,replies.profile.hobbies,replies.profile.projects,replies.profile.skills,replies.start.hear,replies.profile.bio]);
+  assert.equal(unrecognizedRequests,0,'noise must never become a remote question');
+  assert.ok(!said.some(line=>/make that out/i.test(line)),'no spoken errors on empty recognition');
   assert.deepEqual(played,said,'real output should contain speech for every matched question');
   assert.deepEqual(errors,[]);
   console.log('Robot real English recognition, unrelated speech and follow-up checks passed');

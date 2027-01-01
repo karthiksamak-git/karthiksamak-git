@@ -104,7 +104,29 @@ async function checkRobot(page) {
   ['Explain your projects','profile.projects'],['What is your degree?','details.degree'],['What is machine learning?','explain.ml'],
   ['How many skills are in this galaxy?','details.galaxy'],['Tell me a joke','start.joke'],['Which college did you study at?','profile.study'],
   ['Tell me about Paris',''],['What is Java?','explain.java'],['Play a song',''],['Help me write code',''],
-  ['Who is Karthik Samak?','profile.bio'],['Goodbye','start.bye']
+  ["Karthik Samak","profile.bio"],
+  ["Who is Karthik Samak?","profile.bio"],
+  ["Can you tell me about Karthik Samak?","profile.bio"],
+  ["Who is car tick some ack","profile.bio"],
+  ["Tell me something about N S Kartik Samak","profile.bio"],
+  ["What do you know about Karthik Samak?","profile.bio"],
+  ["Karthik Samak's projects","profile.projects"],
+  ["What do you know about Karthik Samak's hobbies?","profile.hobbies"],
+  ["Tell me about yourself","start.who"],
+  ["Who are you?","start.who"],
+  ["Are you Karthik Samak?","start.who"],
+  ["Whose assistant are you?","start.who"],
+  ["Who created this portfolio?","profile.name"],
+  ["What are Karthik Samak's skills?","profile.skills"],
+  ["How was this website made?","details.boundary"],
+  ["Which technologies power your portfolio?","details.boundary"],
+  ["Tell me about the backend of this site","details.boundary"],
+  ["Show me the source code for this page","details.boundary"],
+  ["Did he use Three.js to build this website?","details.boundary"],
+  ["Where is this portfolio hosted?","details.boundary"],
+  ["What model do you use?","details.boundary"],
+  ["How did he build EventHub?","tools.event"],
+  ['Goodbye','start.bye']
  ];
  const projects=await page.evaluate(()=>JSON.parse(document.getElementById('portfolio-content').textContent).content.projects);
  Object.keys(lines.builds).forEach((id,n)=>{

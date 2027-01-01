@@ -1,7 +1,7 @@
 {
   "start": {
     "hello": "Hi!",
-    "who": "I'm Karthik's robot.",
+    "who": "I'm Karthik Samak's robot assistant.",
     "thanks": "You're welcome!",
     "help": "I'm Karthik's voice assistant.",
     "ask": "I don't know which project you mean.",
@@ -9,7 +9,6 @@
     "ready": "I'm here.",
     "fine": "I'm doing well. Thank you!",
     "unknown": "I don't know the answer to that.",
-    "unclear": "I couldn't make that out.",
     "private": "That information isn't public.",
     "weather": "I don't have live weather updates.",
     "live": "I don't have that live information.",
@@ -20,7 +19,7 @@
     "yes": "Yes, I'm listening."
   },
   "profile": {
-    "bio": "Karthik is a software developer in Bengaluru. He builds apps and AI tools.",
+    "bio": "Karthik Samak is a software developer in Bengaluru. He builds apps and machine learning tools.",
     "name": "His name is Karthik Samak.",
     "city": "He's based in Bengaluru, India.",
     "study": "He studies engineering at Jyothy Institute of Technology in Bengaluru.",
@@ -92,11 +91,9 @@
     "galaxy": "His tech universe has seventy one skills across five orbits.",
     "why": "He likes turning ideas into working tools that people can use.",
     "roles": "He works across software development, machine learning, and full stack engineering.",
-    "webstack": "This portfolio uses JavaScript, Three JS, and WebGL, on GitHub Pages.",
     "rocket": "The rocket takes you to Karthik's skills, orbiting Earth.",
     "map": "The globe marks Bengaluru city center, in India.",
     "school": "His college is Jyothy Institute of Technology in Bengaluru.",
-    "robot": "I recognize speech locally and answer in a robot voice.",
     "what": "I can answer questions about Karthik and his work.",
     "meet": "Karthik is based in Bengaluru and can be reached by email.",
     "mail": "N S Karthik Samak, at G mail dot com.",
@@ -107,7 +104,8 @@
     "github": "His GitHub username is Karthik Samak, hyphen Git.",
     "game": "His game Neon Pulse is a top down shooter made in Python.",
     "intro": "He builds machine learning tools, scientific simulations and full stack apps.",
-    "botName": "I'm the little robot on Karthik's portfolio."
+    "botName": "I'm the little robot on Karthik's portfolio.",
+    "boundary": "I don't share how this site was built."
   },
   "explain": {
     "ai": "Artificial intelligence lets computers perform tasks like understanding language or recognizing images.",

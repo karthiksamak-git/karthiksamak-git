@@ -6,7 +6,7 @@ module.exports=[
  ['Hey, can you hear me?','start.hear'],
  ['What is your name?','start.who'],
  ['Hey, who are you?','start.who'],
- ['Tell me about yourself','profile.bio'],
+ ['Tell me about yourself','start.who'],
  ['Tell me about Karthik','profile.bio'],
  ['Who is Karthik Samak?','profile.bio'],
  ['What does Karthik do?','profile.bio'],

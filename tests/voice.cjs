@@ -28,6 +28,9 @@ async function run() {
    return r.abort();
   });
   await page.addInitScript(()=>{
+   // Playwright runs this in child frames too. Only the portfolio document
+   // owns the microphone. A sandboxed visual has no mediaDevices API.
+   if (window.top !== window.self) return;
    window.testTracks=[];
    window.spoken=[];
    window.chimes=[];
@@ -68,6 +71,7 @@ async function run() {
   await page.goto(base);
   if(live)console.log('Live version',await page.locator('script[src*="robot.js"]').getAttribute('src'));
   await page.waitForSelector('#arrival',{state:'hidden'});
+  assert.equal(await page.evaluate(()=>typeof navigator.mediaDevices?.getUserMedia),'function');
   const button = page.locator('#bot');
   await button.waitFor();
   assert.deepEqual(await page.evaluate(()=>[testTracks.length,chimes.length,!!window.Vosk]),[0,0,false]);

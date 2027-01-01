@@ -313,8 +313,21 @@ async function run(){
    console.log('Role',width,metrics);
    assert.ok(metrics.right<=width,'role must fit the phone');
    await page.screenshot({path:'ui-preview/home-'+width+'.png'});
+   await page.evaluate(()=>{
+    const role=document.getElementById('role'),belt=document.getElementById('universe');
+    window.roleEvents=[];
+    belt.addEventListener('rolelaunch',event=>roleEvents.push(event.defaultPrevented?'launched':'no-gpu'));
+    role.addEventListener('asteroid',()=>roleEvents.push('impact'));
+    new MutationObserver(()=>{
+     if(role.classList.contains('burst')&&!roleEvents.includes('burst'))roleEvents.push('burst')
+    }).observe(role,{attributes:true,attributeFilter:['class']});
+   });
    if(touch)await role.tap();else await role.click();
-   await page.waitForFunction(was=>document.getElementById('role').textContent!==was,first,{timeout:4500});
+   await page.waitForFunction(was=>document.getElementById('role').textContent!==was,first,{timeout:8500});
+   const events=await page.evaluate(()=>window.roleEvents);
+   assert.deepEqual(events,events[0]==='no-gpu'?['no-gpu','burst']:['launched','impact','burst']);
+   assert.equal(await page.locator('#name.burst,#name .burst').count(),0);
+   console.log('Role transition',width,events);
    if(!touch){
     for(const i of [3,4,2]){
      await buttons.nth(i).click();

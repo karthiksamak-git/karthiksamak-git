@@ -641,6 +641,7 @@ float planetShadow(vec3 p) {
 `
 
 const ROCK_VERT = /* glsl */ `
+uniform vec3 uRockShift;
 attribute vec4 aOrbit;
 attribute vec4 aSpin;
 attribute vec4 aShape;
@@ -663,14 +664,15 @@ void main() {
   float ang = aOrbit.y + uTime * uOmega * pow(r, -1.5);
   vec3 c = vec3(cos(ang) * r, aOrbit.z, -sin(ang) * r);
   mat3 R = axisAngle(normalize(aSpin.xyz), aSpin.w * uTime + aOrbit.y * 7.0);
-  vec3 lp = R * (position * aShape.xyz) * aOrbit.w;
+  vec3 lp = R * (position * aShape.xyz) * abs(aOrbit.w);
   vec3 ln = normalize(R * (normal / aShape.xyz));
   vec4 world = modelMatrix * vec4(c + lp, 1.0);
+  if (aOrbit.w < 0.0) world.xyz += uRockShift;
   vWorld = world.xyz;
   vNormal = normalize(mat3(modelMatrix) * ln);
   vLocal = position * aShape.xyz * 2.2 + aOrbit.y * 13.0;
   vTone = aShape.w;
-  vSize = aOrbit.w;
+  vSize = abs(aOrbit.w);
   gl_Position = projectionMatrix * viewMatrix * world;
 }
 `
@@ -1185,7 +1187,8 @@ function buildScene(renderer, P, paramsRef) {
     { detail: 2, test: (s) => s >= 0.016 && s < 0.045 },
     { detail: 3, test: (s) => s >= 0.045 },
   ]
-  const rockMat = material(ROCK_VERT, ROCK_FRAG, {})
+  const rockShift = { value: new THREE.Vector3() }
+  const rockMat = material(ROCK_VERT, ROCK_FRAG, { uRockShift: rockShift })
   const pickables = []
   const baseGeos = []
   for (const cls of classes) {
@@ -1550,6 +1553,78 @@ function buildScene(renderer, P, paramsRef) {
     return out.set(Math.cos(a) * r, y, -Math.sin(a) * r).applyMatrix4(belt.matrixWorld)
   }
 
+  // A negative size marks just one instance as detached. Its absolute size,
+  // mesh, phase, albedo, spin and shader stay the same through the entire arc.
+  const visitor = inbound, compact = matchMedia('(max-width:800px)')
+  let flight = null, previous = null
+  const center = new THREE.Vector3(), rock = new THREE.Vector3()
+  const depthPoint = new THREE.Vector3(), destination = new THREE.Vector3()
+  function cancelLaunch(impact = false) {
+    if (!flight) return
+    const k = flight.k
+    k.attr.setW(k.i, impact ? 0 : k.s)
+    k.attr.needsUpdate = true
+    if (impact) regrow.push({ pick: k, t: 0 })
+    rockShift.value.set(0, 0, 0)
+    flight = null
+  }
+  function launch(el, w, h) {
+    if (flight) return true
+    const t = shared.uTime.value
+    const disc = toScreen(center, w, h)
+    const below = compact.matches
+    const startX = disc.x + disc.ppu * (below ? 1.27 : -1.27)
+    const startY = disc.y + disc.ppu * (below ? .08 : .18)
+    let best, cost = Infinity
+    // Select an illuminated, visible stone near the correct shoulder of the
+    // planet. Never steal the arrival rock, a held rock or a growing fragment.
+    for (const k of pickables) {
+      if (k === visitor || k === previous || k.s < .027 || k.attr.getW(k.i) < k.s * .99) continue
+      orbitPoint(k.r, k.ph, k.y, t, rock)
+      const c = toScreen(rock, w, h)
+      const margin = k.s * c.ppu * 1.65
+      if (!c.front || c.x < margin || c.y < margin || c.x > w-margin || c.y > h-margin ||
+          hiddenByPlanet(rock, k.s)) continue
+      const score = Math.hypot(startX-c.x, startY-c.y) / disc.ppu +
+        Math.abs(k.s - .078) * 17 + (1-k.form[3]) * .62 + (c.ppu < disc.ppu ? .48 : 0)
+      if (score < cost) { cost = score; best = k }
+    }
+    if (!best) return false
+    previous = best
+    flight = { k: best, el, elapsed: 0, last: 0, hit: null }
+    best.attr.setW(best.i, -best.s)
+    best.attr.needsUpdate = true
+    return true
+  }
+  function aim(time, w, h) {
+    const { k, el } = flight
+    const box = root.getBoundingClientRect(), b = el.getBoundingClientRect()
+    if (!box.width || !box.height || !b.width) { cancelLaunch(); return }
+    const below = compact.matches
+    // A slow first frame must still show the chosen stone on the belt.
+    const now = performance.now()
+    if (flight.last) flight.elapsed += Math.min(290, now-flight.last)
+    flight.last = now
+    const p = Math.min(1, flight.elapsed / (below ? 1130 : 1260))
+    const x = (b.right - box.left - (below ? b.width * .25 : b.height * .22)) * w/box.width
+    const y = (b.top - box.top + b.height * .5) * h/box.height
+    orbitPoint(k.r, k.ph, k.y, time, rock)
+    const orbit = toScreen(rock, w, h)
+    // Start with no displacement and keep the orbit's tangent on departure.
+    // Use the current camera and actual type bounds, even if the layout,
+    // role length, belt tilt or pointer position changes mid-flight.
+    const u = p*p, arc = 6.75*u*(1-p)
+    const dx = x-orbit.x, dy = y-orbit.y
+    const px = orbit.x + dx*u + arc*(below ? Math.min(.06*w, (w-orbit.x)*.48) : Math.max(0,-dx)*.12)
+    const py = orbit.y + dy*u - arc*(below ? Math.abs(dy)*.09 : Math.abs(dy)*.39 + .04*h)
+    camera.getWorldDirection(fwd)
+    depthPoint.copy(rock).addScaledVector(fwd, -u*.75)
+    planeHit(px, py, w, h, depthPoint, destination)
+    rockShift.value.subVectors(destination, rock)
+    const c = toScreen(destination, w, h)
+    flight.hit = { x:c.x, y:c.y, r:k.s*1.1*c.ppu, launched:true }
+  }
+
   const inv = new THREE.Matrix4()
   const burstWorld = (pts, origin, push) => {
     const t = shared.uTime.value
@@ -1614,7 +1689,7 @@ function buildScene(renderer, P, paramsRef) {
       planeHit(pts[i], pts[i + 1], w, h, origin, o)
       world.push(o.x, o.y, o.z)
     }
-    burstWorld(world, origin, free ? free.vel.clone() : new THREE.Vector3())
+    burstWorld(world, origin, free && !flight ? free.vel.clone() : new THREE.Vector3())
   }
 
   const step = (dt, w, h) => {
@@ -1691,6 +1766,7 @@ function buildScene(renderer, P, paramsRef) {
   }
 
   const rockCircle = (w, h) => {
+    if (flight) return flight.hit
     if (!free) return null
     const c = toScreen(free.pos, w, h)
     if (!c.front) return null
@@ -1740,6 +1816,10 @@ function buildScene(renderer, P, paramsRef) {
     camera.projectionMatrix.elements[9] = -(0.5 - cy) * 2
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
 
+    if (flight) {
+      camera.updateMatrixWorld()
+      aim(time, cssW, cssH)
+    }
     renderer.setRenderTarget(sceneTarget)
     renderer.setClearColor(0x000000, 1)
     renderer.clear()
@@ -1768,6 +1848,8 @@ function buildScene(renderer, P, paramsRef) {
     release,
     step,
     rockCircle,
+    launch,
+    cancelLaunch,
     burstScreen,
     dispose: () => {
       if (free) {
@@ -1903,6 +1985,7 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
     let raf = 0
     const onLost = (e) => {
       e.preventDefault()
+      built.cancelLaunch()
       cancelAnimationFrame(raf)
       raf = 0
       canvas.classList.remove("active")
@@ -1920,6 +2003,16 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
         raf = requestAnimationFrame(frame)
       }
     }
+    const role = root.closest("section").querySelector("[data-shatter]")
+    const launchRole = event => {
+      if (!role || !running() || !canvas.classList.contains("active") || !built.launch(role, cssW, cssH)) return
+      overRole = false
+      event.preventDefault()
+      wake()
+    }
+    const cancelRole = () => built.cancelLaunch()
+    root.addEventListener('rolelaunch', launchRole)
+    root.addEventListener('rolecancel', cancelRole)
     const io = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting
       wake()
@@ -1946,24 +2039,6 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       fling = approach(fling, 0, dt, drag ? 0.6 : 0.8)
       if (!drag) tiltOffset = approach(tiltOffset, 0, dt, 0.9)
       built.step(dt, cssW, cssH)
-      const hit = shatter ? built.rockCircle(cssW, cssH) : null
-      // One impact per pass, even when a dragged rock is held over the role.
-      if (hit) {
-        const r = root.getBoundingClientRect()
-        const el = root.closest("section").querySelector("[data-shatter]")
-        if (el) {
-          const b = el.getBoundingClientRect()
-          const nx = Math.max(b.left - r.left, Math.min(hit.x, b.right - r.left))
-          const ny = Math.max(b.top - r.top, Math.min(hit.y, b.bottom - r.top))
-          const contact = Math.hypot(nx-hit.x, ny-hit.y) <= hit.r
-          if (contact && !overRole && !el.classList.contains("burst")) {
-            built.burstScreen(glyphPoints(el, r, 1250), hit.x, hit.y, cssW, cssH)
-            el.dispatchEvent(new Event("asteroid"))
-          }
-          overRole = contact
-        }
-      } else overRole = false
-
       const idle = clock - lastPointer > 4
       const goal = target && !idle ? target : idleDrift(clock)
       par = [approach(par[0], goal[0], dt, 1.8), approach(par[1], goal[1], dt, 1.8)]
@@ -1984,6 +2059,22 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       }
 
       draw()
+      // Test the point actually drawn in this frame. The hit box follows
+      // the ink inside the button's larger touch target.
+      const hit = shatter && role ? built.rockCircle(cssW, cssH) : null
+      if (hit) {
+        const r = root.getBoundingClientRect(), b = role.getBoundingClientRect()
+        const x = hit.x * r.width/cssW + r.left, y = hit.y * r.height/cssH + r.top
+        const nx = Math.max(b.left, Math.min(x,b.right))
+        const ny = Math.max(b.top + b.height*.22, Math.min(y,b.bottom - b.height*.22))
+        const contact = Math.hypot(nx-x, ny-y) <= hit.r * r.width/cssW
+        if (contact && !overRole && !role.classList.contains("burst")) {
+          built.burstScreen(glyphPoints(role, r, 1250), hit.x, hit.y, cssW, cssH)
+          if (hit.launched) built.cancelLaunch(true)
+          role.dispatchEvent(new Event("asteroid"))
+        }
+        overRole = contact
+      } else overRole = false
       raf = requestAnimationFrame(frame)
     }
 
@@ -1999,6 +2090,8 @@ renderer.debug.onShaderError=()=>{failed=true;canvas.classList.remove('active')}
       io.disconnect()
       document.removeEventListener("visibilitychange", onVisibility)
       window.removeEventListener("sceneResume",wake)
+      root.removeEventListener("rolelaunch", launchRole)
+      root.removeEventListener("rolecancel", cancelRole)
       root.removeEventListener("pointermove", onMove)
       root.removeEventListener("pointerleave", onLeave)
       root.removeEventListener("pointerdown", onDown)

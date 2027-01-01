@@ -13,11 +13,11 @@
 <script defer src="./gravity/visitor.js?v=range1"></script>
 <script defer src="./gravity/feedback.js?v=booth4"></script>
 <script defer src="./gravity/gsap.min.js"></script>
-<script defer src="./gravity/universe.js?v=arrival2"></script>
+<script defer src="./gravity/universe.js?v=impact3"></script>
 <script defer src="./gravity/sound.js?v=booth4"></script>
 <script defer src="./gravity/vessel.js?v=1"></script>
 <script defer src="./gravity/passage.js?v=ascent1"></script>
-<script defer src="./gravity/robot.js?v=voice4"></script>
+<script defer src="./gravity/robot.js?v=groq5"></script>
 <style>
 /* Gravity • typography and layout */
 *{box-sizing:border-box}
@@ -790,7 +790,7 @@ const arrival=(()=>{
    <path d="M140 126q10 10 20 0" stroke="#d9ff73" stroke-linecap="round" stroke-width="3"/>
   </svg>
  </button>
- <span id="voicePrivacy" class="srOnly">Audio stays on your device. Grok handles text for questions without a saved reply. Use the keyboard button to type instead.</span>
+ <span id="voicePrivacy" class="srOnly">Audio stays on your device. Groq handles text for questions without a saved reply. Use the keyboard button to type instead.</span>
  <button type="button" id="typeRobot" aria-label="Type a question instead" title="Type a question instead" hidden>
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M9 15.5h6"/></svg>
  </button>
@@ -1287,12 +1287,20 @@ $('copy').onclick=async()=>{
 const role=$('role'),shards=$('roleDust'),dust=shards.getContext('2d');
 const roles=[hero.role,...(hero.otherRoles??'Full Stack Developer · ML Engineer · Android Developer · Generative AI Developer').split('·').map(r=>r.trim()).filter(Boolean)];
 $('allRoles').textContent=roles.join(', ');
-let currentRole=0,roleTimer=0,roleFrame=0,changing=false;
+let currentRole=0,roleTimer=0,roleFrame=0,changing=false,flying=false;
+const beltHost=$('universe');
 function scheduleRole(){
+ if(flying)return;
  clearTimeout(roleTimer);
- if(active==='home'&&!paused&&!document.hidden)roleTimer=setTimeout(scatterRole,7500)
+ if(active==='home'&&!paused&&!document.hidden&&!changing)roleTimer=setTimeout(requestRole,6700)
+}
+function cancelFlight(){
+ if(!flying)return;
+ flying=false;clearTimeout(roleTimer);
+ beltHost.dispatchEvent(new Event('rolecancel'));
 }
 function settleRole(next){
+ cancelFlight();
  cancelAnimationFrame(roleFrame);roleFrame=0;changing=false;
  if(next)currentRole=(currentRole+1)%roles.length;
  role.textContent=roles[currentRole];role.classList.remove('burst');
@@ -1300,11 +1308,23 @@ function settleRole(next){
  if(next&&!paused)role.animate([{opacity:.08,filter:'blur(5px)',transform:'translateY(4px)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:540,easing:'ease-out'});
  scheduleRole()
 }
-function scatterRole(event){
- if(changing||active!=='home'||document.hidden)return;
+function requestRole(event){
+ if(flying||changing||active!=='home'||document.hidden)return;
  clearTimeout(roleTimer);
  if(paused){if(event?.type==='click')settleRole(true);return}
- changing=true;
+ // Only a real belt instance may fly. Without WebGL let the type dissolve.
+ if(beltHost.dispatchEvent(new Event('rolelaunch',{cancelable:true}))){
+  scatterRole();return
+ }
+ flying=true;
+ // If the graphics context is lost mid-flight, don't strand the current role.
+ roleTimer=setTimeout(()=>{cancelFlight();scheduleRole()},6000)
+}
+function scatterRole(event){
+ if(changing||active!=='home'||document.hidden||paused)return;
+ clearTimeout(roleTimer);
+ flying=false;changing=true;
+ role.classList.add('burst');
  const w=role.offsetWidth,h=role.offsetHeight,scale=Math.min(2,devicePixelRatio);
  const W=w+130,H=h+88;
  shards.style.width=W+'px';shards.style.height=H+'px';
@@ -1314,23 +1334,12 @@ function scatterRole(event){
  const scatter=Array.from({length:collision?80:168},()=>[Math.random()*w,Math.random()*(h*.53),Math.random()*2-1,Math.random()*1.15+.9]);
  const draw=now=>{
   if(paused||active!=='home'||document.hidden){settleRole(false);return}
-  const p=Math.max(0,(now-start)/(collision?500:940)),hit=collision?0:.36;
+  const p=Math.min(1,Math.max(0,(now-start)/(collision?500:620)));
   dust.clearRect(0,0,W,H);
-  if(p<hit){
-   const x=65+w+(1-p/hit)*60,y=H/2-(1-p/hit)*16;
-   for(let i=0;i<19;i++){
-    dust.globalAlpha=1-i/19;dust.fillStyle=i%4?d.accent:d.text;
-    dust.fillRect(x+i*2,y-i*.54+Math.sin(i*2)*2,Math.max(.7,4-i*.18),2.1)
-   }
-   dust.beginPath();dust.arc(x,y,4.6,0,tau);dust.fillStyle=d.text;dust.globalAlpha=1;dust.fill()
-  }else{
-   role.classList.add('burst');
-   const k=(p-hit)/(1-hit);
-   for(const [u,v,dy,size] of scatter){
-    dust.globalAlpha=Math.max(0,1-k)**1.4;
-    dust.fillStyle=size>1.28?d.accent:d.text;
-    dust.fillRect(65+u-k*(14+26*size),44+h*.23+v+dy*k*29*size,size*1.2,size)
-   }
+  for(const [u,v,dy,size] of scatter){
+   dust.globalAlpha=Math.max(0,1-p)**1.4;
+   dust.fillStyle=size>1.28?d.accent:d.text;
+   dust.fillRect(65+u-p*(14+26*size),44+h*.23+v+dy*p*29*size,size*1.2,size)
   }
   dust.globalAlpha=1;
   if(p>=1){settleRole(true);return}
@@ -1338,8 +1347,9 @@ function scatterRole(event){
  };
  roleFrame=requestAnimationFrame(draw)
 }
-role.onclick=scatterRole;role.addEventListener('asteroid',scatterRole);
-document.addEventListener('visibilitychange',()=>{if(changing&&document.hidden)settleRole(false);scheduleRole()});
+role.onclick=requestRole;role.addEventListener('asteroid',scatterRole);
+window.addEventListener('arrivalComplete',scheduleRole,{once:true});
+document.addEventListener('visibilitychange',()=>{if((changing||flying)&&document.hidden)settleRole(false);scheduleRole()});
 const hidden=new Set(sections.filter(s=>!s.visible).map(s=>s.anchor));
 for(const s of sections){
  if(s.anchor==='experience'){$('experience').hidden=!s.visible;$('expTitle').textContent=s.title;continue}
@@ -1353,7 +1363,7 @@ function motion(){
  document.body.classList.toggle('paused',paused);
  if(paused){all('[data-shatter]').forEach(el=>el.style.visibility='');$('cursor').style.opacity='0';if(gs)gs.set('.glyph',{clearProps:'transform,color'})}
 
- if(changing&&paused)settleRole(false);scheduleRole();handleMotion();
+ if((changing||flying)&&paused)settleRole(false);scheduleRole();handleMotion();
  if(!paused)window.dispatchEvent(new Event('sceneResume'));
 }
 motion();
@@ -2087,7 +2097,7 @@ function scrollTarget(){
  else window.scrollTo(0,0)
 }
 function activate(next){
- if(active==='home'&&changing)settleRole(false);
+ if(active==='home'&&(changing||flying))settleRole(false);
  if(active==='meet'&&insideEarth)exploreEarth(false);
  // A direct URL can start on any tab, even before active has a value.
  for(const pane of all('.pane'))pane.hidden=pane.id!==next;

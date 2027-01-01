@@ -126,6 +126,15 @@ async function checkRobot(page) {
   ["Where is this portfolio hosted?","details.boundary"],
   ["What model do you use?","details.boundary"],
   ["How did he build EventHub?","tools.event"],
+  ["Who is carsick Samak?","profile.bio"],
+  ["What does Karthik Samak do?","profile.bio"],
+  ["Can you tell me who Karthik Samak is?","profile.bio"],
+  ["What do you do?","details.what"],
+  ["Who is the owner of this portfolio?","profile.name"],
+  ["Hi Karthik","start.hello"],
+  ["Why am I getting carsick?",""],
+  ["How did Karthik Samak build this?","details.boundary"],
+  ["Which technologies does Karthik know?","profile.skills"],
   ['Goodbye','start.bye']
  ];
  const projects=await page.evaluate(()=>JSON.parse(document.getElementById('portfolio-content').textContent).content.projects);

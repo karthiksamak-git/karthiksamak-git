@@ -57,6 +57,8 @@ const robotProfile = [
 // Interpret common speech recognizer spellings and natural follow-ups.
 function normalizeIdentity(value) {
   return value.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ')
+    // Recover the first name only in a name context, e.g. "who is carsick Samak".
+    .replace(/\b(?:car ?sick|car ?six|car ?tick?|car ?thick|car ?deck|car ?stick|kartick|card ?tick|car ?pick|karthi[kc]) (?=samaks?\b|sam ak\b|sam act\b|some ack\b|sumac\b|samick\b|summer\b)/g,'karthik ')
     .replace(/\b(kaa?rth?i[ck]k?|car ?tick|car ?thick|car ?tech|kartick|car ?thik|car ?take|car ?t[ie]c|card ?trick|car ?tic|karthick|karthika|karthicks|kartiks)\b/g, m=>m.endsWith('s')?'karthiks':'karthik')
     .replace(/\bkarthik (?:sam ak|some ack|some mac|sum ack|sam mac|sum ac|some muck|samick|suma[kc]|summit|some make|saman|summer|some mark|sumac|sam ache|some act|sam act|sammak|somme ack)\b/g,'karthik samak')
     .replace(/\b(whats|what s)\b/g,'what is').replace(/\b(whos|who s)\b/g,'who is')
@@ -66,15 +68,16 @@ function normalizeIdentity(value) {
 // This portfolio is different from the individual projects in Work.
 // Navigation, project technologies and Karthik's skills are still public.
 function siteBuildQuestion(q) {
-  const target=/\b(?:web ?site|web ?page|site|portfolio|this web app|this web application|this page|your page|this app|this platform|this interface|this web|your site|your website|your tech stack|your technology stack|your architecture|your source code|these animations|this animation|the animations|the rocket animation|the planet animation|this design|this robot|this voice bot|this voice assistant|your internals|this bot|your code|this assistant|your model|your backend|this 3d scene)\b/.test(q);
+  const target=/\b(?:web ?site|web ?page|site|portfolio|this web app|this web application|this page|your page|this app|this platform|this interface|this web|your site|your website|your tech stack|your technology stack|your architecture|your source code|these animations|this animation|the animations|the rocket animation|the planet animation|this design|this robot|this voice bot|this voice assistant|your internals|this bot|your code|this assistant|your model|your backend|this 3d scene|this planet|these planets|the planets|the asteroid|this effect|these effects|the dock)\b/.test(q);
   if(/^(?:who (?:built|made|created|designed|developed|coded|owns) (?:this|the|your) (?:web ?site|site|page|portfolio)|whose portfolio is this)$/.test(q))return false;
   if(/\b(?:which|what) projects? (?:does|did|has|have|can)\b/.test(q) && !/\b(?:this site|this website|this portfolio|the website)\b/.test(q))return false;
-  const build=/\b(?:built|build|made|make|making|coded?|coding|programmed|designed?|develop(?:ed|ment)?|created?|creating|implement(?:ed|ation)?|under the hood|behind the scenes|powered|powers?|works?|working|runs?|using|used?|uses|stack|tech|technolog\w*|tools?|software|frameworks?|librar\w*|languages?|scripts?|servers?|source|repo(?:sitory)?|architecture|backend|back end|front end|frontend|host(?:ed|ing)?|deploy\w*|model|prompt|ai|engine|api|plugins?|assets?|clone|recreate|render\w*|three js|web ?gl|react|html|css|java ?script|groq|grok|appdeploy|github pages)\b/.test(q);
+  const build=/\b(?:built|build|made|make|making|coded?|coding|programmed|designed?|develop(?:ed|ment)?|created?|creating|implement(?:ed|ation)?|under the hood|behind the scenes|powered|powers?|works?|working|runs?|using|used?|uses|stack|tech|technolog\w*|tools?|software|frameworks?|librar\w*|languages?|scripts?|servers?|source|repo(?:sitory)?|architecture|backend|back end|front end|frontend|host(?:ed|ing)?|deploy\w*|model|prompt|ai|engine|api|plugins?|animat(?:ed|e|ing)|assets?|clone|recreate|render\w*|three js|web ?gl|react|html|css|java ?script|groq|grok|appdeploy|github pages)\b/.test(q);
   if(target && build){
+    if(/\b(?:projects?|skills?|certifications?|experience) (?:listed |shown |featured )?(?:on|in|from) (?:this|his|the|your) (?:portfolio|site|website)\b/.test(q) && !/\b(?:source|code|behind|built with|hosted)\b/.test(q))return false;
     if(/\b(?:where (?:can|do) i (?:find|see|view)|show (?:me )?(?:his|karthiks)|tell me about (?:his|karthiks))\b/.test(q) && /\b(?:projects?|skills?|work|experience)\b/.test(q) && !/\b(?:source|code|behind|stack|built with|hosted)\b/.test(q))return false;
     return true;
   }
-  return /\b(?:how (?:were you (?:built|made|created|trained)|are you (?:built|made|trained|powered)|do you work|did (?:you|he|karthik) (?:make|build|code) this|was this (?:made|built|coded))|(?:what|which) (?:stack|model|api|engine|framework|ai|technology|technologies) (?:do you use|are you|powers you)|show me (?:your|this) (?:source )?code|(?:are you|do you use) (?:groq|grok|chatgpt|an llm))\b/.test(q);
+  return /\b(?:how (?:were you (?:built|made|created|trained)|are you (?:built|made|trained|powered)|do you work|did (?:you|he|karthik(?: samak)?) (?:make|build|develop|create|code) this(?! project)|was this (?:made|built|coded))|(?:what|which) (?:stack|model|api|engine|framework|ai|technology|technologies) (?:do you use|are you|powers you)|show me (?:your|this) (?:source )?code|(?:are you|do you use) (?:groq|grok|chatgpt|an llm))\b/.test(q);
 }
 function revealsSiteBuild(answer) {
   return /\b(?:github pages|appdeploy|groq|grok|vosk|flite|openai|chatgpt)\b/i.test(answer) ||
@@ -82,10 +85,14 @@ function revealsSiteBuild(answer) {
       /\b(?:built|written|built on|developed|made|runs?|uses?|using|powered|hosted|stack|implemented|rendered|coded|created|framework|code|backend|frontend|deploy\w*|webgl|three\.?js|javascript|react|html|css)\b/i.test(answer));
 }
 function ownerIntent(q) {
+  if(/^(?:hi|hey|hello) karthik$/.test(q))return '';
   const clean=q.replace(/^(?:hi|hello|hey)(?: there)?(?: robot| bot| robo)? /,'')
     .replace(/^(?:(?:can|could|would|will) you |please )+/,'')
     .replace(/^(?:do you|did you) know (?:about )?/,'')
     .replace(/^(?:give me|share) (?:a |an )?(?:short |brief )?(?:introduction|summary|bio|information|details|profile) (?:of|on|about|for|to) /,'about ');
+  if(/^(?:what (?:can|do) you do|how (?:can|do) you help(?: me)?|what is your function)$/.test(clean))return 'details.what';
+  if(/^(?:who (?:made|owns|built|created) you|who is (?:your creator|(?:the )?(?:owner|author|developer|creator) (?:of|behind) (?:this|the) (?:portfolio|web ?site|site|page)))$/.test(clean))return 'profile.name';
+  if(/^(?:(?:tell me |explain )?who (?:(?:n s|ns) )?karthik(?: samak)? is|(?:who is |tell me about )?(?:(?:n s|ns) )?karthik(?: samak)? and what (?:does he do|he does)|(?:tell me |explain )?what (?:(?:n s|ns) )?karthik(?: samak)? does|what does (?:(?:n s|ns) )?karthik(?: samak)? do(?: for (?:work|a living))?)$/.test(clean))return 'profile.bio';
   if(/^(?:who (?:are you(?: exactly)?|is this|am i (?:speaking|talking) (?:with|to))|what (?:are you|is your (?:name|role|purpose|identity|job))|introduce (?:your ?self|you)|who is (?:this|the|karthiks|karthik samaks) (?:robot|assistant|bot)|(?:tell me|talk) (?:a little |something |more )?about (?:your ?self|you|the robot|this robot)|describe yourself|are you (?:a |the |an )?(?:karthik(?: samak)?s (?:robot|bot|assistant|voice assistant|robot assistant)|karthik(?: samak)?|robot|bot|assistant|ai|human)|whose (?:assistant|robot|bot) are you|who(?:m)? (?:do you (?:represent|work for|assist)|are you assisting)|who (?:is your (?:owner|boss)|do you belong to))$/.test(clean))return 'start.who';
   if(/^(?:whose portfolio is this|who (?:built|made|created|designed|developed|coded|owns) (?:this|the|your) (?:web ?site|site|page|portfolio))$/.test(clean))return 'profile.name';
   if(/^(?:(?:who (?:is|s|exactly is|is exactly)|what is|what about|what (?:do you know|can you tell me|can you say|do you think) about|(?:tell|say|explain|talk|share|tell me|tell us|talk to me) (?:a little |something |more |a bit |everything |some information )?(?:about|on)|introduce|about|describe|explain|tell me who is|tell me|information about|details about) )?(?:(?:n s|ns) )?karthik(?: samak| sam| some| sum up| samuel| sumuk| samak s)?(?: in short| in brief| briefly| in detail)?$/.test(clean))return 'profile.bio';

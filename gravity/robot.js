@@ -237,7 +237,7 @@ async function localAnswer(question,lines,signal){
 // Origin-checked bridge to the portfolio relay. The parent sends only a short
 // transcript and an optional, fixed project ID. One frame per question keeps
 // replies isolated across stops, navigation and new sessions.
-async function askGrok(question, project, signal) {
+async function askGroq(question, project, signal) {
   const origin='https://orbit-signal-6d2427.v2.appdeploy.ai';
   if(signal.aborted || !question || question.length>320 ||
       /@|(?:\d[ \-]*){7}|\b(secret|private|password|phone|api key|address|otp|account number)\b/i.test(question))return Promise.resolve(null);
@@ -253,7 +253,7 @@ async function askGrok(question, project, signal) {
     if(response.ok){
       const {answer,audio,reason}=await response.json();
       if(typeof answer==='string'&&answer.trim()&&answer.length<=220)
-        return {answer,audio:typeof audio==='string'&&audio.length<=480000?audio:''};
+        return {answer,audio:typeof audio==='string'&&audio.length<=950000?audio:''};
       return {reason:reason||'offline'};
     }
     if(![400,403,415].includes(response.status))return {reason:'transport'};
@@ -283,7 +283,7 @@ async function askGrok(question, project, signal) {
         if(typeof answer!=='string'||!answer.trim()||answer.length>220){
           finish({reason:reason||'offline'});return;
         }
-        finish({answer,audio:typeof audio==='string'&&audio.length<=480000?audio:''});
+        finish({answer,audio:typeof audio==='string'&&audio.length<=950000?audio:''});
       }
     }
     signal.addEventListener('abort',cancel,{once:true});
@@ -379,7 +379,7 @@ function bindRobot(button, status, notify, duck, answers = []) {
     active = null;
     typeButton.hidden=true;form.hidden=true;field.value='';field.readOnly=false;
     s.thinking?.abort();
-    if(s.synth){s.synth.onend=s.synth.onerror=null;s.synth=null;window.speechSynthesis?.cancel()}
+    s.cancelVoice?.();
     clearTurn(s);
 
     clearTimeout(s.watch);
@@ -559,24 +559,33 @@ function bindRobot(button, status, notify, duck, answers = []) {
     s.pending.length = 0;
   }
 
-  function readLocal(s,answer,resume){
+  function readLocal(s,answer){
     const speech=window.speechSynthesis;
-    const voices=speech?.getVoices()?.filter(v=>v.localService && /^en[-_]/i.test(v.lang));
-    if(!voices?.length || !window.SpeechSynthesisUtterance)return false;
-    const line=s.synth=new SpeechSynthesisUtterance(answer);
-    line.voice=voices.find(v=>/\b(David|Mark|Daniel|Alex|George|Ravi|Fred|Ryan|James|male)\b/i.test(v.name))||voices[0];
-    line.pitch=.73;line.rate=1.02;line.lang=line.voice.lang;
-    const done=()=>{
-      if(s.synth!==line || active!==s)return;
-      s.synth=null;line.onend=line.onerror=null;
-      resume();
-    };
-    line.onend=done;
-    line.onerror=done;
-    s.guard=setTimeout(()=>{done();speech.cancel()},14000);
-    show('speaking',answer);
-    try {speech.speak(line);return true}
-    catch {clearTimeout(s.guard);s.synth=null;return false}
+    if(!speech||!window.SpeechSynthesisUtterance||active!==s)return false;
+    return new Promise(resolve=>{
+      const line=new SpeechSynthesisUtterance(answer);
+      const done=ok=>{
+        if(s.cancelVoice!==cancel)return;
+        clearTimeout(s.guard);
+        line.onend=line.onerror=null;
+        s.cancelVoice=null;
+        resolve(ok);
+      };
+      const cancel=()=>{done(false);speech.cancel()};
+      s.cancelVoice=cancel;
+      try {
+        const voices=speech.getVoices().filter(v=>v.localService && /^en(?:[-_]|$)/i.test(v.lang));
+        const voice=voices.find(v=>/\b(David|Mark|Daniel|Alex|George|Ravi|Fred|Ryan|James|male)\b/i.test(v.name))||voices[0];
+        // Let the engine resolve its default when its voice list is still loading.
+        if(voice)line.voice=voice;
+        line.pitch=.73;line.rate=1.02;line.lang=voice?.lang||'en-US';
+        line.onend=()=>done(true);
+        line.onerror=()=>done(false);
+        s.guard=setTimeout(cancel,16000);
+        show('speaking',answer);
+        speech.speak(line);
+      }catch{done(false)}
+    });
   }
   async function reply(s, id, question='',customAnswer='') {
     if(active!==s||s.busy||(!s.rec&&!s.textOnly))return;
@@ -601,9 +610,12 @@ function bindRobot(button, status, notify, duck, answers = []) {
       }
       s.next = setTimeout(() => listen(s), 220);
     }
-    function sayText(answer) {
-      if(readLocal(s,answer,resume))return;
-      resume();
+    async function sayText(answer, allowClip=false) {
+      const played=await readLocal(s,answer);
+      if(active!==s)return true;
+      if(played||!allowClip){resume();return true}
+      show('reply');
+      return false;
     }
     async function speakClip(encoded,text,synthetic=false){
       const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0));
@@ -637,7 +649,7 @@ function bindRobot(button, status, notify, duck, answers = []) {
         const ctrl=s.thinking=new AbortController();
         const deadline=setTimeout(()=>ctrl.abort(),18300);
         try{
-          const remote=await askGrok(question,s.memory.project||'',ctrl.signal);
+          const remote=await askGroq(question,s.memory.project||'',ctrl.signal);
           if(active!==s)return;
           if(remote?.answer){
             console.info('Robot response: '+(remote.audio?'voice':'local synthesis'));
@@ -645,14 +657,14 @@ function bindRobot(button, status, notify, duck, answers = []) {
               try{await speakClip(remote.audio,remote.answer,true);return}
               catch{if(active!==s)return}
             }
-            sayText(remote.answer);return;
+            if(await sayText(remote.answer,true))return;
+          } else {
+            const code=remote?.reason;
+            const safe=['transport','credentials','permissions','credits',
+              'provider','model','format','offline','filtered','capacity','limit','invalid','timeout','unavailable'];
+            console.warn('Robot reply status: '+(safe.includes(code)?code:'timeout'));
           }
-          const code=remote?.reason;
-          const safe=['transport','credentials','permissions','credits','different-provider',
-            'provider','model','format','offline','filtered','capacity','limit','invalid','timeout','unavailable'];
-          console.warn('Robot reply status: '+(safe.includes(code)?code:'timeout'));
-
-          if(id==='start.unknown'&&!ctrl.signal.aborted){
+          if(!remote?.answer&&id==='start.unknown'&&!ctrl.signal.aborted){
             const lines=await linesTask;
             if(active!==s)return;
             const local=ctrl.signal.aborted?'':await Promise.race([
@@ -660,7 +672,7 @@ function bindRobot(button, status, notify, duck, answers = []) {
               new Promise(resolve=>ctrl.signal.addEventListener('abort',()=>resolve(''),{once:true}))
             ]);
             if(active!==s)return;
-            if(local){sayText(local);return}
+            if(local&&await sayText(local,true))return;
           }
         }finally{clearTimeout(deadline);s.thinking=null}
       }
@@ -784,6 +796,9 @@ function bindRobot(button, status, notify, duck, answers = []) {
     try { ctx = new (window.AudioContext || window.webkitAudioContext)() }
     catch { return }
     clearTimeout(freeTimer);
+    // Trigger the device's asynchronous voice scan during the first gesture.
+    // Some browsers otherwise report an empty list until the second answer.
+    try {window.speechSynthesis?.getVoices()} catch {}
     const s = active = {
       ctx, memory:{}, pending:[], recent:[], frames:0, lastSound:performance.now(),
       floor:.0006, voiced:0, quiet:0

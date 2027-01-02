@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="652" height="287" viewBox="0 0 652 287"><title>239 contributions in 26 weeks · 28 active days · Longest streak in view: 6 days</title><style>.moving{animation:walk 11.69s linear infinite}@keyframes walk{0.0000%{transform:translate(19px,103px)}1.0526%{transform:translate(41px,103px)}2.1053%{transform:translate(63px,103px)}3.1579%{transform:translate(85px,103px)}4.2105%{transform:translate(107px,103px)}5.2632%{transform:translate(107px,125px)}6.3158%{transform:translate(107px,147px)}7.3684%{transform:translate(107px,169px)}8.4211%{transform:translate(129px,169px)}9.4737%{transform:translate(151px,169px)}10.5263%{transform:translate(173px,169px)}11.5789%{transform:translate(195px,169px)}12.6316%{transform:translate(217px,169px)}13.6842%{transform:translate(239px,169px)}14.7368%{transform:translate(261px,169px)}15.7895%{transform:translate(283px,169px)}16.8421%{transform:translate(305px,169px)}17.8947%{transform:translate(305px,191px)}18.9474%{transform:translate(305px,213px)}20.0000%{transform:translate(305px,235px)}21.0526%{transform:translate(327px,235px)}22.1053%{transform:translate(327px,213px)}23.1579%{transform:translate(327px,191px)}24.2105%{transform:translate(327px,169px)}25.2632%{transform:translate(349px,169px)}26.3158%{transform:translate(371px,169px)}27.3684%{transform:translate(371px,191px)}28.4211%{transform:translate(371px,213px)}29.4737%{transform:translate(393px,213px)}30.5263%{transform:translate(393px,191px)}31.5789%{transform:translate(393px,169px)}32.6316%{transform:translate(393px,147px)}33.6842%{transform:translate(393px,125px)}34.7368%{transform:translate(393px,103px)}35.7895%{transform:translate(415px,103px)}36.8421%{transform:translate(415px,125px)}37.8947%{transform:translate(415px,147px)}38.9474%{transform:translate(415px,169px)}40.0000%{transform:translate(415px,191px)}41.0526%{transform:translate(437px,191px)}42.1053%{transform:translate(437px,169px)}43.1579%{transform:translate(437px,147px)}44.2105%{transform:translate(437px,125px)}45.2632%{transform:translate(459px,125px)}46.3158%{transform:translate(459px,147px)}47.3684%{transform:translate(459px,169px)}48.4211%{transform:translate(459px,191px)}49.4737%{transform:translate(459px,213px)}50.5263%{transform:translate(459px,235px)}51.5789%{transform:translate(481px,235px)}52.6316%{transform:translate(481px,213px)}53.6842%{transform:translate(503px,213px)}54.7368%{transform:translate(525px,213px)}55.7895%{transform:translate(547px,213px)}56.8421%{transform:translate(569px,213px)}57.8947%{transform:translate(569px,191px)}58.9474%{transform:translate(569px,169px)}60.0000%{transform:translate(569px,147px)}61.0526%{transform:translate(569px,125px)}62.1053%{transform:translate(569px,103px)}63.1579%{transform:translate(591px,103px)}64.2105%{transform:translate(591px,125px)}65.2632%{transform:translate(591px,147px)}66.3158%{transform:translate(591px,169px)}67.3684%{transform:translate(591px,191px)}68.4211%{transform:translate(613px,191px)}100%{transform:translate(613px,191px)}}@keyframes eat2{0%,2.1053%{opacity:1}3.1579%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat5{0%,5.2632%{opacity:1}6.3158%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat7{0%,7.3684%{opacity:1}8.4211%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat19{0%,20.0000%{opacity:1}21.0526%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat23{0%,24.2105%{opacity:1}25.2632%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat25{0%,26.3158%{opacity:1}27.3684%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat27{0%,28.4211%{opacity:1}29.4737%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat33{0%,34.7368%{opacity:1}35.7895%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat32{0%,33.6842%{opacity:1}34.7368%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat30{0%,31.5789%{opacity:1}32.6316%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat29{0%,30.5263%{opacity:1}31.5789%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat28{0%,29.4737%{opacity:1}30.5263%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat39{0%,41.0526%{opacity:1}42.1053%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat43{0%,45.2632%{opacity:1}46.3158%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat44{0%,46.3158%{opacity:1}47.3684%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat45{0%,47.3684%{opacity:1}48.4211%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat46{0%,48.4211%{opacity:1}49.4737%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat47{0%,49.4737%{opacity:1}50.5263%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat48{0%,50.5263%{opacity:1}51.5789%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat53{0%,55.7895%{opacity:1}56.8421%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat59{0%,62.1053%{opacity:1}63.1579%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat58{0%,61.0526%{opacity:1}62.1053%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat57{0%,60.0000%{opacity:1}61.0526%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat56{0%,58.9474%{opacity:1}60.0000%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat55{0%,57.8947%{opacity:1}58.9474%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat60{0%,63.1579%{opacity:1}64.2105%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat62{0%,65.2632%{opacity:1}66.3158%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat64{0%,67.3684%{opacity:1}68.4211%,94%{opacity:0}99%,100%{opacity:1}}@media(prefers-reduced-motion:reduce){.moving{display:none}.cell{animation:none!important}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="652" height="287" viewBox="0 0 652 287"><title>241 contributions in 26 weeks · 29 active days · Longest streak in view: 6 days</title><style>.moving{animation:walk 11.81s linear infinite}@keyframes walk{0.0000%{transform:translate(19px,103px)}1.0417%{transform:translate(41px,103px)}2.0833%{transform:translate(63px,103px)}3.1250%{transform:translate(85px,103px)}4.1667%{transform:translate(107px,103px)}5.2083%{transform:translate(107px,125px)}6.2500%{transform:translate(107px,147px)}7.2917%{transform:translate(107px,169px)}8.3333%{transform:translate(129px,169px)}9.3750%{transform:translate(151px,169px)}10.4167%{transform:translate(173px,169px)}11.4583%{transform:translate(195px,169px)}12.5000%{transform:translate(217px,169px)}13.5417%{transform:translate(239px,169px)}14.5833%{transform:translate(261px,169px)}15.6250%{transform:translate(283px,169px)}16.6667%{transform:translate(305px,169px)}17.7083%{transform:translate(305px,191px)}18.7500%{transform:translate(305px,213px)}19.7917%{transform:translate(305px,235px)}20.8333%{transform:translate(327px,235px)}21.8750%{transform:translate(327px,213px)}22.9167%{transform:translate(327px,191px)}23.9583%{transform:translate(327px,169px)}25.0000%{transform:translate(349px,169px)}26.0417%{transform:translate(371px,169px)}27.0833%{transform:translate(371px,191px)}28.1250%{transform:translate(371px,213px)}29.1667%{transform:translate(393px,213px)}30.2083%{transform:translate(393px,191px)}31.2500%{transform:translate(393px,169px)}32.2917%{transform:translate(393px,147px)}33.3333%{transform:translate(393px,125px)}34.3750%{transform:translate(393px,103px)}35.4167%{transform:translate(415px,103px)}36.4583%{transform:translate(415px,125px)}37.5000%{transform:translate(415px,147px)}38.5417%{transform:translate(415px,169px)}39.5833%{transform:translate(415px,191px)}40.6250%{transform:translate(437px,191px)}41.6667%{transform:translate(437px,169px)}42.7083%{transform:translate(437px,147px)}43.7500%{transform:translate(437px,125px)}44.7917%{transform:translate(459px,125px)}45.8333%{transform:translate(459px,147px)}46.8750%{transform:translate(459px,169px)}47.9167%{transform:translate(459px,191px)}48.9583%{transform:translate(459px,213px)}50.0000%{transform:translate(459px,235px)}51.0417%{transform:translate(481px,235px)}52.0833%{transform:translate(481px,213px)}53.1250%{transform:translate(503px,213px)}54.1667%{transform:translate(525px,213px)}55.2083%{transform:translate(547px,213px)}56.2500%{transform:translate(569px,213px)}57.2917%{transform:translate(569px,191px)}58.3333%{transform:translate(569px,169px)}59.3750%{transform:translate(569px,147px)}60.4167%{transform:translate(569px,125px)}61.4583%{transform:translate(569px,103px)}62.5000%{transform:translate(591px,103px)}63.5417%{transform:translate(591px,125px)}64.5833%{transform:translate(591px,147px)}65.6250%{transform:translate(591px,169px)}66.6667%{transform:translate(591px,191px)}67.7083%{transform:translate(591px,213px)}68.7500%{transform:translate(613px,213px)}100%{transform:translate(613px,213px)}}@keyframes eat2{0%,2.0833%{opacity:1}3.1250%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat5{0%,5.2083%{opacity:1}6.2500%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat7{0%,7.2917%{opacity:1}8.3333%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat19{0%,19.7917%{opacity:1}20.8333%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat23{0%,23.9583%{opacity:1}25.0000%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat25{0%,26.0417%{opacity:1}27.0833%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat27{0%,28.1250%{opacity:1}29.1667%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat33{0%,34.3750%{opacity:1}35.4167%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat32{0%,33.3333%{opacity:1}34.3750%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat30{0%,31.2500%{opacity:1}32.2917%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat29{0%,30.2083%{opacity:1}31.2500%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat28{0%,29.1667%{opacity:1}30.2083%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat39{0%,40.6250%{opacity:1}41.6667%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat43{0%,44.7917%{opacity:1}45.8333%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat44{0%,45.8333%{opacity:1}46.8750%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat45{0%,46.8750%{opacity:1}47.9167%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat46{0%,47.9167%{opacity:1}48.9583%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat47{0%,48.9583%{opacity:1}50.0000%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat48{0%,50.0000%{opacity:1}51.0417%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat53{0%,55.2083%{opacity:1}56.2500%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat59{0%,61.4583%{opacity:1}62.5000%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat58{0%,60.4167%{opacity:1}61.4583%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat57{0%,59.3750%{opacity:1}60.4167%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat56{0%,58.3333%{opacity:1}59.3750%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat55{0%,57.2917%{opacity:1}58.3333%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat60{0%,62.5000%{opacity:1}63.5417%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat62{0%,64.5833%{opacity:1}65.6250%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat64{0%,66.6667%{opacity:1}67.7083%,94%{opacity:0}99%,100%{opacity:1}}@keyframes eat65{0%,67.7083%{opacity:1}68.7500%,94%{opacity:0}99%,100%{opacity:1}}@media(prefers-reduced-motion:reduce){.moving{display:none}.cell{animation:none!important}}</style>
 <rect width="652" height="287" rx="22" fill="#0c1026"/>
-<text x="34" y="45" fill="#f1f7ff" font-size="25" text-anchor="start" font-family="system-ui,sans-serif" font-weight="600">239 contributions</text>
+<text x="34" y="45" fill="#f1f7ff" font-size="25" text-anchor="start" font-family="system-ui,sans-serif" font-weight="600">241 contributions</text>
 <text x="618" y="44" fill="#67ffde" font-size="18" text-anchor="end" font-family="system-ui,sans-serif" font-weight="600">26 WEEKS</text>
 <text x="41" y="83" fill="#aab9da" font-size="16" text-anchor="start" font-family="system-ui,sans-serif" font-weight="600">Jul</text>
 <rect x="41" y="103" width="18" height="18" rx="4" fill="#202944"/>
@@ -11,7 +11,7 @@
 <rect x="41" y="213" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="41" y="235" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="63" y="103" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="63" y="103" width="18" height="18" rx="4" fill="#147348" style="animation:eat2 11.69s infinite"/>
+<rect class="cell" x="63" y="103" width="18" height="18" rx="4" fill="#147348" style="animation:eat2 11.81s infinite"/>
 <rect x="63" y="125" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="63" y="147" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="63" y="169" width="18" height="18" rx="4" fill="#202944"/>
@@ -27,10 +27,10 @@
 <rect x="85" y="235" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="107" y="103" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="107" y="125" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="107" y="125" width="18" height="18" rx="4" fill="#147348" style="animation:eat5 11.69s infinite"/>
+<rect class="cell" x="107" y="125" width="18" height="18" rx="4" fill="#147348" style="animation:eat5 11.81s infinite"/>
 <rect x="107" y="147" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="107" y="169" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="107" y="169" width="18" height="18" rx="4" fill="#23a961" style="animation:eat7 11.69s infinite"/>
+<rect class="cell" x="107" y="169" width="18" height="18" rx="4" fill="#23a961" style="animation:eat7 11.81s infinite"/>
 <rect x="107" y="191" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="107" y="213" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="107" y="235" width="18" height="18" rx="4" fill="#202944"/>
@@ -99,13 +99,13 @@
 <rect x="305" y="191" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="305" y="213" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="305" y="235" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="305" y="235" width="18" height="18" rx="4" fill="#147348" style="animation:eat19 11.69s infinite"/>
+<rect class="cell" x="305" y="235" width="18" height="18" rx="4" fill="#147348" style="animation:eat19 11.81s infinite"/>
 <text x="327" y="83" fill="#aab9da" font-size="16" text-anchor="start" font-family="system-ui,sans-serif" font-weight="600">Oct</text>
 <rect x="327" y="103" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="327" y="125" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="327" y="147" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="327" y="169" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="327" y="169" width="18" height="18" rx="4" fill="#147348" style="animation:eat23 11.69s infinite"/>
+<rect class="cell" x="327" y="169" width="18" height="18" rx="4" fill="#147348" style="animation:eat23 11.81s infinite"/>
 <rect x="327" y="191" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="327" y="213" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="327" y="235" width="18" height="18" rx="4" fill="#202944"/>
@@ -120,22 +120,22 @@
 <rect x="371" y="125" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="371" y="147" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="371" y="169" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="371" y="169" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat25 11.69s infinite"/>
+<rect class="cell" x="371" y="169" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat25 11.81s infinite"/>
 <rect x="371" y="191" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="371" y="213" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="371" y="213" width="18" height="18" rx="4" fill="#147348" style="animation:eat27 11.69s infinite"/>
+<rect class="cell" x="371" y="213" width="18" height="18" rx="4" fill="#147348" style="animation:eat27 11.81s infinite"/>
 <rect x="371" y="235" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="393" y="103" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="393" y="103" width="18" height="18" rx="4" fill="#23a961" style="animation:eat33 11.69s infinite"/>
+<rect class="cell" x="393" y="103" width="18" height="18" rx="4" fill="#23a961" style="animation:eat33 11.81s infinite"/>
 <rect x="393" y="125" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="393" y="125" width="18" height="18" rx="4" fill="#23a961" style="animation:eat32 11.69s infinite"/>
+<rect class="cell" x="393" y="125" width="18" height="18" rx="4" fill="#23a961" style="animation:eat32 11.81s infinite"/>
 <rect x="393" y="147" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="393" y="169" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="393" y="169" width="18" height="18" rx="4" fill="#147348" style="animation:eat30 11.69s infinite"/>
+<rect class="cell" x="393" y="169" width="18" height="18" rx="4" fill="#147348" style="animation:eat30 11.81s infinite"/>
 <rect x="393" y="191" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="393" y="191" width="18" height="18" rx="4" fill="#147348" style="animation:eat29 11.69s infinite"/>
+<rect class="cell" x="393" y="191" width="18" height="18" rx="4" fill="#147348" style="animation:eat29 11.81s infinite"/>
 <rect x="393" y="213" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="393" y="213" width="18" height="18" rx="4" fill="#147348" style="animation:eat28 11.69s infinite"/>
+<rect class="cell" x="393" y="213" width="18" height="18" rx="4" fill="#147348" style="animation:eat28 11.81s infinite"/>
 <rect x="393" y="235" width="18" height="18" rx="4" fill="#202944"/>
 <text x="415" y="83" fill="#aab9da" font-size="16" text-anchor="start" font-family="system-ui,sans-serif" font-weight="600">Nov</text>
 <rect x="415" y="103" width="18" height="18" rx="4" fill="#202944"/>
@@ -150,22 +150,22 @@
 <rect x="437" y="147" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="437" y="169" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="437" y="191" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="437" y="191" width="18" height="18" rx="4" fill="#23a961" style="animation:eat39 11.69s infinite"/>
+<rect class="cell" x="437" y="191" width="18" height="18" rx="4" fill="#23a961" style="animation:eat39 11.81s infinite"/>
 <rect x="437" y="213" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="437" y="235" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="459" y="103" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="459" y="125" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="459" y="125" width="18" height="18" rx="4" fill="#147348" style="animation:eat43 11.69s infinite"/>
+<rect class="cell" x="459" y="125" width="18" height="18" rx="4" fill="#147348" style="animation:eat43 11.81s infinite"/>
 <rect x="459" y="147" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="459" y="147" width="18" height="18" rx="4" fill="#147348" style="animation:eat44 11.69s infinite"/>
+<rect class="cell" x="459" y="147" width="18" height="18" rx="4" fill="#147348" style="animation:eat44 11.81s infinite"/>
 <rect x="459" y="169" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="459" y="169" width="18" height="18" rx="4" fill="#147348" style="animation:eat45 11.69s infinite"/>
+<rect class="cell" x="459" y="169" width="18" height="18" rx="4" fill="#147348" style="animation:eat45 11.81s infinite"/>
 <rect x="459" y="191" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="459" y="191" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat46 11.69s infinite"/>
+<rect class="cell" x="459" y="191" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat46 11.81s infinite"/>
 <rect x="459" y="213" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="459" y="213" width="18" height="18" rx="4" fill="#23a961" style="animation:eat47 11.69s infinite"/>
+<rect class="cell" x="459" y="213" width="18" height="18" rx="4" fill="#23a961" style="animation:eat47 11.81s infinite"/>
 <rect x="459" y="235" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="459" y="235" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat48 11.69s infinite"/>
+<rect class="cell" x="459" y="235" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat48 11.81s infinite"/>
 <rect x="481" y="103" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="481" y="125" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="481" y="147" width="18" height="18" rx="4" fill="#202944"/>
@@ -194,29 +194,31 @@
 <rect x="547" y="169" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="547" y="191" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="547" y="213" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="547" y="213" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat53 11.69s infinite"/>
+<rect class="cell" x="547" y="213" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat53 11.81s infinite"/>
 <rect x="547" y="235" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="569" y="103" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="569" y="103" width="18" height="18" rx="4" fill="#23a961" style="animation:eat59 11.69s infinite"/>
+<rect class="cell" x="569" y="103" width="18" height="18" rx="4" fill="#23a961" style="animation:eat59 11.81s infinite"/>
 <rect x="569" y="125" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="569" y="125" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat58 11.69s infinite"/>
+<rect class="cell" x="569" y="125" width="18" height="18" rx="4" fill="#93ff90" style="animation:eat58 11.81s infinite"/>
 <rect x="569" y="147" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="569" y="147" width="18" height="18" rx="4" fill="#23a961" style="animation:eat57 11.69s infinite"/>
+<rect class="cell" x="569" y="147" width="18" height="18" rx="4" fill="#23a961" style="animation:eat57 11.81s infinite"/>
 <rect x="569" y="169" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="569" y="169" width="18" height="18" rx="4" fill="#37da78" style="animation:eat56 11.69s infinite"/>
+<rect class="cell" x="569" y="169" width="18" height="18" rx="4" fill="#37da78" style="animation:eat56 11.81s infinite"/>
 <rect x="569" y="191" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="569" y="191" width="18" height="18" rx="4" fill="#37da78" style="animation:eat55 11.69s infinite"/>
+<rect class="cell" x="569" y="191" width="18" height="18" rx="4" fill="#37da78" style="animation:eat55 11.81s infinite"/>
 <rect x="569" y="213" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="569" y="235" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="591" y="103" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="591" y="103" width="18" height="18" rx="4" fill="#147348" style="animation:eat60 11.69s infinite"/>
+<rect class="cell" x="591" y="103" width="18" height="18" rx="4" fill="#147348" style="animation:eat60 11.81s infinite"/>
 <rect x="591" y="125" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="591" y="147" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="591" y="147" width="18" height="18" rx="4" fill="#23a961" style="animation:eat62 11.69s infinite"/>
+<rect class="cell" x="591" y="147" width="18" height="18" rx="4" fill="#23a961" style="animation:eat62 11.81s infinite"/>
 <rect x="591" y="169" width="18" height="18" rx="4" fill="#202944"/>
 <rect x="591" y="191" width="18" height="18" rx="4" fill="#202944"/>
-<rect class="cell" x="591" y="191" width="18" height="18" rx="4" fill="#37da78" style="animation:eat64 11.69s infinite"/>
+<rect class="cell" x="591" y="191" width="18" height="18" rx="4" fill="#37da78" style="animation:eat64 11.81s infinite"/>
 <rect x="591" y="213" width="18" height="18" rx="4" fill="#202944"/>
+<rect class="cell" x="591" y="213" width="18" height="18" rx="4" fill="#147348" style="animation:eat65 11.81s infinite"/>
+<rect x="591" y="235" width="18" height="18" rx="4" fill="#202944"/>
 <clipPath id="board"><rect x="38" y="99" width="572" height="158" rx="5"/></clipPath>
 <g clip-path="url(#board)">
 <g class="moving" style="transform:translate(19px,103px);animation-delay:0.861s">
@@ -246,4 +248,4 @@
 </g>
 </g>
 <text x="36" y="274" fill="#cad6f6" font-size="17" text-anchor="start" font-family="system-ui,sans-serif" font-weight="600">Longest streak in view · 6 days</text>
-<text x="618" y="274" fill="#a7badb" font-size="16" text-anchor="end" font-family="system-ui,sans-serif" font-weight="600">01 Jan 2027</text></svg>
+<text x="618" y="274" fill="#a7badb" font-size="16" text-anchor="end" font-family="system-ui,sans-serif" font-weight="600">02 Jan 2027</text></svg>
